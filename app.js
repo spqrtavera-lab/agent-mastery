@@ -10,7 +10,7 @@ const LESSON=Object.fromEntries(ALL_LESSONS.map(l=>[l.id,l]));
 const QUIZ_TOTAL=MODS.reduce((s,m)=>s+m.quiz.length,0);
 
 /* ---------- state ---------- */
-const DEF=()=>({read:{},done:{},quiz:{},srs:{},reps:{},daily:{},nw:[],settings:{rate:1,fs:16,state:"fl"},notes:{},checks:{}});
+const DEF=()=>({qstat:{},missed:{},read:{},done:{},quiz:{},srs:{},reps:{},daily:{},nw:[],settings:{rate:1,fs:16,state:"fl"},notes:{},checks:{}});
 let S=load();
 function load(){try{const j=JSON.parse(localStorage.getItem("wb_state")||"null");if(!j)return DEF();const d=DEF();return{...d,...j,settings:{...d.settings,...(j.settings||{})}};}catch(e){return DEF();}}
 function save(){try{localStorage.setItem("wb_state",JSON.stringify(S));}catch(e){}}
@@ -112,6 +112,7 @@ function vToday(v){
     <div style="font-weight:700;margin-bottom:6px">${goals.every(Boolean)?'<span class="green">✓ Today is done.</span> Protect the streak tomorrow.':'Today\'s three wins'}</div>
     ${[["Read 1 chapter",goals[0]],["Review 10 cards ("+Math.min(cardsToday,10)+"/10)",goals[1]],["Log 1 real rep (call, text, offer, analysis)",goals[2]]].map(([t,ok])=>`<div style="display:flex;gap:10px;align-items:center;padding:5px 0"><div class="check ${ok?'on':''}" style="width:22px;height:22px;font-size:12px">${ok?'✓':''}</div><span class="${ok?'muted':''}">${t}</span></div>`).join("")}
   </div>
+  ${weakCardHtml()}
   <div class="label">Continue learning</div>
   ${next?`<div class="card tap" onclick="go('l/${next.id}')"><span class="pill pill-g">${m.icon} ${esc(m.title)}</span><h3 style="margin-top:8px">${esc(next.title)}</h3><div class="small muted" style="margin-top:4px">${next.minutes||5} min · tap to read or listen</div></div>`:`<div class="card">You've read every chapter. Keep cards and reps going.</div>`}
   <div class="label">Flashcards</div>
@@ -282,19 +283,49 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 /* ---------- QUIZ (optional) ---------- */
 let qz=null;
+const QSTEPS=[1,3,7];
+const qid=(m,q)=>q.id||(m.id+"|"+q.q.slice(0,40));
+const topicOf=m=>m.title;
+function allQs(){return MODS.flatMap(m=>m.quiz.map(q=>({q,m,id:qid(m,q)})));}
+function missedDue(){S.missed=S.missed||{};return allQs().filter(x=>S.missed[x.id]&&S.missed[x.id].due<=Date.now());}
+function weakTopics(){const st=S.qstat||{};return Object.keys(st).map(t=>({t,...st[t],pct:st[t].ok/st[t].n})).filter(x=>x.n>=3).sort((a,b)=>a.pct-b.pct);}
+function weakCardHtml(){const w=weakTopics().slice(0,6),md=missedDue().length;if(!w.length&&!md)return"";
+  return `<div class="card"><div class="rr"><span class="l">Weakest quiz topics</span>${md?`<button class="btn sm" onclick="qz=null;go('quiz/missed')">Redo missed (${md})</button>`:""}</div>${w.map(x=>`<div class="rr"><span class="l">${esc(x.t)}</span><span class="v ${x.pct<.6?'red':x.pct<.8?'orange':'green'}">${Math.round(x.pct*100)}%</span></div><div class="tiny muted" style="margin:-6px 0 8px">${x.kn} knowledge gap${x.kn===1?"":"s"} · ${x.pr} precision gap${x.pr===1?"":"s"}</div>`).join("")}${w.length?`<button class="btn sm" onclick="qz=null;go('quiz/weak')">Drill my 3 weakest</button>`:""}</div>`;}
+function recordQ(m,id,kind){ // kind: ok | kn | pr
+  S.qstat=S.qstat||{};S.missed=S.missed||{};const t=topicOf(m),st=S.qstat[t]=S.qstat[t]||{n:0,ok:0,kn:0,pr:0};st.n++;st[kind]++;
+  if(kind==="ok"){const e=S.missed[id];if(e){e.step++;if(e.step>=QSTEPS.length)delete S.missed[id];else e.due=Date.now()+QSTEPS[e.step]*DAY;}}
+  else S.missed[id]={step:0,due:Date.now()+QSTEPS[0]*DAY};
+  save();}
 function vQuiz(v,mid){
-  const m=MOD[mid];if(!m)return go("learn");
-  if(!qz||qz.mid!==mid)qz={mid,qs:shuffle(m.quiz),i:0,score:0,picked:null};
-  setTitle(m.title,`Quiz · ${Math.min(qz.i+1,qz.qs.length)} of ${qz.qs.length} · optional`);
-  if(qz.i>=qz.qs.length){const p=Math.round(qz.score/qz.qs.length*100);S.quiz[mid]=Math.max(S.quiz[mid]||0,p);save();
-    v.innerHTML=`<div class="card score-big"><div class="pct">${p}%</div><div class="muted" style="margin-top:8px">${qz.score} of ${qz.qs.length} · ${p>=80?'Strong. Move on.':p>=60?'Close. Run the cards once more.':'Re-read the chapters, then retry.'}</div></div><div class="rowx"><button class="btn primary" onclick="qz=null;go('m/${mid}')">Back to module</button><button class="btn" onclick="qz=null;render()">Retry</button></div>`;return;}
-  const q=qz.qs[qz.i],P=qz.picked;
-  v.innerHTML=`<div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="qq">${esc(q.q)}</div>
-  ${q.opts.map((o,i)=>`<button class="opt ${P!=null?(i===q.correct?'right':i===P?'wrong':''):''}" data-o="${i}" ${P!=null?'disabled':''}>${esc(o)}</button>`).join("")}
-  ${P!=null?`<div class="explain">${P===q.correct?'✓ ':'✗ '}${esc(q.explain)}</div><button class="btn primary" id="qNext">${qz.i+1<qz.qs.length?'Next question ›':'See my score'}</button>`:''}
-  <button class="btn ghost" style="margin-top:8px" onclick="qz=null;go('m/${mid}')">Exit quiz</button>`;
-  v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{qz.picked=+b.dataset.o;if(qz.picked===q.correct)qz.score++;render();});
-  const n=$("#qNext");if(n)n.onclick=()=>{qz.i++;qz.picked=null;render();};
+  const isSpecial=mid==="missed"||mid==="weak",m=MOD[mid];if(!m&&!isSpecial)return go("learn");
+  S.settings.qmode=S.settings.qmode||"eliminate";
+  if(!qz){ // setup screen
+    const pool=isSpecial?(mid==="missed"?missedDue():(()=>{const w=weakTopics().slice(0,3).map(x=>x.t);return allQs().filter(x=>w.includes(topicOf(x.m)));})()):m.quiz.map(q=>({q,m,id:qid(m,q)}));
+    setTitle(isSpecial?(mid==="missed"?"Redo missed":"Weakest topics"):m.title,"Quiz · optional");
+    v.innerHTML=`<div class="card"><h3>${pool.length} question${pool.length===1?"":"s"}</h3><div class="small muted" style="margin:6px 0 12px">Eliminate: tap the two options you know are wrong, lock in, then choose between the last two. Normal: just pick one.</div><div class="seg"><button class="${S.settings.qmode==='eliminate'?'on':''}" data-qm="eliminate">Eliminate</button><button class="${S.settings.qmode==='normal'?'on':''}" data-qm="normal">Normal</button></div><button class="btn primary" style="margin-top:12px" id="qStart" ${pool.length?"":"disabled"}>Start</button></div>${!isSpecial?weakCardHtml():""}`;
+    v.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{S.settings.qmode=b.dataset.qm;save();render();});
+    $("#qStart").onclick=()=>{qz={mid,qs:shuffle(pool),i:0,score:0,kn:0,pr:0,stage:"pick",elim:[],cur:null,picked:null};render();};
+    return;
+  }
+  setTitle(isSpecial?"Quiz":m.title,`Quiz · ${Math.min(qz.i+1,qz.qs.length)} of ${qz.qs.length}`);
+  if(qz.i>=qz.qs.length){const p=Math.round(qz.score/qz.qs.length*100);if(!isSpecial){S.quiz[mid]=Math.max(S.quiz[mid]||0,p);save();}
+    v.innerHTML=`<div class="card score-big"><div class="pct">${p}%</div><div class="muted" style="margin-top:8px">${qz.score} of ${qz.qs.length} · ${qz.kn} knowledge gap${qz.kn===1?"":"s"} · ${qz.pr} precision gap${qz.pr===1?"":"s"}</div></div>${weakCardHtml()}<div class="rowx"><button class="btn primary" onclick="qz=null;go('${isSpecial?'learn':'m/'+mid}')">${isSpecial?"Done":"Back to module"}</button><button class="btn" onclick="qz=null;render()">Again</button></div>`;return;}
+  const x=qz.qs[qz.i],q=x.q;
+  if(!qz.cur||qz.cur.id!==x.id){qz.cur={id:x.id,order:shuffle(q.opts.map((_,i)=>i))};qz.stage=S.settings.qmode==="eliminate"?"elim":"pick";qz.elim=[];qz.picked=null;qz.revealed=false;}
+  const ord=qz.cur.order,role=i=>q.roles?q.roles[i]:(i===q.correct?"correct":"wrong");
+  const shown=qz.stage==="pick"&&S.settings.qmode==="eliminate"&&!qz.revealed?ord.filter(i=>!qz.elim.includes(i)):ord;
+  const P=qz.picked,done=P!=null||qz.revealed;
+  v.innerHTML=`<div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="tiny muted">${esc(topicOf(x.m))}${S.settings.qmode==="eliminate"&&!done?` · ${qz.stage==="elim"?"tap two wrong options":"choose between the last two"}`:""}</div><div class="qq">${esc(q.q)}</div>
+  ${shown.map(i=>{const cls=done?(i===q.correct?'right':i===P?'wrong':''):(qz.stage==="elim"&&qz.elim.includes(i)?'gone':'');return `<button class="opt ${cls}" data-o="${i}" ${done?'disabled':''}>${esc(q.opts[i])}</button>`;}).join("")}
+  ${qz.stage==="elim"&&!done?`<button class="btn primary" id="qLock" ${qz.elim.length===2?'':'disabled'}>Lock in my two eliminations</button>`:""}
+  ${done?`<div class="explain">${P===q.correct?'✓ ':'✗ '}${esc(q.explain)}${q.src?`<div class="tiny muted" style="margin-top:6px">Source: ${esc(q.src)}</div>`:""}${q.trap?`<div class="tiny" style="margin-top:6px"><b>Trap:</b> ${esc(q.trap)}</div>`:""}${qz.revealed?`<div class="tiny muted" style="margin-top:6px">You eliminated the correct answer, so this counts as a miss.</div>`:""}</div><button class="btn primary" id="qNext">${qz.i+1<qz.qs.length?'Next question ›':'See my score'}</button>`:""}
+  <button class="btn ghost" style="margin-top:8px" onclick="qz=null;go('${isSpecial?'learn':'m/'+mid}')">Exit quiz</button>`;
+  const finish=(kind)=>{if(kind==="ok")qz.score++;else if(kind==="pr")qz.pr++;else qz.kn++;recordQ(x.m,x.id,kind);};
+  v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
+    if(qz.stage==="elim"){const k=qz.elim.indexOf(i);if(k>=0)qz.elim.splice(k,1);else if(qz.elim.length<2)qz.elim.push(i);render();return;}
+    qz.picked=i;finish(i===q.correct?"ok":role(i)==="half_right"?"pr":"kn");render();});
+  const lk=$("#qLock");if(lk)lk.onclick=()=>{if(qz.elim.includes(q.correct)){qz.revealed=true;qz.picked=null;finish("kn");}else qz.stage="pick";render();};
+  const n=$("#qNext");if(n)n.onclick=()=>{qz.i++;qz.cur=null;render();};
 }
 
 /* ---------- TOOLS ---------- */
@@ -352,7 +383,7 @@ function calc(){
 
 /* ---------- MORE ---------- */
 function vMore(v,sec){
-  const items=[["scripts","📞","Call scripts","Openers, objections, probate, private money"],["search","🔎","Search","Every chapter and flashcard"],["res","🗂","Resources","Where to find data and records"],["@fl","🌴","Florida guide","Taxes, tenants, liens, insurance"],["@oh","🌰","Ohio guide","Wholesaler disclosure law, taxes, tenants"],["sheet","📋","Daily sheet","Checklist and notes"],["set","⚙️","Settings","Text size, voice, state, backup"],["about","ℹ️","About & install","What this is, how to add to Home Screen"]];
+  const items=[["scripts","📞","Call scripts","Openers, objections, probate, private money"],["search","🔎","Search","Every chapter and flashcard"],["res","🗂","Resources","Where to find data and records"],["@fl","🌴","Florida guide","Taxes, tenants, liens, insurance"],["@oh","🌰","Ohio guide","Wholesaler disclosure law, taxes, tenants"],["backup","💾","Backup & restore","Save or restore your progress on this phone"],["sheet","📋","Daily sheet","Checklist and notes"],["set","⚙️","Settings","Text size, voice, state, backup"],["about","ℹ️","About & install","What this is, how to add to Home Screen"]];
   if(!sec){setTitle("THE WEALTH BIBLE","More");v.innerHTML=`<div class="card" style="padding:0 8px">${items.map(([k,i,t,s])=>`<div class="list-item" onclick="go('${k[0]==='@'?'m/'+k.slice(1):'more/'+k}')"><span class="ic">${i}</span><div class="body"><div class="ttl">${t}</div><div class="sub">${s}</div></div><span class="chev">›</span></div>`).join("")}</div>`;return;}
   if(sec==="scripts"){setTitle("Call scripts","More");v.innerHTML=`<div class="small muted" style="margin-bottom:10px">Swap in your name and company. Read the calling-law chapter in Marketing From Scratch before you dial.</div>`+BIBLE.ex.scripts.map(s=>`<div class="card"><h3 style="margin-bottom:8px">${esc(s.title)}</h3><div class="scr">${s.body.replace(/<span class="speaker (you|them)">/g,'<span class="$1">').replace(/<br\s*\/?>/g,"\n")}</div></div>`).join("");return;}
   if(sec==="res"){setTitle("Resources","More");const cats=[...new Set(BIBLE.ex.resources.map(r=>r.cat))];v.innerHTML=cats.map(c=>`<div class="label">${esc(c)}</div>`+BIBLE.ex.resources.filter(r=>r.cat===c).map(r=>`<div class="card" style="padding:12px 14px"><div style="font-weight:700">${esc(r.title)}</div><div class="small blue">${esc(r.url)}</div><div class="small muted" style="margin-top:4px">${esc(r.desc)}</div></div>`).join("")).join("");return;}
@@ -374,6 +405,15 @@ function vMore(v,sec){
     $("#impB").onclick=()=>$("#imp").click();
     $("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.srs)throw 0;S={...DEF(),...j};save();toast("Backup restored");render();}catch(x){toast("That isn't a valid backup");}};r.readAsText(f);};
     $("#rst").onclick=()=>{if(confirm("Erase all progress on this phone? This can't be undone.")){localStorage.removeItem("wb_state");S=load();render();}};return;}
+  if(sec==="backup"){setTitle("Backup & restore","More");
+    v.innerHTML=`<div class="card"><h3>Back up your progress</h3><p class="small muted" style="margin:6px 0 12px">Your progress lives only on this phone and this web address. Save a backup file before you clear Safari data, switch phones or switch between the app and the Claude copy.</p><button class="btn primary" id="bkSave">Save backup file</button><button class="btn" id="bkCopy" style="margin-top:8px">Copy backup text</button></div><div class="card"><h3>Restore</h3><p class="small muted" style="margin:6px 0 12px">Restoring replaces the progress on this phone with the backup.</p><input type="file" accept=".json,application/json" id="bkFile"><div class="f" style="margin-top:10px"><label>Or paste backup text</label><textarea id="bkTxt" rows="3" style="width:100%"></textarea></div><button class="btn" id="bkGo">Restore from text</button></div>`;
+    const dump=()=>{const keys={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith("wb_"))keys[k]=localStorage.getItem(k);}return JSON.stringify({app:"wealth-bible",v:1,saved:new Date().toISOString(),keys});};
+    const restore=t=>{try{const j=JSON.parse(t);if(j.app!=="wealth-bible"||!j.keys)throw 0;Object.keys(j.keys).forEach(k=>{if(k.startsWith("wb_"))localStorage.setItem(k,j.keys[k]);});toast("Restored");setTimeout(()=>location.reload(),600);}catch(e){toast("That is not a Wealth Bible backup");}};
+    $("#bkSave").onclick=()=>{const b=new Blob([dump()],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="wealth-bible-backup-"+today()+".json";document.body.appendChild(a);a.click();a.remove();toast("Backup saved");};
+    $("#bkCopy").onclick=()=>copyText(dump());
+    $("#bkFile").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(restore);};
+    $("#bkGo").onclick=()=>restore($("#bkTxt").value);
+    return;}
   if(sec==="about"){setTitle("About","More");v.innerHTML=`<div class="card about"><h2 style="margin-bottom:10px">The Wealth Bible</h2><p>A free, self-paced study system for building a rental portfolio with the BRRRR method: buy, rehab, rent, refinance, repeat. It starts from zero and covers how wealth is actually built, deal math, leverage, the tax code, marketing, sales, contracts, AI, daily habits, scaling, and state rules for Florida and Ohio.</p><p><b>${MODS.length}</b> modules · <b>${ALL_LESSONS.length}</b> chapters · <b>${ALL_CARDS.length}</b> flashcards · <b>${QUIZ_TOTAL}</b> quiz questions · <b>8</b> calculators.</p><p><b>How to use it:</b> each module runs Read → Cards → Quiz. Nothing is locked, quizzes are optional, and ☰ Jump takes you anywhere. Ten minutes of cards a day beats a three-hour weekend cram.</p><p><b>Add to your iPhone:</b> open this page in Safari, tap the Share button, then "Add to Home Screen." It opens full-screen like an app and works offline.</p><p><b>Not advice.</b> This is education, not legal, tax, or investment advice. Laws and rates change. Legal and tax chapters cite their sources; confirm with a CPA, attorney, or lender before you act.</p></div>`;return;}
   go("more");
 }
