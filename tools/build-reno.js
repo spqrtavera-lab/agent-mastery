@@ -31,16 +31,16 @@ projs.forEach(p=>{
   if(on.length)B.push({h:"Order of work and grade choice",p:on.join("\n")});
   p.steps.forEach((st,i)=>{
     const lines=[st.what];
-    if(rows(st.mat).length)lines.push("Parts: "+st.mat.map(lineTxt).join("; ")+".");
-    if(rows(st.lab).length)lines.push("Labor: "+st.lab.map(lineTxt).join("; ")+".");
     if(st.permit)lines.push("Permit: "+st.permit);
     if(rows(st.done).length)lines.push("Done when: "+st.done.join("; ")+".");
     B.push({h:`Step ${i+1}: ${st.title} (${st.trade}, ${days(st.days)})`,p:lines.join("\n")});
+    const tbl=(label,arr)=>{if(!arr.length)return;B.push({table:{head:[label,"Qty","Rental $","Retail $"],rows:arr.map(x=>x.q>0?[x.n+(x.note?" ("+x.note+")":""),num(x.q)+" "+x.u,$(x.q*x.r),$(x.q*x.t)]:[x.n+" (if needed"+(x.note?": "+x.note:"")+")","–",x.r?$(x.r)+"/"+x.u:"–",x.t?$(x.t)+"/"+x.u:"–"])}});};
+    tbl("Parts",rows(st.mat));tbl("Labor",rows(st.lab));
     if(rows(st.watch).length)B.push({trap:st.watch.join(" ")});
   });
   const shop=new Map();
   p.steps.forEach(st=>rows(st.mat).forEach(m=>{if(m.q>0){const k=m.n+"|"+m.u;const e=shop.get(k)||{n:m.n,u:m.u,q:0};e.q+=m.q;shop.set(k,e);}}));
-  if(shop.size)B.push({h:"Shopping list (all steps)",p:[...shop.values()].map(e=>`${e.n}: ${num(e.q)} ${e.u}`).join("\n")});
+  if(shop.size)B.push({copy:{label:"Shopping list (all steps)",lines:[...shop.values()].map(e=>`${e.n}: ${num(e.q)} ${e.u}`)}});
   const tr=total(p,"r"),tt=total(p,"t");
   B.push({example:`Total by grade, base scope, materials plus labor. "If needed" lines are not included and come on top: rental grade ${$(tr)}, retail grade ${$(tt)}. ${NOTE}`});
   B.push({carry:`${p.title}: rental ${rangeTxt(p.bench.R)}. Retail ${rangeTxt(p.bench.T)}.`});
@@ -155,10 +155,16 @@ projs.forEach(p=>{
   });
 });
 
+// ---------- rehab pricer presets (midpoint of each benchmark range)
+const PM={roof:"roof",hvac:"ac",elec:"panel",plumb:"waterheater",kit:"kitchen-full",bath:"bath-full",floor:"lvp",paint:"paint",win:"windows",ext:"yard",misc:"ops"};
+const mid=r=>Math.round((r[0]+r[1])/2/100)*100;
+const PID=Object.fromEntries(D.projects.map(p=>[p.id,p]));
+const presets={label:"Build Cards midpoints",note:NOTE,rental:{},retail:{}};
+Object.entries(PM).forEach(([k,id])=>{presets.rental[k]=mid(PID[id].bench.R);presets.retail[k]=mid(PID[id].bench.T);});
 // ---------- module
 const M={id:"m17",part:2,title:"Renovation Build Cards",icon:"🧱",
  summary:`How to scope, order, price and sequence a rehab one project at a time: bathrooms, kitchens, roof, AC, repipe and more. Every chapter gives the order of work, the parts and labor by grade, the red flags and a done-when checklist. ${NOTE}`,
- minutes:lessons.reduce((n,l)=>n+l.minutes,0),lessons,cards,quiz,
+ minutes:lessons.reduce((n,l)=>n+l.minutes,0),lessons,cards,quiz,presets,
  drills:[
   "Pick one project chapter and write your own scope for it in the order of work, with a quantity and unit on every line.",
   "Take a real bid and line it up against a chapter's parts and labor, step by step. Circle every line the bid leaves out.",

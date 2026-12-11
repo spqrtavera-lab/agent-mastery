@@ -95,7 +95,7 @@ function speak(text){
   speaking=true;if(b)b.textContent="⏸ Pause";
 }
 const spokenize=s=>String(s).replace(/×/g," times ").replace(/÷/g," divided by ").replace(/→/g,", gives ").replace(/≤/g," at most ").replace(/≥/g," at least ").replace(/\|/g,". ").replace(/−/g," minus ").replace(/~/g,"about ");
-function lessonText(l){return spokenize([l.title+"."].concat(l.blocks.map(b=>b.h!==undefined?`${b.h}. ${b.p||""}`:b.formula?`Formula. ${b.formula}.`:b.example?`Example. ${b.example}`:b.carry?`The number to carry. ${b.carry}`:b.trap?`Watch out. ${b.trap}`:b.state?`${b.state.fl?"In Florida. "+b.state.fl:""} ${b.state.oh?"In Ohio. "+b.state.oh:""}`:"")).join(" "));}
+function lessonText(l){return spokenize([l.title+"."].concat(l.blocks.map(b=>b.h!==undefined?`${b.h}. ${b.p||""}`:b.formula?`Formula. ${b.formula}.`:b.example?`Example. ${b.example}`:b.carry?`The number to carry. ${b.carry}`:b.trap?`Watch out. ${b.trap}`:b.list||b.ol?(b.list||b.ol).join(". "):b.state?`${b.state.fl?"In Florida. "+b.state.fl:""} ${b.state.oh?"In Ohio. "+b.state.oh:""}`:"")).join(" "));}
 
 /* ---------- TODAY ---------- */
 function vToday(v){
@@ -163,8 +163,10 @@ function vModule(v,id){
   v.querySelectorAll(".cb").forEach(x=>x.onclick=()=>{const k=x.dataset.k;S.checks[k]=!S.checks[k];save();x.classList.toggle("on");x.querySelector(".box").textContent=S.checks[k]?"✓":"";});
   $("#doneBtn").onclick=()=>{S.done[id]=!S.done[id];save();toast(S.done[id]?"Module complete":"Module reopened");render();};
 }
+let COPYTXT=[];
+function copyText(t){const done=()=>toast("Copied");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fb());else fb();function fb(){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){}a.remove();done();}}
 function vLesson(v,id){
-  const l=LESSON[id];if(!l)return go("learn");
+  COPYTXT=[];const l=LESSON[id];if(!l)return go("learn");
   const m=MOD[l.mod],i=m.lessons.findIndex(x=>x.id===id),prev=m.lessons[i-1],next=m.lessons[i+1],st=S.settings.state;
   setTitle(m.title,`Chapter ${i+1} of ${m.lessons.length}`);
   let h=`<div class="lesson"><span class="pill pill-g">${m.icon} ${esc(m.title)}</span><h1 style="margin-top:8px">${esc(l.title)}</h1><div class="meta">Chapter ${i+1} · ${l.minutes||5} min${S.read[id]?' · ✓ read':''}</div>
@@ -176,11 +178,15 @@ function vLesson(v,id){
     else if(b.carry)h+=`<div class="block"><div class="carry"><b>The number to carry</b>${esc(b.carry)}</div></div>`;
     else if(b.trap)h+=`<div class="block"><div class="trap"><b>Trap</b>${esc(b.trap)}</div></div>`;
     else if(b.state)h+=`<div class="block"><div class="state">${b.state.fl?`<div style="${st==='fl'?'border-color:var(--orange)':''}"><b>🌴 FLORIDA</b>${esc(b.state.fl)}</div>`:""}${b.state.oh?`<div style="${st==='oh'?'border-color:var(--orange)':''}"><b>🌰 OHIO</b>${esc(b.state.oh)}</div>`:""}</div></div>`;
+    else if(b.list||b.ol){const t=b.list?"ul":"ol";h+=`<div class="block"><${t} class="bl">${(b.list||b.ol).map(x=>`<li>${esc(x)}</li>`).join("")}</${t}></div>`;}
+    else if(b.table)h+=`<div class="block tscroll"><table class="tbl"><thead><tr>${b.table.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    else if(b.copy){COPYTXT.push(b.copy.lines.join("\n"));h+=`<details class="block shop"><summary>🛒 ${esc(b.copy.label)} · ${b.copy.lines.length} items</summary><ul class="bl">${b.copy.lines.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="btn sm primary" data-copy="${COPYTXT.length-1}">Copy list</button></details>`;}
     else if(b.sources)h+=`<div class="block sources"><b class="tiny" style="letter-spacing:.1em">SOURCES</b>${b.sources.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join("")}</div>`;
   });
   h+=`<button class="btn ${S.read[id]?'':'primary'}" id="readBtn">${next?(S.read[id]?'Next chapter ›':'✓ Mark read & next chapter'):(S.read[id]?'Back to module':'✓ Mark read & finish module')}</button>
   <div class="lesson-nav"><button class="btn ghost" ${prev?`onclick="go('l/${prev.id}')"`:'disabled'}>‹ Prev</button><button class="btn ghost" onclick="sess=null;go('cs/${m.id}')">🃏 Cards</button><button class="btn ghost" onclick="${next?`go('l/${next.id}')`:`go('m/${m.id}')`}">${next?'Skip ›':'Module'}</button></div></div>`;
   v.innerHTML=h;
+  v.querySelectorAll("[data-copy]").forEach(bt=>bt.onclick=()=>copyText(COPYTXT[+bt.dataset.copy]));
   $("#lsBtn").onclick=()=>speak(lessonText(l));
   $("#rateSel").onchange=e=>{S.settings.rate=parseFloat(e.target.value);save();stopSpeak();};
   $("#readBtn").onclick=()=>{if(!S.read[id])S.read[id]=today();save();if(next)go("l/"+next.id);else{toast("Module read. Try the cards.");go("m/"+m.id);}};
@@ -250,6 +256,7 @@ const num=(id,label,def)=>{if(TV[id]==null)TV[id]=def;return`<div class="f"><lab
 const pick=(id,label,opts,def)=>{if(TV[id]==null)TV[id]=def;return`<div class="f"><label>${label}</label><select data-tv="${id}" data-s="1">${opts.map(([v,l])=>`<option value="${v}" ${String(TV[id])===String(v)?'selected':''}>${l}</option>`).join("")}</select></div>`;};
 const rr=(l,v,c)=>`<div class="rr"><span class="l">${l}</span><span class="v ${c||''}">${v}</span></div>`;
 let curTool="";
+function rehabPresets(){const P=(MOD.m17||{}).presets;if(!P)return"";return`<div class="f"><label>Load ${esc(P.label)}</label><div style="display:flex;gap:8px"><button class="btn sm" data-preset="rental">Rental grade</button><button class="btn sm" data-preset="retail">Retail grade</button></div><div class="tiny muted" style="margin-top:6px">${esc(P.note)} Fills every line; edit after.</div></div>`;}
 function vTool(v,id){
   const t=TOOLS.find(x=>x[0]===id);if(!t)return go("tools");curTool=id;setTitle(t[2],"Calculator");
   const F={
@@ -260,10 +267,11 @@ function vTool(v,id){
     dep:()=>num("basis","Purchase price + closing costs $",180000)+num("land","Land share of value %",20)+num("imp","Capital improvements $",35000)+num("brk","Your tax bracket %",22)+num("cseg","Share reclassified by cost seg %",25),
     heloc:()=>num("hv","Home value $",350000)+num("hb","Mortgage balance $",220000)+num("cltv","Lender's max CLTV %",85)+num("hr","HELOC rate %",8.5)+num("use","Amount you'd draw $",50000)+num("mo","Months until the refi pays it back",9),
     mkt:()=>num("spend","Monthly marketing spend $",1000)+num("cpl","Cost per lead $",60)+num("l2a","Leads → appointments %",20)+num("a2o","Appointments → offers %",60)+num("o2d","Offers → signed deals %",10)+num("fee","Average profit per deal $",12000),
-    rehab:()=>[["roof","Roof"],["hvac","HVAC"],["elec","Electrical / panel"],["plumb","Plumbing / water heater"],["kit","Kitchen"],["bath","Bathrooms"],["floor","Flooring"],["paint","Paint inside & out"],["win","Windows & doors"],["ext","Exterior & landscaping"],["misc","Permits, dumpster, misc"]].map(([k,l])=>num("rh_"+k,l+" $",0)).join("")+num("rcont","Contingency %",20),
+    rehab:()=>[["roof","Roof"],["hvac","HVAC"],["elec","Electrical / panel"],["plumb","Plumbing / water heater"],["kit","Kitchen"],["bath","Bathrooms"],["floor","Flooring"],["paint","Paint inside & out"],["win","Windows & doors"],["ext","Exterior & landscaping"],["misc","Permits, dumpster, misc"]].map(([k,l])=>num("rh_"+k,l+" $",0)).join("")+num("rcont","Contingency %",20)+rehabPresets(),
   };
   v.innerHTML=`<div class="card">${F[id]()}</div><div class="label">Results</div><div class="card" id="out"></div>${id==="nw"?`<button class="btn" id="snap">Save today's snapshot</button><div class="label">History</div><div class="card small">${S.nw.length?S.nw.slice(-12).reverse().map(x=>rr(x.d,fmt$(x.v),x.v>=0?'green':'red')).join(""):'<span class="muted">No snapshots yet. Stored only on this phone.</span>'}</div>`:''}`;
   v.querySelectorAll("[data-tv]").forEach(el=>el.addEventListener(el.dataset.s?"change":"input",()=>{TV[el.dataset.tv]=el.dataset.s?el.value:(parseFloat(el.value)||0);saveTV();calc();}));
+  v.querySelectorAll("[data-preset]").forEach(bt=>bt.onclick=()=>{const P=MOD.m17.presets[bt.dataset.preset];Object.keys(P).forEach(k=>TV["rh_"+k]=P[k]);saveTV();vTool(v,id);toast("Loaded "+bt.dataset.preset+" grade");});
   const sn=$("#snap");if(sn)sn.onclick=()=>{S.nw.push({d:today(),v:(+TV.a1+ +TV.a2+ +TV.a3+ +TV.a4)-(+TV.l1+ +TV.l2+ +TV.l3)});save();toast("Snapshot saved");render();};
   calc();
 }

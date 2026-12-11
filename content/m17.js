@@ -4,7 +4,7 @@ BIBLE.register({
  "title": "Renovation Build Cards",
  "icon": "🧱",
  "summary": "How to scope, order, price and sequence a rehab one project at a time: bathrooms, kitchens, roof, AC, repipe and more. Every chapter gives the order of work, the parts and labor by grade, the red flags and a done-when checklist. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order.",
- "minutes": 111,
+ "minutes": 113,
  "lessons": [
   {
    "id": "m17-01",
@@ -93,7 +93,7 @@ BIBLE.register({
   {
    "id": "m17-02",
    "title": "Outside: Roof: Full Shingle Replacement",
-   "minutes": 4,
+   "minutes": 5,
    "blocks": [
     {
      "h": "Scope and benchmark",
@@ -105,28 +105,202 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Measure, pull permit history, set the age wall (You, 0.5 days)",
-     "p": "Pull the permit record for the last re-roof year. Measure roof area: footprint plus 5 to 12 percent for pitch. 15 years or older is a replacement for the insurer even if it does not leak. Photograph pipe boots, rake edges and granules in the downspouts.\nParts: Permit: Lakeland flat $72, Polk $85 (1 ea).\nPermit: Always required. Lakeland flat fee $72; Polk County $85.\nDone when: Roof age from permit record; Squares counted with waste; Decking reserve decided by year built."
+     "p": "Pull the permit record for the last re-roof year. Measure roof area: footprint plus 5 to 12 percent for pitch. 15 years or older is a replacement for the insurer even if it does not leak. Photograph pipe boots, rake edges and granules in the downspouts.\nPermit: Always required. Lakeland flat fee $72; Polk County $85.\nDone when: Roof age from permit record; Squares counted with waste; Decking reserve decided by year built."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Permit: Lakeland flat $72, Polk $85 (re-roof always needs a permit)",
+        "1 ea",
+        "$78",
+        "$85"
+       ]
+      ]
+     }
     },
     {
      "trap": "15 years or older: insurance wall. Replace it. Two layers on the rake edge means tear-off is extra. Fresh storm: roofing labor can double. Wait out the surge or price it in."
     },
     {
      "h": "Step 2: Tear-off, haul and deck inspection (Roofing crew, 1 day)",
-     "p": "Strip to the deck, haul to the dumpster, then walk the deck and mark every soft or delaminated sheet before anyone covers it. Rotten sheathing is the standard surprise.\nParts: Dumpster, roofing debris (30 yd) (1 ea); if needed: Decking reserve, pre-1995 houses (conditional).\nLabor: Tear-off and cleanup, 20 squares (20 sq).\nDone when: Every bad sheet replaced and re-nailed to code; Deck swept clean."
+     "p": "Strip to the deck, haul to the dumpster, then walk the deck and mark every soft or delaminated sheet before anyone covers it. Rotten sheathing is the standard surprise.\nDone when: Every bad sheet replaced and re-nailed to code; Deck swept clean."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Dumpster, roofing debris (30 yd) (heavy: shingles go by weight)",
+        "1 ea",
+        "$550",
+        "$650"
+       ],
+       [
+        "Decking reserve, pre-1995 houses (conditional) (if needed: $80 to $150 a sheet; carry $1,500 pre-1995)",
+        "–",
+        "$95/sheet",
+        "$125/sheet"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tear-off and cleanup, 20 squares",
+        "20 sq",
+        "$1,500",
+        "$1,800"
+       ]
+      ]
+     }
     },
     {
      "trap": "Black or soft sheathing: replace, do not nail over it. Any rafter or truss-tail rot at the eave goes on the carpentry card, not here."
     },
     {
      "h": "Step 3: Dry-in: secondary water barrier and underlayment (Roofing crew, 0.5 days)",
-     "p": "Seal the deck seams with peel-and-stick tape or full self-adhered membrane for the secondary water barrier, then synthetic underlayment. Ring-shank nails on the deck.\nParts: Self-adhered membrane or seam tape (1 ls); Synthetic underlayment (21 sq); Drip edge, 170 LF (170 lf); Ring-shank nails (1 ls).\nLabor: Dry-in labor (20 sq).\nDone when: Permit inspection: dry-in or deck nail pattern passed."
+     "p": "Seal the deck seams with peel-and-stick tape or full self-adhered membrane for the secondary water barrier, then synthetic underlayment. Ring-shank nails on the deck.\nDone when: Permit inspection: dry-in or deck nail pattern passed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Self-adhered membrane or seam tape",
+        "1 ls",
+        "$350",
+        "$550"
+       ],
+       [
+        "Synthetic underlayment",
+        "21 sq",
+        "$588",
+        "$840"
+       ],
+       [
+        "Drip edge, 170 LF (gutter apron on eaves, rake on gables)",
+        "170 lf",
+        "$238",
+        "$374"
+       ],
+       [
+        "Ring-shank nails",
+        "1 ls",
+        "$60",
+        "$80"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Dry-in labor",
+        "20 sq",
+        "$1,100",
+        "$1,400"
+       ]
+      ]
+     }
     },
     {
      "trap": "Missing secondary water barrier is a wind-mitigation and insurance problem. A bid with no line for drip edge left something out."
     },
     {
      "h": "Step 4: Shingles, flashing and vents (Roofing crew, 2 days)",
-     "p": "Starter strip, architectural shingles, step flashing at every wall, new pipe boots, new ridge vent if you are already open, ridge cap shingles.\nParts: Architectural shingles, 21 squares with waste (21 sq); Starter strip and ridge cap (1 ls); Pipe boots and roof jacks (4) (4 ea); Step flashing and valley metal (1 ls); Ridge vent, 40 LF (40 lf).\nLabor: Install shingles and flashing (20 sq).\nDone when: Every penetration boot replaced; Ridge vent open and capped."
+     "p": "Starter strip, architectural shingles, step flashing at every wall, new pipe boots, new ridge vent if you are already open, ridge cap shingles.\nDone when: Every penetration boot replaced; Ridge vent open and capped."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Architectural shingles, 21 squares with waste (30-year architectural is the rental standard)",
+        "21 sq",
+        "$2,478",
+        "$3,150"
+       ],
+       [
+        "Starter strip and ridge cap",
+        "1 ls",
+        "$330",
+        "$520"
+       ],
+       [
+        "Pipe boots and roof jacks (4) (old lead or neoprene boots are the usual leak)",
+        "4 ea",
+        "$64",
+        "$104"
+       ],
+       [
+        "Step flashing and valley metal",
+        "1 ls",
+        "$220",
+        "$340"
+       ],
+       [
+        "Ridge vent, 40 LF ($7 to $15 a foot, add when open anyway)",
+        "40 lf",
+        "$280",
+        "$600"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install shingles and flashing",
+        "20 sq",
+        "$4,700",
+        "$5,400"
+       ]
+      ]
+     }
     },
     {
      "trap": "Reusing old flashing is how the new roof leaks in year two. Ask for a photo of the nail line before the next course goes over it."
@@ -139,8 +313,22 @@ BIBLE.register({
      "trap": "No final means no insurance credit and a failed refinance appraisal item. Pay the last draw only after final and lien release."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Permit: Lakeland flat $72, Polk $85: 1 ea\nDumpster, roofing debris (30 yd): 1 ea\nSelf-adhered membrane or seam tape: 1 ls\nSynthetic underlayment: 21 sq\nDrip edge, 170 LF: 170 lf\nRing-shank nails: 1 ls\nArchitectural shingles, 21 squares with waste: 21 sq\nStarter strip and ridge cap: 1 ls\nPipe boots and roof jacks (4): 4 ea\nStep flashing and valley metal: 1 ls\nRidge vent, 40 LF: 40 lf"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Permit: Lakeland flat $72, Polk $85: 1 ea",
+       "Dumpster, roofing debris (30 yd): 1 ea",
+       "Self-adhered membrane or seam tape: 1 ls",
+       "Synthetic underlayment: 21 sq",
+       "Drip edge, 170 LF: 170 lf",
+       "Ring-shank nails: 1 ls",
+       "Architectural shingles, 21 squares with waste: 21 sq",
+       "Starter strip and ridge cap: 1 ls",
+       "Pipe boots and roof jacks (4): 4 ea",
+       "Step flashing and valley metal: 1 ls",
+       "Ridge vent, 40 LF: 40 lf"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $12,536, retail grade $15,893. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -168,32 +356,217 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Remove gutters and rotten fascia (Carpenter, 1 day)",
-     "p": "Strip gutters, pull the cladding and cut out soft fascia. Check the rafter tails behind it. Sister or splice anything that is spongy.\nParts: Fascia board, primed pine or PVC trim (170 LF) (170 lf); if needed: Rafter tail repair lumber and fasteners (conditional).\nLabor: Carpenter: fascia and tail repair (170 lf).\nDone when: Solid wood at every fastener point."
+     "p": "Strip gutters, pull the cladding and cut out soft fascia. Check the rafter tails behind it. Sister or splice anything that is spongy.\nDone when: Solid wood at every fastener point."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Fascia board, primed pine or PVC trim (170 LF) (PVC lasts longer but costs more)",
+        "170 lf",
+        "$306",
+        "$765"
+       ],
+       [
+        "Rafter tail repair lumber and fasteners (conditional) (if needed: $25 to $60 per LF installed)",
+        "–",
+        "$8/lf",
+        "$12/lf"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Carpenter: fascia and tail repair (carpenter $45 to $70 an hour)",
+        "170 lf",
+        "$1,190",
+        "$2,040"
+       ]
+      ]
+     }
     },
     {
      "trap": "Check the roofer's bid does not already include fascia, or you pay twice."
     },
     {
      "h": "Step 3: Soffit (Carpenter, 1 day)",
-     "p": "Vented aluminum or vinyl soffit panels, continuous vent strip, J-channel. The vents feed the ridge vent. No vents means a hot attic and a shorter roof life.\nParts: Vented soffit panels (170 LF of 12 in) (170 lf); J-channel, fasteners and caulk (1 ls).\nLabor: Soffit install (170 lf).\nDone when: Vents clear and open to the attic."
+     "p": "Vented aluminum or vinyl soffit panels, continuous vent strip, J-channel. The vents feed the ridge vent. No vents means a hot attic and a shorter roof life.\nDone when: Vents clear and open to the attic."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Vented soffit panels (170 LF of 12 in)",
+        "170 lf",
+        "$323",
+        "$578"
+       ],
+       [
+        "J-channel, fasteners and caulk",
+        "1 ls",
+        "$120",
+        "$180"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Soffit install",
+        "170 lf",
+        "$765",
+        "$1,445"
+       ]
+      ]
+     }
     },
     {
      "trap": "Paint over rotten soffit peels in six months."
     },
     {
      "h": "Step 4: Gutters and downspouts (Gutter crew, 0.5 days)",
-     "p": "Seamless aluminum gutters pitched to downspouts. Run downspouts to splash blocks or underground drains away from the foundation, not against the slab.\nParts: Seamless 5 in aluminum gutter, 150 LF (150 lf); Downspouts (4) and elbows (4 ea); Hangers, end caps, sealant (1 ls); Splash blocks or underground drain (4 ea).\nLabor: Gutter install (150 lf).\nDone when: Water test with a hose: no pooling, no overflow."
+     "p": "Seamless aluminum gutters pitched to downspouts. Run downspouts to splash blocks or underground drains away from the foundation, not against the slab.\nDone when: Water test with a hose: no pooling, no overflow."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Seamless 5 in aluminum gutter, 150 LF (installed price runs $10 to $12 a foot)",
+        "150 lf",
+        "$630",
+        "$870"
+       ],
+       [
+        "Downspouts (4) and elbows ($80 to $120 each installed)",
+        "4 ea",
+        "$80",
+        "$136"
+       ],
+       [
+        "Hangers, end caps, sealant",
+        "1 ls",
+        "$90",
+        "$130"
+       ],
+       [
+        "Splash blocks or underground drain (underground runs $150 to $400 per drop)",
+        "4 ea",
+        "$48",
+        "$600"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Gutter install",
+        "150 lf",
+        "$675",
+        "$900"
+       ]
+      ]
+     }
     },
     {
      "trap": "Downspout dumping at the slab is where crawl-space and foundation water problems begin."
     },
     {
      "h": "Step 5: Prime and paint (Painter, 0.5 days)",
-     "p": "Prime new wood on all six sides if you can, caulk the joints, two coats exterior paint on soffit and fascia.\nParts: Primer, caulk, exterior paint (1 ls).\nLabor: Painter (1 ls).\nDone when: No bare wood showing."
+     "p": "Prime new wood on all six sides if you can, caulk the joints, two coats exterior paint on soffit and fascia.\nDone when: No bare wood showing."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Fascia board, primed pine or PVC trim (170 LF): 170 lf\nVented soffit panels (170 LF of 12 in): 170 lf\nJ-channel, fasteners and caulk: 1 ls\nSeamless 5 in aluminum gutter, 150 LF: 150 lf\nDownspouts (4) and elbows: 4 ea\nHangers, end caps, sealant: 1 ls\nSplash blocks or underground drain: 4 ea\nPrimer, caulk, exterior paint: 1 ls"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Primer, caulk, exterior paint",
+        "1 ls",
+        "$120",
+        "$190"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter",
+        "1 ls",
+        "$350",
+        "$500"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Fascia board, primed pine or PVC trim (170 LF): 170 lf",
+       "Vented soffit panels (170 LF of 12 in): 170 lf",
+       "J-channel, fasteners and caulk: 1 ls",
+       "Seamless 5 in aluminum gutter, 150 LF: 150 lf",
+       "Downspouts (4) and elbows: 4 ea",
+       "Hangers, end caps, sealant: 1 ls",
+       "Splash blocks or underground drain: 4 ea",
+       "Primer, caulk, exterior paint: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $4,697, retail grade $8,334. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -225,28 +598,163 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Pressure wash and prep (Painter, 0.5 days)",
-     "p": "Pressure wash, scrape loose paint, caulk all the hairlines and window perimeters with elastomeric caulk.\nParts: Elastomeric patch and caulk (1 ls); Masking materials (1 ls).\nLabor: Pressure wash (1 ls).\nDone when: Surface clean, dry and sound."
+     "p": "Pressure wash, scrape loose paint, caulk all the hairlines and window perimeters with elastomeric caulk.\nDone when: Surface clean, dry and sound."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Elastomeric patch and caulk",
+        "1 ls",
+        "$110",
+        "$160"
+       ],
+       [
+        "Masking materials",
+        "1 ls",
+        "$40",
+        "$60"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Pressure wash ($175 to $360)",
+        "1 ls",
+        "$175",
+        "$360"
+       ]
+      ]
+     }
     },
     {
      "trap": "Painting over mildew without bleach or a cleaner: it grows back through the new paint."
     },
     {
      "h": "Step 3: Patch the drummy sections (Plasterer, 1 day)",
-     "p": "Cut out hollow stucco back to solid, check the lath and paper behind it, then three-coat patch and float to match the texture.\nParts: Stucco mix, lath, paper, fasteners (1 ls).\nLabor: Stucco patch, 60 sq ft (60 sf).\nDone when: Patch cured seven days before paint."
+     "p": "Cut out hollow stucco back to solid, check the lath and paper behind it, then three-coat patch and float to match the texture.\nDone when: Patch cured seven days before paint."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Stucco mix, lath, paper, fasteners (60 sq ft of repair)",
+        "1 ls",
+        "$80",
+        "$140"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Stucco patch, 60 sq ft ($15 to $25 a square foot all in)",
+        "60 sf",
+        "$720",
+        "$1,320"
+       ]
+      ]
+     }
     },
     {
      "trap": "A patch that is too smooth shows through the paint. Match the texture. Cutting out stucco and finding rotten framing makes this a carpentry job."
     },
     {
      "h": "Step 4: Prime and paint (Painter, 2 days)",
-     "p": "Acrylic masonry paint for a rental, elastomeric for retail or crack-prone walls. Two coats. Cut in trim and doors last.\nParts: Masonry primer (3 gal); Exterior paint (acrylic rental / elastomeric retail), about 3,500 sq ft (3500 sf); Caulk, tape, drop cloths (1 ls).\nLabor: Painter, exterior (3500 sf).\nDone when: Two full coats, no holidays or runs."
+     "p": "Acrylic masonry paint for a rental, elastomeric for retail or crack-prone walls. Two coats. Cut in trim and doors last.\nDone when: Two full coats, no holidays or runs."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Masonry primer",
+        "3 gal",
+        "$96",
+        "$120"
+       ],
+       [
+        "Exterior paint (acrylic rental / elastomeric retail), about 3,500 sq ft (about 11 gal at 320 sf/gal)",
+        "3500 sf",
+        "$490",
+        "$1,225"
+       ],
+       [
+        "Caulk, tape, drop cloths",
+        "1 ls",
+        "$60",
+        "$90"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter, exterior ($2 to $3.50 per sq ft of wall all in)",
+        "3500 sf",
+        "$2,275",
+        "$4,200"
+       ]
+      ]
+     }
     },
     {
      "trap": "Elastomeric over unfixed cracks hides them for a year and then peels in sheets. Dark colors raise the surface temperature. Light colors last longer in Polk."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Elastomeric patch and caulk: 1 ls\nMasking materials: 1 ls\nStucco mix, lath, paper, fasteners: 1 ls\nMasonry primer: 3 gal\nExterior paint (acrylic rental / elastomeric retail), about 3,500 sq ft: 3500 sf\nCaulk, tape, drop cloths: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Elastomeric patch and caulk: 1 ls",
+       "Masking materials: 1 ls",
+       "Stucco mix, lath, paper, fasteners: 1 ls",
+       "Masonry primer: 3 gal",
+       "Exterior paint (acrylic rental / elastomeric retail), about 3,500 sq ft: 3500 sf",
+       "Caulk, tape, drop cloths: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $4,046, retail grade $7,675. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -271,35 +779,164 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Keep or replace (You, 0.5 days)",
-     "p": "On a rental, keep working aluminum single-hungs and put new screens on all of them (about $100 each, $1,400 for 14). Replace only when windows are broken, will not lock, or you are chasing an insurance wind-mitigation credit. Opening protection is all or nothing: one unrated garage door cancels every impact window.\nParts: New screens on every window (rental path) (14 ea).\nDone when: Keep-or-replace written down; Impact credit worth checked against the insurance quote."
+     "p": "On a rental, keep working aluminum single-hungs and put new screens on all of them (about $100 each, $1,400 for 14). Replace only when windows are broken, will not lock, or you are chasing an insurance wind-mitigation credit. Opening protection is all or nothing: one unrated garage door cancels every impact window.\nDone when: Keep-or-replace written down; Impact credit worth checked against the insurance quote."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "New screens on every window (rental path) (about $100 each, $1,400 for 14)",
+        "14 ea",
+        "$1,400",
+        "$0"
+       ]
+      ]
+     }
     },
     {
      "trap": "Partial is worth zero for the insurance credit. Windows, doors and garage door all have to be rated. Do not replace windows on a rental flip you are about to sell in 30 days unless buyers will pay for it."
     },
     {
      "h": "Step 2: Order and measure (impact path) (Window supplier, 0.5 days)",
-     "p": "Measure every opening twice. Impact orders are custom and run 4 to 8 weeks. Get Florida Product Approval numbers on the quote.\nParts: Impact vinyl windows, 15 openings (retail / insurance path only) (15 ea); Impact slider, 6 ft (retail / insurance path only) (1 ea).\nPermit: Permit required for all windows. Product approval number on each window.\nDone when: Product approval numbers on file; Delivery date in the schedule."
+     "p": "Measure every opening twice. Impact orders are custom and run 4 to 8 weeks. Get Florida Product Approval numbers on the quote.\nPermit: Permit required for all windows. Product approval number on each window.\nDone when: Product approval numbers on file; Delivery date in the schedule."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Impact vinyl windows, 15 openings (retail / insurance path only) ($650 to $1,100 installed; non-impact vinyl about $600)",
+        "15 ea",
+        "$0",
+        "$12,300"
+       ],
+       [
+        "Impact slider, 6 ft (retail / insurance path only) ($2,500 to $6,000 for impact, $900 to $2,200 standard)",
+        "1 ea",
+        "$0",
+        "$2,800"
+       ]
+      ]
+     }
     },
     {
      "trap": "Ordering from a quote without a site measure is how a window ends up an inch short."
     },
     {
      "h": "Step 3: Install and flash (Window installer, 1.5 days)",
-     "p": "Remove old units, inspect the buck, set new units with sealant and flashing tape, fasten into the buck, not the stucco.\nParts: Sealant, flashing tape, shims, fasteners (1 ls).\nLabor: Install, 16 units (16 ea).\nDone when: Water test each opening with a hose."
+     "p": "Remove old units, inspect the buck, set new units with sealant and flashing tape, fasten into the buck, not the stucco.\nDone when: Water test each opening with a hose."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Sealant, flashing tape, shims, fasteners",
+        "1 ls",
+        "$0",
+        "$260"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install, 16 units",
+        "16 ea",
+        "$0",
+        "$4,800"
+       ]
+      ]
+     }
     },
     {
      "trap": "Water behind the buck means a framing repair first."
     },
     {
      "h": "Step 4: Stucco returns, trim and paint (Plasterer / painter, 2 days)",
-     "p": "Patch stucco around each frame so the new window is flush, then caulk, trim and paint. Interior casing and sill if they were damaged.\nParts: Stucco patch material, caulk, trim (1 ls); Paint (1 ls).\nLabor: Stucco returns at 15 openings (15 ea).\nDone when: No gaps, no bare stucco around frames."
+     "p": "Patch stucco around each frame so the new window is flush, then caulk, trim and paint. Interior casing and sill if they were damaged.\nDone when: No gaps, no bare stucco around frames."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Stucco patch material, caulk, trim",
+        "1 ls",
+        "$0",
+        "$280"
+       ],
+       [
+        "Paint",
+        "1 ls",
+        "$0",
+        "$90"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Stucco returns at 15 openings ($1,500 to $3,000 total)",
+        "15 ea",
+        "$0",
+        "$3,000"
+       ]
+      ]
+     }
     },
     {
      "trap": "If the bid does not include returns, it is not the full price."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "New screens on every window (rental path): 14 ea\nImpact vinyl windows, 15 openings (retail / insurance path only): 15 ea\nImpact slider, 6 ft (retail / insurance path only): 1 ea\nSealant, flashing tape, shims, fasteners: 1 ls\nStucco patch material, caulk, trim: 1 ls\nPaint: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "New screens on every window (rental path): 14 ea",
+       "Impact vinyl windows, 15 openings (retail / insurance path only): 15 ea",
+       "Impact slider, 6 ft (retail / insurance path only): 1 ea",
+       "Sealant, flashing tape, shims, fasteners: 1 ls",
+       "Stucco patch material, caulk, trim: 1 ls",
+       "Paint: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,400, retail grade $23,530. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -327,28 +964,151 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Entry door (Carpenter / door installer, 1 day)",
-     "p": "Prehung steel for rental, fiberglass for retail. Insulated, new deadbolt, new threshold and weatherstrip. Rekey to the house set.\nParts: Prehung steel entry door (rental) / fiberglass (retail) (1 ea); Deadbolt and lever set (1 ea); Threshold, weatherstrip, shims and sealant (1 ls).\nLabor: Install and trim (3 hr).\nPermit: Required for exterior doors in the jurisdictions that regulate them. Confirm with the permit office.\nDone when: No daylight at the closed edges; Rekeyed to the master."
+     "p": "Prehung steel for rental, fiberglass for retail. Insulated, new deadbolt, new threshold and weatherstrip. Rekey to the house set.\nPermit: Required for exterior doors in the jurisdictions that regulate them. Confirm with the permit office.\nDone when: No daylight at the closed edges; Rekeyed to the master."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Prehung steel entry door (rental) / fiberglass (retail) ($600 to $1,500 steel; $900 to $2,800 fiberglass installed)",
+        "1 ea",
+        "$480",
+        "$1,350"
+       ],
+       [
+        "Deadbolt and lever set",
+        "1 ea",
+        "$65",
+        "$120"
+       ],
+       [
+        "Threshold, weatherstrip, shims and sealant",
+        "1 ls",
+        "$45",
+        "$80"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install and trim",
+        "3 hr",
+        "$255",
+        "$330"
+       ]
+      ]
+     }
     },
     {
      "trap": "Water behind the old frame means rotten jamb framing to repair first."
     },
     {
      "h": "Step 3: Garage door and opener (Garage door company, 1 day)",
-     "p": "16 by 7 wind-rated insulated door, new hardware, belt-drive opener with sensors. A 30-year-old chain drive with no sensors is a safety and insurance issue.\nParts: Wind-rated 16x7 garage door (with label) (1 ea); Belt-drive opener with sensors (1 ea); Hardware and weatherseal (1 ls).\nLabor: Install (1 ls).\nPermit: Permit $75 to $200 for the wind-rated door.\nDone when: Sensors stop and reverse on obstruction; Label visible inside."
+     "p": "16 by 7 wind-rated insulated door, new hardware, belt-drive opener with sensors. A 30-year-old chain drive with no sensors is a safety and insurance issue.\nPermit: Permit $75 to $200 for the wind-rated door.\nDone when: Sensors stop and reverse on obstruction; Label visible inside."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Wind-rated 16x7 garage door (with label) (the label is what you are buying)",
+        "1 ea",
+        "$1,500",
+        "$2,400"
+       ],
+       [
+        "Belt-drive opener with sensors (opener alone runs about $525 installed)",
+        "1 ea",
+        "$330",
+        "$430"
+       ],
+       [
+        "Hardware and weatherseal",
+        "1 ls",
+        "$120",
+        "$200"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install",
+        "1 ls",
+        "$250",
+        "$450"
+       ]
+      ]
+     }
     },
     {
      "trap": "A door bought without the Florida Product Approval or wind-load label cancels the impact credit."
     },
     {
      "h": "Step 4: Slider (only if it fails) (Window installer, 1 day)",
-     "p": "Replace a failed slider with a standard unit for a rental ($900 to $2,200) or impact ($2,500 to $6,000) if the rest of the house is protected.\nParts: if needed: Slider, standard (rental) / impact (retail).\nDone when: Locks and rolls with one finger."
+     "p": "Replace a failed slider with a standard unit for a rental ($900 to $2,200) or impact ($2,500 to $6,000) if the rest of the house is protected.\nDone when: Locks and rolls with one finger."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Slider, standard (rental) / impact (retail) (if needed: conditional: only if the slider fails)",
+        "–",
+        "$1,100/ea",
+        "$3,500/ea"
+       ]
+      ]
+     }
     },
     {
      "trap": "If the track is rotted the cost doubles."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Prehung steel entry door (rental) / fiberglass (retail): 1 ea\nDeadbolt and lever set: 1 ea\nThreshold, weatherstrip, shims and sealant: 1 ls\nWind-rated 16x7 garage door (with label): 1 ea\nBelt-drive opener with sensors: 1 ea\nHardware and weatherseal: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Prehung steel entry door (rental) / fiberglass (retail): 1 ea",
+       "Deadbolt and lever set: 1 ea",
+       "Threshold, weatherstrip, shims and sealant: 1 ls",
+       "Wind-rated 16x7 garage door (with label): 1 ea",
+       "Belt-drive opener with sensors: 1 ea",
+       "Hardware and weatherseal: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,045, retail grade $5,360. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -380,35 +1140,150 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Cleanup, trim and mulch (Landscaper / laborers, 1 day)",
-     "p": "Haul debris, trim bushes off the walls, edge beds, mulch 3 inches. One cubic yard covers about 108 sq ft at 3 inches.\nParts: Retail curb-appeal plantings, edging and lighting (1 ls); Mulch, 6 cu yd (6 yd); Edging and landscape fabric (1 ls).\nLabor: Cleanup crew, one day (1 ls).\nDone when: Mulch off the stucco; Overgrowth cleared from the roof."
+     "p": "Haul debris, trim bushes off the walls, edge beds, mulch 3 inches. One cubic yard covers about 108 sq ft at 3 inches.\nDone when: Mulch off the stucco; Overgrowth cleared from the roof."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Retail curb-appeal plantings, edging and lighting (retail grade only; package runs $5,000 to $9,500)",
+        "1 ls",
+        "$0",
+        "$3,200"
+       ],
+       [
+        "Mulch, 6 cu yd",
+        "6 yd",
+        "$204",
+        "$288"
+       ],
+       [
+        "Edging and landscape fabric",
+        "1 ls",
+        "$60",
+        "$140"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cleanup crew, one day (cleanup and mulch refresh about $1,500 total)",
+        "1 ls",
+        "$650",
+        "$900"
+       ]
+      ]
+     }
     },
     {
      "trap": "Mulch against the wall is a termite bridge. Keep it 6 inches off."
     },
     {
      "h": "Step 3: Sod (only bare areas) (Landscaper, 0.5 days)",
-     "p": "Bahia at $0.90 a sq ft or St. Augustine at $1.05, laid on graded, raked soil with irrigation if the lot has it.\nParts: Sod, Bahia (rental) / St. Augustine (retail), 2,000 sq ft (2000 sf).\nDone when: Watered in, rolled."
+     "p": "Bahia at $0.90 a sq ft or St. Augustine at $1.05, laid on graded, raked soil with irrigation if the lot has it.\nDone when: Watered in, rolled."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Sod, Bahia (rental) / St. Augustine (retail), 2,000 sq ft (2,000 sq ft Bahia is about $1,800)",
+        "2000 sf",
+        "$1,800",
+        "$2,100"
+       ]
+      ]
+     }
     },
     {
      "trap": "Sod over a wet, low area dies. Fix the drainage first."
     },
     {
      "h": "Step 4: Driveway repair or pour (Concrete crew, 2 days)",
-     "p": "Crack-fill or resurface a sound drive ($3 to $7 a sq ft). Pour new only if it is broken: demo $2 to $8 a sq ft, then pour about $12 a sq ft. Mudjack if it settled ($4 to $9).\nParts: if needed: Driveway: crack fill and seal (conditional); if needed: Driveway: demo and pour (conditional).\nPermit: Driveway is a permit item in Lakeland ($45).\nDone when: Slopes away from the garage."
+     "p": "Crack-fill or resurface a sound drive ($3 to $7 a sq ft). Pour new only if it is broken: demo $2 to $8 a sq ft, then pour about $12 a sq ft. Mudjack if it settled ($4 to $9).\nPermit: Driveway is a permit item in Lakeland ($45).\nDone when: Slopes away from the garage."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Driveway: crack fill and seal (conditional) (if needed: $3 to $7 a sq ft)",
+        "–",
+        "$3/sf",
+        "$7/sf"
+       ],
+       [
+        "Driveway: demo and pour (conditional) (if needed: $12 a sq ft poured plus $2 to $8 demo)",
+        "–",
+        "$12/sf",
+        "$16/sf"
+       ]
+      ]
+     }
     },
     {
      "trap": "Pouring over a bad base means it cracks again in two years."
     },
     {
      "h": "Step 5: Fence (only where it protects the deal) (Fence company, 2 days)",
-     "p": "Wood privacy at $28 to $32 a foot, vinyl at $45, chain link at $18. Posts go 24 to 30 inches deep. 150 LF of wood is about $4,200.\nParts: if needed: Wood privacy fence (conditional), 150 LF.\nPermit: Fence is a permit item in Lakeland.\nDone when: Gate latches and swings."
+     "p": "Wood privacy at $28 to $32 a foot, vinyl at $45, chain link at $18. Posts go 24 to 30 inches deep. 150 LF of wood is about $4,200.\nPermit: Fence is a permit item in Lakeland.\nDone when: Gate latches and swings."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Wood privacy fence (conditional), 150 LF (if needed: $28 to $32 wood, $45 vinyl, $18 chain link)",
+        "–",
+        "$28/lf",
+        "$45/lf"
+       ]
+      ]
+     }
     },
     {
      "trap": "A fence on the wrong side of the property line is a lawsuit. Confirm the survey pins. Fences are a repair-or-replace call: rotted bottoms and leaning posts mean replace the line."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Retail curb-appeal plantings, edging and lighting: 1 ls\nMulch, 6 cu yd: 6 yd\nEdging and landscape fabric: 1 ls\nSod, Bahia (rental) / St. Augustine (retail), 2,000 sq ft: 2000 sf"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Retail curb-appeal plantings, edging and lighting: 1 ls",
+       "Mulch, 6 cu yd: 6 yd",
+       "Edging and landscape fabric: 1 ls",
+       "Sod, Bahia (rental) / St. Augustine (retail), 2,000 sq ft: 2000 sf"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $2,714, retail grade $6,628. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -436,25 +1311,108 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Equipment: pump, filter, heater (Pool tech, 1 day)",
-     "p": "Variable-speed pump is required for new installs and cuts the power bill. Replace a dead single-speed with variable, check the filter and valves.\nParts: Variable-speed pump (1 ea); Fittings, unions, o-rings (1 ls).\nLabor: Pool tech (1.5 hr).\nDone when: Pump primes and holds pressure."
+     "p": "Variable-speed pump is required for new installs and cuts the power bill. Replace a dead single-speed with variable, check the filter and valves.\nDone when: Pump primes and holds pressure."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Variable-speed pump (about $1,400 to $2,200 installed)",
+        "1 ea",
+        "$1,100",
+        "$1,700"
+       ],
+       [
+        "Fittings, unions, o-rings",
+        "1 ls",
+        "$60",
+        "$100"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Pool tech",
+        "1.5 hr",
+        "$128",
+        "$180"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Resurface (only if rough or leaking) (Pool plasterer, 3 days)",
-     "p": "Marcite or aggregate finish. Drain, acid-wash, patch and plaster. Fill immediately and start the chemicals the same day.\nParts: if needed: Marcite resurface (conditional).\nDone when: Filled within 24 hours of plastering."
+     "p": "Marcite or aggregate finish. Drain, acid-wash, patch and plaster. Fill immediately and start the chemicals the same day.\nDone when: Filled within 24 hours of plastering."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Marcite resurface (conditional) (if needed: $4,000 to $7,000)",
+        "–",
+        "$4,000/ls",
+        "$7,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Check the water table first. Cracks in the shell mean a leak survey, not a new finish."
     },
     {
      "h": "Step 4: Screen enclosure (Screen contractor, 2 days)",
-     "p": "Re-screen ripped panels with 18/14 mesh. Check the frame for rust and the wind-load tag.\nParts: if needed: Re-screen (conditional).\nDone when: No holes, no loose panels."
+     "p": "Re-screen ripped panels with 18/14 mesh. Check the frame for rust and the wind-load tag.\nDone when: No holes, no loose panels."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Re-screen (conditional) (if needed: $1,500 to $3,500 for a full re-screen)",
+        "–",
+        "$1,500/ls",
+        "$3,500/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Pools are the first place a tenant lawsuit starts. Get the fencing and door alarms right."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Variable-speed pump: 1 ea\nFittings, unions, o-rings: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Variable-speed pump: 1 ea",
+       "Fittings, unions, o-rings: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,288, retail grade $1,980. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -486,35 +1444,173 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Load calc, permit and equipment order (HVAC contractor, 0.5 days)",
-     "p": "Manual J load calc, equipment selection, mechanical permit. Match the coil to the outdoor unit. Order the unit and the lineset set.\nParts: 3-ton heat pump condenser, 14.3 SEER2 (1 ea); Matching air handler with coil and heat strip (1 ea); Permit and manual J (1 ls).\nPermit: Mechanical permit required for every changeout.\nDone when: Permit pulled; Equipment ordered with matching coil."
+     "p": "Manual J load calc, equipment selection, mechanical permit. Match the coil to the outdoor unit. Order the unit and the lineset set.\nPermit: Mechanical permit required for every changeout.\nDone when: Permit pulled; Equipment ordered with matching coil."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "3-ton heat pump condenser, 14.3 SEER2 (AC-only for the rental is $1,000 to $1,800 cheaper than heat pump)",
+        "1 ea",
+        "$2,900",
+        "$3,800"
+       ],
+       [
+        "Matching air handler with coil and heat strip",
+        "1 ea",
+        "$2,000",
+        "$2,600"
+       ],
+       [
+        "Permit and manual J",
+        "1 ls",
+        "$120",
+        "$220"
+       ]
+      ]
+     }
     },
     {
      "trap": "Oversized units short-cycle and do not dehumidify. The tonnage should come from the load calc, not the old unit."
     },
     {
      "h": "Step 3: Remove the old system and install new (HVAC crew, 1 day)",
-     "p": "Recover the old refrigerant legally, pull the old unit and coil, set the new pad and air handler, run a new lineset, wire, drain and float switch.\nParts: New lineset, 25 ft with insulation (1 ls); Pad, whip, disconnect and breaker (1 ls); Drain line, float switch and secondary pan (1 ls); Supply and return plenum modifications (1 ls).\nLabor: Install crew, two-man day (1 ls).\nDone when: Vacuum to 500 microns held; Charge and subcool checked."
+     "p": "Recover the old refrigerant legally, pull the old unit and coil, set the new pad and air handler, run a new lineset, wire, drain and float switch.\nDone when: Vacuum to 500 microns held; Charge and subcool checked."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "New lineset, 25 ft with insulation (new lineset is standard, not optional)",
+        "1 ls",
+        "$230",
+        "$340"
+       ],
+       [
+        "Pad, whip, disconnect and breaker",
+        "1 ls",
+        "$150",
+        "$260"
+       ],
+       [
+        "Drain line, float switch and secondary pan",
+        "1 ls",
+        "$85",
+        "$160"
+       ],
+       [
+        "Supply and return plenum modifications",
+        "1 ls",
+        "$120",
+        "$260"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install crew, two-man day",
+        "1 ls",
+        "$2,400",
+        "$3,200"
+       ]
+      ]
+     }
     },
     {
      "trap": "Reusing a 20-year-old lineset is how a new system dies in year three. No float switch means the first clogged drain floods the ceiling."
     },
     {
      "h": "Step 4: Ducts: test, seal or replace (HVAC crew, 1 day)",
-     "p": "Duct leakage test. Seal and insulate if sound. Replace flex runs that are crushed, disconnected or full of moisture ($4,000 to $6,000 for a whole house).\nParts: Mastic, tape and R-6 flex (repairs) (1 ls); if needed: Full duct replacement (conditional).\nDone when: Every register has airflow; No sweating at the boot."
+     "p": "Duct leakage test. Seal and insulate if sound. Replace flex runs that are crushed, disconnected or full of moisture ($4,000 to $6,000 for a whole house).\nDone when: Every register has airflow; No sweating at the boot."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Mastic, tape and R-6 flex (repairs)",
+        "1 ls",
+        "$160",
+        "$260"
+       ],
+       [
+        "Full duct replacement (conditional) (if needed: $4,000 to $6,000, often $5,000)",
+        "–",
+        "$4,000/ls",
+        "$6,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "A new system on bad ducts is a new system that cools 70 percent of what it should."
     },
     {
      "h": "Step 5: Start-up, final and warranty (HVAC crew / you, 0.5 days)",
-     "p": "Start-up sheet, temperature split 16 to 20 degrees, thermostat set, final mechanical inspection, register the equipment warranty in your company name.\nParts: Smart or programmable thermostat (1 ea).\nDone when: Final inspection signed; Warranty registered."
+     "p": "Start-up sheet, temperature split 16 to 20 degrees, thermostat set, final mechanical inspection, register the equipment warranty in your company name.\nDone when: Final inspection signed; Warranty registered."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Smart or programmable thermostat",
+        "1 ea",
+        "$35",
+        "$160"
+       ]
+      ]
+     }
     },
     {
      "trap": "No registration on a 10-year compressor warranty means it drops to five years."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "3-ton heat pump condenser, 14.3 SEER2: 1 ea\nMatching air handler with coil and heat strip: 1 ea\nPermit and manual J: 1 ls\nNew lineset, 25 ft with insulation: 1 ls\nPad, whip, disconnect and breaker: 1 ls\nDrain line, float switch and secondary pan: 1 ls\nSupply and return plenum modifications: 1 ls\nMastic, tape and R-6 flex (repairs): 1 ls\nSmart or programmable thermostat: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "3-ton heat pump condenser, 14.3 SEER2: 1 ea",
+       "Matching air handler with coil and heat strip: 1 ea",
+       "Permit and manual J: 1 ls",
+       "New lineset, 25 ft with insulation: 1 ls",
+       "Pad, whip, disconnect and breaker: 1 ls",
+       "Drain line, float switch and secondary pan: 1 ls",
+       "Supply and return plenum modifications: 1 ls",
+       "Mastic, tape and R-6 flex (repairs): 1 ls",
+       "Smart or programmable thermostat: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $8,200, retail grade $11,260. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -546,14 +1642,98 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Permit, utility coordination and disconnect (Electrician, 0.5 days)",
-     "p": "Pull the electrical permit, schedule the utility disconnect and reconnect, order the 200 amp panel, meter can and mast if the old ones are corroded.\nParts: 200 amp main panel (40 spaces) (1 ea); Meter can and mast kit (1 ls); Permit (1 ls).\nPermit: Electrical permit and utility coordination required.\nDone when: Permit pulled; Utility date confirmed."
+     "p": "Pull the electrical permit, schedule the utility disconnect and reconnect, order the 200 amp panel, meter can and mast if the old ones are corroded.\nPermit: Electrical permit and utility coordination required.\nDone when: Permit pulled; Utility date confirmed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "200 amp main panel (40 spaces)",
+        "1 ea",
+        "$260",
+        "$420"
+       ],
+       [
+        "Meter can and mast kit (needed on a full service upgrade to about $7,000)",
+        "1 ls",
+        "$120",
+        "$380"
+       ],
+       [
+        "Permit",
+        "1 ls",
+        "$100",
+        "$180"
+       ]
+      ]
+     }
     },
     {
      "trap": "Utility reconnect lead times can run a week. That is a holding cost."
     },
     {
      "h": "Step 3: Swap the panel and re-terminate (Electrician, 1 day)",
-     "p": "New panel, new ground rod and bonding, label every circuit. Arc-fault breakers where required: many jurisdictions trigger them when the panel changes.\nParts: Breakers, standard (22 ea); Arc-fault breakers (bedrooms, living areas) (16 ea); Ground-fault breakers or outlets (kitchen, baths, garage, exterior) (6 ea); Ground rod, clamps and bonding (1 ls).\nLabor: Electrician: panel swap and terminations (22 hr).\nDone when: Every breaker labeled; Ground-fault tests pass at each outlet."
+     "p": "New panel, new ground rod and bonding, label every circuit. Arc-fault breakers where required: many jurisdictions trigger them when the panel changes.\nDone when: Every breaker labeled; Ground-fault tests pass at each outlet."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Breakers, standard",
+        "22 ea",
+        "$154",
+        "$264"
+       ],
+       [
+        "Arc-fault breakers (bedrooms, living areas) ($1,700 to $3,000 for the full set installed)",
+        "16 ea",
+        "$800",
+        "$992"
+       ],
+       [
+        "Ground-fault breakers or outlets (kitchen, baths, garage, exterior)",
+        "6 ea",
+        "$156",
+        "$288"
+       ],
+       [
+        "Ground rod, clamps and bonding",
+        "1 ls",
+        "$65",
+        "$110"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Electrician: panel swap and terminations ($65 to $125 an hour)",
+        "22 hr",
+        "$2,200",
+        "$2,860"
+       ]
+      ]
+     }
     },
     {
      "trap": "Arc-fault breakers surface hidden miswiring. Budget $2,000 for them and for finding the cause of each trip."
@@ -566,8 +1746,18 @@ BIBLE.register({
      "trap": "No final means insurance and refinance trouble. Do not pay the last draw without it."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "200 amp main panel (40 spaces): 1 ea\nMeter can and mast kit: 1 ls\nPermit: 1 ls\nBreakers, standard: 22 ea\nArc-fault breakers (bedrooms, living areas): 16 ea\nGround-fault breakers or outlets (kitchen, baths, garage, exterior): 6 ea\nGround rod, clamps and bonding: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "200 amp main panel (40 spaces): 1 ea",
+       "Meter can and mast kit: 1 ls",
+       "Permit: 1 ls",
+       "Breakers, standard: 22 ea",
+       "Arc-fault breakers (bedrooms, living areas): 16 ea",
+       "Ground-fault breakers or outlets (kitchen, baths, garage, exterior): 6 ea",
+       "Ground rod, clamps and bonding: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,855, retail grade $5,494. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -599,22 +1789,175 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Swap devices in one visit (Electrician, 1 day)",
-     "p": "New outlets and switches in white or light almond, matching plates. One visit is $40 a device. One device alone is $120.\nParts: Outlets and switches, 45 devices (45 ea); Cover plates (45 ea).\nLabor: Install, batch price (45 ea).\nDone when: All devices tested for power and polarity."
+     "p": "New outlets and switches in white or light almond, matching plates. One visit is $40 a device. One device alone is $120.\nDone when: All devices tested for power and polarity."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Outlets and switches, 45 devices",
+        "45 ea",
+        "$135",
+        "$270"
+       ],
+       [
+        "Cover plates",
+        "45 ea",
+        "$31",
+        "$63"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install, batch price (batched $40 per device all-in on rental)",
+        "45 ea",
+        "$1,530",
+        "$2,700"
+       ]
+      ]
+     }
     },
     {
      "trap": "Painted-over cover plates mean the walls get painted before the devices. Reverse the order."
     },
     {
      "h": "Step 3: Add ground-fault where missing (Electrician, 0.5 days)",
-     "p": "Six to eight ground-fault outlets at $130 to $150 each when added individually in a rental. This is the cheapest insurance and underwriting fix on the sheet.\nParts: Ground-fault outlets, 6 (6 ea).\nLabor: Electrician (6 ea).\nDone when: Test and reset at every ground-fault outlet."
+     "p": "Six to eight ground-fault outlets at $130 to $150 each when added individually in a rental. This is the cheapest insurance and underwriting fix on the sheet.\nDone when: Test and reset at every ground-fault outlet."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Ground-fault outlets, 6",
+        "6 ea",
+        "$108",
+        "$144"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Electrician ($150 each all-in)",
+        "6 ea",
+        "$660",
+        "$750"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Fixtures, fans and detectors (Electrician, 1 day)",
-     "p": "Six light fixtures at about $175, three ceiling fans at about $270, four hardwired smoke detectors at about $140. Recessed cans about $200 each if the retail plan calls for them.\nParts: Light fixtures, 6 (6 ea); Ceiling fans, 3 (3 ea); Hardwired smoke and CO detectors, 4 (4 ea); if needed: Recessed cans (conditional, retail).\nLabor: Install fixtures (6 ea); Install fans (3 ea); Install detectors (4 ea).\nDone when: Fans balanced and quiet; Smoke detectors interconnected."
+     "p": "Six light fixtures at about $175, three ceiling fans at about $270, four hardwired smoke detectors at about $140. Recessed cans about $200 each if the retail plan calls for them.\nDone when: Fans balanced and quiet; Smoke detectors interconnected."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Outlets and switches, 45 devices: 45 ea\nCover plates: 45 ea\nGround-fault outlets, 6: 6 ea\nLight fixtures, 6: 6 ea\nCeiling fans, 3: 3 ea\nHardwired smoke and CO detectors, 4: 4 ea"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Light fixtures, 6",
+        "6 ea",
+        "$330",
+        "$510"
+       ],
+       [
+        "Ceiling fans, 3",
+        "3 ea",
+        "$255",
+        "$450"
+       ],
+       [
+        "Hardwired smoke and CO detectors, 4",
+        "4 ea",
+        "$120",
+        "$220"
+       ],
+       [
+        "Recessed cans (conditional, retail) (if needed: about $200 each installed)",
+        "–",
+        "$15/ea",
+        "$40/ea"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install fixtures",
+        "6 ea",
+        "$510",
+        "$600"
+       ],
+       [
+        "Install fans",
+        "3 ea",
+        "$360",
+        "$450"
+       ],
+       [
+        "Install detectors",
+        "4 ea",
+        "$340",
+        "$380"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Outlets and switches, 45 devices: 45 ea",
+       "Cover plates: 45 ea",
+       "Ground-fault outlets, 6: 6 ea",
+       "Light fixtures, 6: 6 ea",
+       "Ceiling fans, 3: 3 ea",
+       "Hardwired smoke and CO detectors, 4: 4 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $4,380, retail grade $6,537. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -646,21 +1989,117 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Permit, shutoff and rough-in plan (Plumber, 0.5 days)",
-     "p": "Plumbing permit, manifold location, branch plan to each fixture, shutoff and new pressure regulator.\nParts: PEX tubing, 1/2 in and 3/4 in, about 600 ft (600 ft); Manifold, fittings, crimp rings and stub-outs (1 ls); Pressure-reducing valve (1 ea); Hose bibs, shutoff valves (1 ls); Permit (1 ls).\nPermit: Plumbing permit and rough/final inspection.\nDone when: Permit pulled; Pressure at the regulator confirmed."
+     "p": "Plumbing permit, manifold location, branch plan to each fixture, shutoff and new pressure regulator.\nPermit: Plumbing permit and rough/final inspection.\nDone when: Permit pulled; Pressure at the regulator confirmed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "PEX tubing, 1/2 in and 3/4 in, about 600 ft",
+        "600 ft",
+        "$300",
+        "$480"
+       ],
+       [
+        "Manifold, fittings, crimp rings and stub-outs",
+        "1 ls",
+        "$280",
+        "$420"
+       ],
+       [
+        "Pressure-reducing valve ($350 to $600 installed)",
+        "1 ea",
+        "$150",
+        "$260"
+       ],
+       [
+        "Hose bibs, shutoff valves",
+        "1 ls",
+        "$70",
+        "$130"
+       ],
+       [
+        "Permit",
+        "1 ls",
+        "$75",
+        "$120"
+       ]
+      ]
+     }
     },
     {
      "trap": "High street pressure over 80 psi ruins the new pipe and every fixture. Put a regulator in."
     },
     {
      "h": "Step 3: Run PEX through the attic and walls (Plumbers, 2 days)",
-     "p": "Cut access holes, pull PEX through the attic, drop to each fixture, connect and pressure-test for 24 hours before closing a single hole.\nLabor: Plumbing crew, two plumbers, four days (66 hr).\nDone when: Pressure test holds with gauge in place."
+     "p": "Cut access holes, pull PEX through the attic, drop to each fixture, connect and pressure-test for 24 hours before closing a single hole.\nDone when: Pressure test holds with gauge in place."
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumbing crew, two plumbers, four days ($90 to $130 an hour)",
+        "66 hr",
+        "$6,600",
+        "$8,580"
+       ]
+      ]
+     }
     },
     {
      "trap": "Pressure test BEFORE any drywall repair."
     },
     {
      "h": "Step 4: Drywall patch, texture and paint (Drywall / painter, 2 days)",
-     "p": "Patch every access hole, match the texture, prime and repaint the walls that were cut.\nParts: Drywall, mud, texture, paint and primer (1 ls).\nLabor: Drywall and paint labor (1 ls).\nDone when: Textures match; No ghosting of patches through paint."
+     "p": "Patch every access hole, match the texture, prime and repaint the walls that were cut.\nDone when: Textures match; No ghosting of patches through paint."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Drywall, mud, texture, paint and primer",
+        "1 ls",
+        "$220",
+        "$360"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Drywall and paint labor ($1,500 to $2,500 total)",
+        "1 ls",
+        "$1,300",
+        "$2,000"
+       ]
+      ]
+     }
     },
     {
      "trap": "If a repipe bid has no line for walls it is half a bid."
@@ -673,8 +2112,17 @@ BIBLE.register({
      "trap": "Check the water heater connections and add an expansion tank if missing."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "PEX tubing, 1/2 in and 3/4 in, about 600 ft: 600 ft\nManifold, fittings, crimp rings and stub-outs: 1 ls\nPressure-reducing valve: 1 ea\nHose bibs, shutoff valves: 1 ls\nPermit: 1 ls\nDrywall, mud, texture, paint and primer: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "PEX tubing, 1/2 in and 3/4 in, about 600 ft: 600 ft",
+       "Manifold, fittings, crimp rings and stub-outs: 1 ls",
+       "Pressure-reducing valve: 1 ea",
+       "Hose bibs, shutoff valves: 1 ls",
+       "Permit: 1 ls",
+       "Drywall, mud, texture, paint and primer: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $8,995, retail grade $12,350. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -699,25 +2147,95 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Run the camera before the offer (Plumber, 0.25 days)",
-     "p": "A sewer camera is $300 and tells you whether the $10,000 contingency is real. In a pre-1975 house this is the best money you will spend.\nParts: Sewer camera inspection (1 ea).\nDone when: Video saved to the deal file."
+     "p": "A sewer camera is $300 and tells you whether the $10,000 contingency is real. In a pre-1975 house this is the best money you will spend.\nDone when: Video saved to the deal file."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Sewer camera inspection ($250 to $500)",
+        "1 ea",
+        "$300",
+        "$300"
+       ]
+      ]
+     }
     },
     {
      "trap": "A clean camera deletes a $10,000 contingency and the 25 percent on top of it: worth $12,500."
     },
     {
      "h": "Step 2: Clean first if it is only roots or grease (Plumber, 0.25 days)",
-     "p": "Hydro-jet to clear roots and scale, then re-camera. Sometimes that is the whole repair.\nParts: if needed: Hydro-jet cleaning (conditional).\nDone when: Line flows clean."
+     "p": "Hydro-jet to clear roots and scale, then re-camera. Sometimes that is the whole repair.\nDone when: Line flows clean."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Hydro-jet cleaning (conditional) (if needed: about $480)",
+        "–",
+        "$480/ea",
+        "$480/ea"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Replace or line the failed section (Plumber, 3 days)",
-     "p": "Cast iron replaced under the slab with PVC, or lined in place if the pipe is round and the offsets are minor. Cleanout every 50 feet.\nParts: if needed: Cast iron replacement (conditional); if needed: Pipe lining (conditional); if needed: Cleanout (conditional).\nPermit: Plumbing permit, rough and final inspection.\nDone when: Final camera after the work; Permit final."
+     "p": "Cast iron replaced under the slab with PVC, or lined in place if the pipe is round and the offsets are minor. Cleanout every 50 feet.\nPermit: Plumbing permit, rough and final inspection.\nDone when: Final camera after the work; Permit final."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cast iron replacement (conditional) (if needed: $10,000 to $13,000; $8,000 to $20,000 range)",
+        "–",
+        "$10,000/ls",
+        "$13,000/ls"
+       ],
+       [
+        "Pipe lining (conditional) (if needed: $6,000 to $9,000)",
+        "–",
+        "$6,000/ls",
+        "$9,000/ls"
+       ],
+       [
+        "Cleanout (conditional) (if needed: $400 to $900)",
+        "–",
+        "$400/ea",
+        "$900/ea"
+       ]
+      ]
+     }
     },
     {
      "trap": "Slab cuts mean flooring and drywall repairs on top of the plumber's price. Lining does not fix a collapsed or offset section."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Sewer camera inspection: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Sewer camera inspection: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $300, retail grade $300. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -745,14 +2263,82 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Install code-complete (Plumber, 0.5 days)",
-     "p": "50 gallon, new pan with drain, expansion tank, new T&P valve and discharge line to the exterior, new flex connectors, dielectric unions. Permit pulled by the plumber.\nParts: 50 gal electric heater, 6-year (1 ea); Drain pan and drain line (1 ea); Expansion tank (1 ea); T&P valve, discharge pipe, flex connectors, unions (1 ls); Permit (1 ls).\nLabor: Plumber, half day (1 ls).\nPermit: Plumbing permit for the water heater. Required.\nDone when: Pan drain visibly open; Final inspection signed."
+     "p": "50 gallon, new pan with drain, expansion tank, new T&P valve and discharge line to the exterior, new flex connectors, dielectric unions. Permit pulled by the plumber.\nPermit: Plumbing permit for the water heater. Required.\nDone when: Pan drain visibly open; Final inspection signed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "50 gal electric heater, 6-year",
+        "1 ea",
+        "$650",
+        "$880"
+       ],
+       [
+        "Drain pan and drain line ($250 to $400 installed)",
+        "1 ea",
+        "$70",
+        "$150"
+       ],
+       [
+        "Expansion tank ($110 to $150 installed)",
+        "1 ea",
+        "$50",
+        "$80"
+       ],
+       [
+        "T&P valve, discharge pipe, flex connectors, unions",
+        "1 ls",
+        "$80",
+        "$140"
+       ],
+       [
+        "Permit",
+        "1 ls",
+        "$85",
+        "$150"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber, half day",
+        "1 ls",
+        "$480",
+        "$650"
+       ]
+      ]
+     }
     },
     {
      "trap": "Skipping the permit is the single most common insurance denial after a leak. Tankless is $3,700 to $5,600 and does not pay back on a rental."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "50 gal electric heater, 6-year: 1 ea\nDrain pan and drain line: 1 ea\nExpansion tank: 1 ea\nT&P valve, discharge pipe, flex connectors, unions: 1 ls\nPermit: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "50 gal electric heater, 6-year: 1 ea",
+       "Drain pan and drain line: 1 ea",
+       "Expansion tank: 1 ea",
+       "T&P valve, discharge pipe, flex connectors, unions: 1 ls",
+       "Permit: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,415, retail grade $2,050. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -773,32 +2359,185 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Angle stops first (Plumber, 0.25 days)",
-     "p": "Replace every angle stop under every sink and behind every toilet before anything else. Old stops seize and break when you turn them.\nParts: Angle stops and supply lines (6 fixtures) (6 ea).\nDone when: Every stop shuts off fully."
+     "p": "Replace every angle stop under every sink and behind every toilet before anything else. Old stops seize and break when you turn them.\nDone when: Every stop shuts off fully."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Angle stops and supply lines (6 fixtures) ($125 to $250 a bundle installed)",
+        "6 ea",
+        "$96",
+        "$168"
+       ]
+      ]
+     }
     },
     {
      "trap": "Stops that will not shut off mean you flood the house on the first change-out."
     },
     {
      "h": "Step 2: Toilets and wax rings (Plumber, 0.5 days)",
-     "p": "Comfort-height two-piece, new wax ring and bolts, set level on the flange, silicone the base.\nParts: Comfort-height toilet (2 ea); Wax ring, bolts and supply (2 ea).\nLabor: Install (2 ea).\nDone when: No rock, no leak after 24 hours."
+     "p": "Comfort-height two-piece, new wax ring and bolts, set level on the flange, silicone the base.\nDone when: No rock, no leak after 24 hours."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Comfort-height toilet (about $375 each installed)",
+        "2 ea",
+        "$280",
+        "$520"
+       ],
+       [
+        "Wax ring, bolts and supply",
+        "2 ea",
+        "$26",
+        "$48"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install",
+        "2 ea",
+        "$200",
+        "$260"
+       ]
+      ]
+     }
     },
     {
      "trap": "Rocking toilet after setting: the flange is below the finished floor."
     },
     {
      "h": "Step 3: Faucets and disposal (Plumber, 0.5 days)",
-     "p": "Kitchen faucet about $325 installed, two bath faucets about $250 each, disposal about $325.\nParts: Kitchen faucet (1 ea); Bath faucets (2 ea); Disposal, 1/2 hp (1 ea).\nLabor: Install, 4 fixtures (3 hr).\nDone when: No drips, full pressure."
+     "p": "Kitchen faucet about $325 installed, two bath faucets about $250 each, disposal about $325.\nDone when: No drips, full pressure."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Kitchen faucet",
+        "1 ea",
+        "$110",
+        "$260"
+       ],
+       [
+        "Bath faucets",
+        "2 ea",
+        "$150",
+        "$380"
+       ],
+       [
+        "Disposal, 1/2 hp",
+        "1 ea",
+        "$90",
+        "$160"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install, 4 fixtures",
+        "3 hr",
+        "$300",
+        "$375"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Valves and tub reglaze (as needed) (Plumber / reglazer, 1 day)",
-     "p": "Shower valve replacement $225 to $575 if the trim kit swaps, more behind tile. Reglaze a sound tub for about $450.\nParts: if needed: Shower valve and trim (conditional).\nLabor: Tub reglaze (1 ea).\nDone when: Tub cured 24 hours."
+     "p": "Shower valve replacement $225 to $575 if the trim kit swaps, more behind tile. Reglaze a sound tub for about $450.\nDone when: Tub cured 24 hours."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Shower valve and trim (conditional) (if needed: $225 to $575)",
+        "–",
+        "$225/ea",
+        "$575/ea"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tub reglaze (about $450)",
+        "1 ea",
+        "$350",
+        "$650"
+       ]
+      ]
+     }
     },
     {
      "trap": "A valve inside a tile wall is $600 to $1,500 if the wall has to open."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Angle stops and supply lines (6 fixtures): 6 ea\nComfort-height toilet: 2 ea\nWax ring, bolts and supply: 2 ea\nKitchen faucet: 1 ea\nBath faucets: 2 ea\nDisposal, 1/2 hp: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Angle stops and supply lines (6 fixtures): 6 ea",
+       "Comfort-height toilet: 2 ea",
+       "Wax ring, bolts and supply: 2 ea",
+       "Kitchen faucet: 1 ea",
+       "Bath faucets: 2 ea",
+       "Disposal, 1/2 hp: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,602, retail grade $2,821. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -811,7 +2550,7 @@ BIBLE.register({
   {
    "id": "m17-16",
    "title": "Inside: Bathroom: Full Remodel",
-   "minutes": 9,
+   "minutes": 10,
    "blocks": [
     {
      "h": "Scope and benchmark",
@@ -823,56 +2562,524 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Scope, tests and permit check (You or GC, 0.5 days)",
-     "p": "Before anything comes out, find out what is behind it. Meter the wet wall, check the flange height, look under the vanity for swollen wood, and confirm the fan vents outside. Decide rental grade or retail grade now and stay in it.\nParts: Moisture meter, pin type (buy once) (1 ea); Permit: plumbing and fan ducting (1 ls).\nPermit: Cosmetic bathroom work is permit-exempt in Lakeland. Moving plumbing, new circuits and fan ducting need permits.\nDone when: Meter readings under about 17 percent; Grade chosen: rental or retail; Layout keeps at least one tub in the house and does not reduce the bathroom count."
+     "p": "Before anything comes out, find out what is behind it. Meter the wet wall, check the flange height, look under the vanity for swollen wood, and confirm the fan vents outside. Decide rental grade or retail grade now and stay in it.\nPermit: Cosmetic bathroom work is permit-exempt in Lakeland. Moving plumbing, new circuits and fan ducting need permits.\nDone when: Meter readings under about 17 percent; Grade chosen: rental or retail; Layout keeps at least one tub in the house and does not reduce the bathroom count."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Moisture meter, pin type (buy once) (about $40, reuse on every house)",
+        "1 ea",
+        "$0",
+        "$0"
+       ],
+       [
+        "Permit: plumbing and fan ducting (cosmetic work is exempt in Lakeland; moving plumbing, new circuits and fan ducting are not)",
+        "1 ls",
+        "$85",
+        "$150"
+       ]
+      ]
+     }
     },
     {
      "trap": "Soft wall above the tub means the pan or membrane failed. That is a rebuild, not a patch. Galvanized supply lines mean the whole house needs a repipe. Toilet that rocks: flange sits below the finished floor, or there is a slab leak."
     },
     {
      "h": "Step 2: Demolition and haul (Laborers, 1 day)",
-     "p": "Strip fixtures, tile, backer, vanity and flooring to studs and slab. Protect the hallway floor and cap the lines. Haul in one dumpster shared with the kitchen.\nParts: Plastic sheeting and contractor bags (1 ls); Dumpster share (20 yd, about $450 total) (1 ls).\nLabor: Laborers, one day demo and haul (1 ls).\nDone when: Studs and slab exposed and dry; Asbestos question closed if house is pre-1980."
+     "p": "Strip fixtures, tile, backer, vanity and flooring to studs and slab. Protect the hallway floor and cap the lines. Haul in one dumpster shared with the kitchen.\nDone when: Studs and slab exposed and dry; Asbestos question closed if house is pre-1980."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plastic sheeting and contractor bags",
+        "1 ls",
+        "$40",
+        "$40"
+       ],
+       [
+        "Dumpster share (20 yd, about $450 total) (tile and cement board are heavy; watch the 3 ton limit)",
+        "1 ls",
+        "$150",
+        "$225"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Laborers, one day demo and haul ($25 to $40 an hour)",
+        "1 ls",
+        "$450",
+        "$600"
+       ]
+      ]
+     }
     },
     {
      "trap": "Black adhesive under old floor tile in a pre-1980 house: presume asbestos and test before anyone scrapes ($400 to $800). Tile set directly on a Florida slab means jackhammering and grinding, $2 to $7 a square foot."
     },
     {
      "h": "Step 3: Rough plumbing: tub, valve, drain (Plumber, 1 day)",
-     "p": "Set the tub, the shower valve behind an access panel if you can, new PEX stub-outs and the 2 inch drain and overflow. Pressure-test before anything gets covered.\nParts: Tub, 60 inch alcove (steel or fiberglass rental / acrylic retail) (1 ea); Shower valve, pressure-balance or anti-scald (1 ea); PEX tubing, fittings and stub-outs (1 ls); 2 inch PVC drain, trap, waste and overflow kit (1 ls).\nLabor: Plumber, rough-in (6 hr).\nPermit: Plumbing permit covers rough and final inspection if you moved anything.\nDone when: Pressure test holds with gauge in place; Valve is at the right depth for the backer and tile thickness."
+     "p": "Set the tub, the shower valve behind an access panel if you can, new PEX stub-outs and the 2 inch drain and overflow. Pressure-test before anything gets covered.\nPermit: Plumbing permit covers rough and final inspection if you moved anything.\nDone when: Pressure test holds with gauge in place; Valve is at the right depth for the backer and tile thickness."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tub, 60 inch alcove (steel or fiberglass rental / acrylic retail)",
+        "1 ea",
+        "$260",
+        "$520"
+       ],
+       [
+        "Shower valve, pressure-balance or anti-scald (replacing a valve inside a tiled wall later costs $600 to $1,500)",
+        "1 ea",
+        "$95",
+        "$220"
+       ],
+       [
+        "PEX tubing, fittings and stub-outs",
+        "1 ls",
+        "$70",
+        "$90"
+       ],
+       [
+        "2 inch PVC drain, trap, waste and overflow kit",
+        "1 ls",
+        "$55",
+        "$85"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber, rough-in ($90 to $130 an hour)",
+        "6 hr",
+        "$600",
+        "$720"
+       ]
+      ]
+     }
     },
     {
      "trap": "Moving the toilet in a slab house means cutting concrete: $1,500 to $3,500 plus permit. Polk water pressure often runs 70 to 90 psi; no pressure-reducing valve kills fixtures."
     },
     {
      "h": "Step 4: Rough electrical and exhaust fan (Electrician, 0.5 days)",
-     "p": "Run the fan duct to the outside, never into the attic. Add a ground-fault outlet and a fan-rated switch. Do this while the walls and ceiling are open.\nParts: Exhaust fan, 80 to 110 CFM (1 ea); 4 inch insulated duct and termination (1 ls); Ground-fault outlet (1 ea); Boxes, wire and switch (1 ls).\nLabor: Electrician (3 hr).\nPermit: Required for new circuits and fan ducting.\nDone when: Duct terminates outside; Ground-fault outlet tests and resets."
+     "p": "Run the fan duct to the outside, never into the attic. Add a ground-fault outlet and a fan-rated switch. Do this while the walls and ceiling are open.\nPermit: Required for new circuits and fan ducting.\nDone when: Duct terminates outside; Ground-fault outlet tests and resets."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Exhaust fan, 80 to 110 CFM",
+        "1 ea",
+        "$55",
+        "$140"
+       ],
+       [
+        "4 inch insulated duct and termination",
+        "1 ls",
+        "$45",
+        "$70"
+       ],
+       [
+        "Ground-fault outlet",
+        "1 ea",
+        "$18",
+        "$22"
+       ],
+       [
+        "Boxes, wire and switch",
+        "1 ls",
+        "$20",
+        "$30"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Electrician ($65 to $125 an hour, $75 to $150 service call)",
+        "3 hr",
+        "$330",
+        "$405"
+       ]
+      ]
+     }
     },
     {
      "trap": "A fan that dumps into the attic means guaranteed ceiling mold in Polk humidity. Duct fix is $250 to $600; $800 to $3,000 if mold is already there."
     },
     {
      "h": "Step 5: Blocking, backer board and waterproofing (Tile setter, 1 day)",
-     "p": "Add blocking for the grab bar and valve. Hang cement backer board, tape the seams, then roll on the liquid membrane over every wet surface and corner. The membrane is the product. The tile is decoration.\nParts: Wood blocking, 2 by 6 (1 ls); Cement backer board, 3 by 5 sheet (6 sheet); Screws, seam tape and mortar for seams (1 ls); Liquid waterproofing membrane (1 ls); Corner and seam reinforcement (1 ls).\nLabor: Tile setter: backer and membrane (1 ls).\nDone when: Membrane covers floor-to-above-valve and wraps corners; Membrane fully cured before tile."
+     "p": "Add blocking for the grab bar and valve. Hang cement backer board, tape the seams, then roll on the liquid membrane over every wet surface and corner. The membrane is the product. The tile is decoration.\nDone when: Membrane covers floor-to-above-valve and wraps corners; Membrane fully cured before tile."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Wood blocking, 2 by 6",
+        "1 ls",
+        "$12",
+        "$18"
+       ],
+       [
+        "Cement backer board, 3 by 5 sheet (never green drywall in the wet zone)",
+        "6 sheet",
+        "$78",
+        "$84"
+       ],
+       [
+        "Screws, seam tape and mortar for seams",
+        "1 ls",
+        "$30",
+        "$40"
+       ],
+       [
+        "Liquid waterproofing membrane (flood-test or check mil thickness per label)",
+        "1 ls",
+        "$120",
+        "$190"
+       ],
+       [
+        "Corner and seam reinforcement",
+        "1 ls",
+        "$25",
+        "$40"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tile setter: backer and membrane (waterproofing alone runs $450 to $750 installed)",
+        "1 ls",
+        "$350",
+        "$450"
+       ]
+      ]
+     }
     },
     {
      "trap": "Cheap subs cut corners on the membrane. Ask for a photo of every coat. Never patch a wet shower wall. If water got behind the tile the whole assembly is gone."
     },
     {
      "h": "Step 6: Tile: floor and walls (Tile setter, 2 days)",
-     "p": "Floor first with crack-isolation membrane on a cracked slab, then the tub surround. Notched trowel, back-butter large tile, 24 hour cure before grout, silicone at every inside corner and change of plane.\nParts: Wall tile (about 70 sq ft plus 10% waste) (77 sf); Floor tile (40 sq ft plus 10% waste) (44 sf); Modified thinset, 50 lb bag (3 bag); Grout and sealer (1 ls); Crack-isolation membrane (floor) (1 ls); Edge trim and transition (1 ls); if needed: Niche (retail); Silicone and spacers (1 ls).\nLabor: Tile labor, wall (70 sq ft) (70 sf); Tile labor, floor (40 sq ft) (40 sf); if needed: Niche and detail work.\nDone when: Grout cured, silicone at all corners; No lippage, tiles solid when tapped."
+     "p": "Floor first with crack-isolation membrane on a cracked slab, then the tub surround. Notched trowel, back-butter large tile, 24 hour cure before grout, silicone at every inside corner and change of plane.\nDone when: Grout cured, silicone at all corners; No lippage, tiles solid when tapped."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Wall tile (about 70 sq ft plus 10% waste) (rental: ceramic or subway; retail: large-format porcelain)",
+        "77 sf",
+        "$123",
+        "$347"
+       ],
+       [
+        "Floor tile (40 sq ft plus 10% waste) (12 by 24 porcelain is the rental standard)",
+        "44 sf",
+        "$114",
+        "$264"
+       ],
+       [
+        "Modified thinset, 50 lb bag",
+        "3 bag",
+        "$78",
+        "$96"
+       ],
+       [
+        "Grout and sealer",
+        "1 ls",
+        "$18",
+        "$55"
+       ],
+       [
+        "Crack-isolation membrane (floor) (optional over sound slab, not over a cracked one)",
+        "1 ls",
+        "$45",
+        "$80"
+       ],
+       [
+        "Edge trim and transition",
+        "1 ls",
+        "$30",
+        "$85"
+       ],
+       [
+        "Niche (retail) (if needed: retail grade only)",
+        "–",
+        "–",
+        "$120/ea"
+       ],
+       [
+        "Silicone and spacers",
+        "1 ls",
+        "$25",
+        "$35"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tile labor, wall (70 sq ft) ($6 to $9 a square foot labor)",
+        "70 sf",
+        "$420",
+        "$630"
+       ],
+       [
+        "Tile labor, floor (40 sq ft)",
+        "40 sf",
+        "$240",
+        "$360"
+       ],
+       [
+        "Niche and detail work (if needed: retail)",
+        "–",
+        "–",
+        "$150/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Tap tiles with a key after set. Hollow means poor coverage and they will pop. Diagonal, herringbone, large-format and mosaic all add labor. Ask which pattern the bid assumes."
     },
     {
      "h": "Step 7: Set vanity, toilet, faucets and trim (Plumber / handyman, 1 day)",
-     "p": "Set the vanity first, then top, faucet, trap and supply lines with new angle stops. Set the toilet on a new wax ring and flange bolts. Install the tub and shower trim kit.\nParts: Vanity with top, 30 to 36 inch (1 ea); Bath faucet (1 ea); Toilet, comfort height (1 ea); Wax ring, bolts and supply line (1 ls); Angle stops and faucet supply lines (pair) (2 ea); P-trap and tailpiece (1 ea); Tub and shower trim kit with head (1 ea); Shower curtain rod (rental) or frameless door (retail) (1 ea).\nLabor: Plumber: set fixtures (3 hr); Handyman: vanity install (1.5 hr).\nDone when: No leaks after 24 hours with paper towel under every joint; Toilet does not rock."
+     "p": "Set the vanity first, then top, faucet, trap and supply lines with new angle stops. Set the toilet on a new wax ring and flange bolts. Install the tub and shower trim kit.\nDone when: No leaks after 24 hours with paper towel under every joint; Toilet does not rock."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Vanity with top, 30 to 36 inch (installed 24 in about $450, 36 in about $700, 48 in about $900)",
+        "1 ea",
+        "$280",
+        "$560"
+       ],
+       [
+        "Bath faucet",
+        "1 ea",
+        "$75",
+        "$190"
+       ],
+       [
+        "Toilet, comfort height",
+        "1 ea",
+        "$140",
+        "$260"
+       ],
+       [
+        "Wax ring, bolts and supply line",
+        "1 ls",
+        "$17",
+        "$26"
+       ],
+       [
+        "Angle stops and faucet supply lines (pair) (old stops are often seized)",
+        "2 ea",
+        "$44",
+        "$68"
+       ],
+       [
+        "P-trap and tailpiece",
+        "1 ea",
+        "$12",
+        "$20"
+       ],
+       [
+        "Tub and shower trim kit with head",
+        "1 ea",
+        "$55",
+        "$150"
+       ],
+       [
+        "Shower curtain rod (rental) or frameless door (retail) (frameless runs $900 to $2,200)",
+        "1 ea",
+        "$15",
+        "$1,100"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber: set fixtures",
+        "3 hr",
+        "$300",
+        "$375"
+       ],
+       [
+        "Handyman: vanity install",
+        "1.5 hr",
+        "$128",
+        "$165"
+       ]
+      ]
+     }
     },
     {
      "trap": "Toilet that rocks again after setting means the flange sits below the finished floor. Swollen vanity bottom means a chronic leak. Replace the vanity and both valves."
     },
     {
      "h": "Step 8: Paint, mirror, light and accessories (Painter / handyman, 1 day)",
-     "p": "Mildew-resistant paint in semi-gloss or satin on a primed ceiling and walls. Hang mirror, light, towel bar, ring and paper holder in one finish.\nParts: Primer and paint, mildew-resistant (1 ls); Mirror (1 ea); Vanity light (1 ea); Towel bar, ring and holder set (1 set); Trim, caulk and touch-up (1 ls).\nLabor: Painter or handyman, half day (1 ls).\nDone when: Fan runs and pulls tissue to the grille; All accessories one finish."
+     "p": "Mildew-resistant paint in semi-gloss or satin on a primed ceiling and walls. Hang mirror, light, towel bar, ring and paper holder in one finish.\nDone when: Fan runs and pulls tissue to the grille; All accessories one finish."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Primer and paint, mildew-resistant",
+        "1 ls",
+        "$58",
+        "$80"
+       ],
+       [
+        "Mirror",
+        "1 ea",
+        "$35",
+        "$150"
+       ],
+       [
+        "Vanity light",
+        "1 ea",
+        "$28",
+        "$90"
+       ],
+       [
+        "Towel bar, ring and holder set (one finish, matching the other doors and levers)",
+        "1 set",
+        "$25",
+        "$70"
+       ],
+       [
+        "Trim, caulk and touch-up",
+        "1 ls",
+        "$20",
+        "$40"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter or handyman, half day ($250 to $400 a half day)",
+        "1 ls",
+        "$250",
+        "$400"
+       ]
+      ]
+     }
     },
     {
      "trap": "Peeling sheets in a bathroom mean paint went over gloss with no sanding or primer."
@@ -885,8 +3092,48 @@ BIBLE.register({
      "trap": "Skipping the permit final is how a failed inspection costs you a $35 re-inspection and a week of hard-money interest."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Moisture meter, pin type (buy once): 1 ea\nPermit: plumbing and fan ducting: 1 ls\nPlastic sheeting and contractor bags: 1 ls\nDumpster share (20 yd, about $450 total): 1 ls\nTub, 60 inch alcove (steel or fiberglass rental / acrylic retail): 1 ea\nShower valve, pressure-balance or anti-scald: 1 ea\nPEX tubing, fittings and stub-outs: 1 ls\n2 inch PVC drain, trap, waste and overflow kit: 1 ls\nExhaust fan, 80 to 110 CFM: 1 ea\n4 inch insulated duct and termination: 1 ls\nGround-fault outlet: 1 ea\nBoxes, wire and switch: 1 ls\nWood blocking, 2 by 6: 1 ls\nCement backer board, 3 by 5 sheet: 6 sheet\nScrews, seam tape and mortar for seams: 1 ls\nLiquid waterproofing membrane: 1 ls\nCorner and seam reinforcement: 1 ls\nWall tile (about 70 sq ft plus 10% waste): 77 sf\nFloor tile (40 sq ft plus 10% waste): 44 sf\nModified thinset, 50 lb bag: 3 bag\nGrout and sealer: 1 ls\nCrack-isolation membrane (floor): 1 ls\nEdge trim and transition: 1 ls\nSilicone and spacers: 1 ls\nVanity with top, 30 to 36 inch: 1 ea\nBath faucet: 1 ea\nToilet, comfort height: 1 ea\nWax ring, bolts and supply line: 1 ls\nAngle stops and faucet supply lines (pair): 2 ea\nP-trap and tailpiece: 1 ea\nTub and shower trim kit with head: 1 ea\nShower curtain rod (rental) or frameless door (retail): 1 ea\nPrimer and paint, mildew-resistant: 1 ls\nMirror: 1 ea\nVanity light: 1 ea\nTowel bar, ring and holder set: 1 set\nTrim, caulk and touch-up: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Moisture meter, pin type (buy once): 1 ea",
+       "Permit: plumbing and fan ducting: 1 ls",
+       "Plastic sheeting and contractor bags: 1 ls",
+       "Dumpster share (20 yd, about $450 total): 1 ls",
+       "Tub, 60 inch alcove (steel or fiberglass rental / acrylic retail): 1 ea",
+       "Shower valve, pressure-balance or anti-scald: 1 ea",
+       "PEX tubing, fittings and stub-outs: 1 ls",
+       "2 inch PVC drain, trap, waste and overflow kit: 1 ls",
+       "Exhaust fan, 80 to 110 CFM: 1 ea",
+       "4 inch insulated duct and termination: 1 ls",
+       "Ground-fault outlet: 1 ea",
+       "Boxes, wire and switch: 1 ls",
+       "Wood blocking, 2 by 6: 1 ls",
+       "Cement backer board, 3 by 5 sheet: 6 sheet",
+       "Screws, seam tape and mortar for seams: 1 ls",
+       "Liquid waterproofing membrane: 1 ls",
+       "Corner and seam reinforcement: 1 ls",
+       "Wall tile (about 70 sq ft plus 10% waste): 77 sf",
+       "Floor tile (40 sq ft plus 10% waste): 44 sf",
+       "Modified thinset, 50 lb bag: 3 bag",
+       "Grout and sealer: 1 ls",
+       "Crack-isolation membrane (floor): 1 ls",
+       "Edge trim and transition: 1 ls",
+       "Silicone and spacers: 1 ls",
+       "Vanity with top, 30 to 36 inch: 1 ea",
+       "Bath faucet: 1 ea",
+       "Toilet, comfort height: 1 ea",
+       "Wax ring, bolts and supply line: 1 ls",
+       "Angle stops and faucet supply lines (pair): 2 ea",
+       "P-trap and tailpiece: 1 ea",
+       "Tub and shower trim kit with head: 1 ea",
+       "Shower curtain rod (rental) or frameless door (retail): 1 ea",
+       "Primer and paint, mildew-resistant: 1 ls",
+       "Mirror: 1 ea",
+       "Vanity light: 1 ea",
+       "Towel bar, ring and holder set: 1 set",
+       "Trim, caulk and touch-up: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $5,463, retail grade $9,835. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -911,36 +3158,279 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Confirm the failure and open it up (You / GC, 0.5 days)",
-     "p": "Meter the wall. Cracked corner grout plus a soft spot is a failed pan or membrane. Pull tile to studs and slab on the whole wet wall. Never patch.\nParts: Plastic and bags (1 ls); Dumpster share (1 ls).\nLabor: Laborers, demo and haul (1 ls).\nDone when: Studs dry; Drain line and flange condition known."
+     "p": "Meter the wall. Cracked corner grout plus a soft spot is a failed pan or membrane. Pull tile to studs and slab on the whole wet wall. Never patch.\nDone when: Studs dry; Drain line and flange condition known."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plastic and bags",
+        "1 ls",
+        "$30",
+        "$30"
+       ],
+       [
+        "Dumpster share",
+        "1 ls",
+        "$100",
+        "$150"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Laborers, demo and haul",
+        "1 ls",
+        "$400",
+        "$550"
+       ]
+      ]
+     }
     },
     {
      "trap": "Black mold on the back of the board: stop and price remediation ($500 to $1,500 for a small job)."
     },
     {
      "h": "Step 2: Pan: mortar bed and liner, or prefab base (Tile setter / plumber, 1 day)",
-     "p": "Mortar bed sloped to the drain with a waterproof liner turned up at least 3 inches at the curb, or a molded acrylic base on a mortar bed. Flood-test for 24 hours before any wall goes up.\nParts: Pan liner and drain assembly, or prefab base (1 ea); Mortar mix for slope (3 bag).\nLabor: Pan build and flood test (1 ls).\nPermit: Plumbing permit if the drain moves.\nDone when: 24 hour flood test holds."
+     "p": "Mortar bed sloped to the drain with a waterproof liner turned up at least 3 inches at the curb, or a molded acrylic base on a mortar bed. Flood-test for 24 hours before any wall goes up.\nPermit: Plumbing permit if the drain moves.\nDone when: 24 hour flood test holds."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Pan liner and drain assembly, or prefab base",
+        "1 ea",
+        "$220",
+        "$520"
+       ],
+       [
+        "Mortar mix for slope",
+        "3 bag",
+        "$27",
+        "$36"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Pan build and flood test",
+        "1 ls",
+        "$450",
+        "$650"
+       ]
+      ]
+     }
     },
     {
      "trap": "No flood test, no wall. A pan that fails after tile goes up is a second rebuild."
     },
     {
      "h": "Step 3: Walls: blocking, backer, membrane (Tile setter, 1 day)",
-     "p": "Blocking for the valve and grab bar, cement backer, taped seams, full liquid membrane with reinforced corners.\nParts: Cement backer board (6 sheet); Tape, screws, seam mortar (1 ls); Liquid membrane and reinforcement (1 ls).\nLabor: Backer and waterproofing (1 ls).\nDone when: Every inside corner reinforced; Membrane cured."
+     "p": "Blocking for the valve and grab bar, cement backer, taped seams, full liquid membrane with reinforced corners.\nDone when: Every inside corner reinforced; Membrane cured."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cement backer board",
+        "6 sheet",
+        "$78",
+        "$84"
+       ],
+       [
+        "Tape, screws, seam mortar",
+        "1 ls",
+        "$30",
+        "$40"
+       ],
+       [
+        "Liquid membrane and reinforcement",
+        "1 ls",
+        "$145",
+        "$230"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Backer and waterproofing",
+        "1 ls",
+        "$350",
+        "$450"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Valve, trim and tile (Plumber / tile setter, 2 days)",
-     "p": "New anti-scald valve behind a panel if you can. Tile the surround, grout, silicone every corner.\nParts: Shower valve, anti-scald (1 ea); Trim kit and head (1 ea); Wall tile, 70 sq ft plus waste (77 sf); Thinset, grout, silicone (1 ls).\nLabor: Plumber: valve (3 hr); Tile labor, surround (70 sf).\nDone when: Tile solid when tapped; Silicone at all corners and curb."
+     "p": "New anti-scald valve behind a panel if you can. Tile the surround, grout, silicone every corner.\nDone when: Tile solid when tapped; Silicone at all corners and curb."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Shower valve, anti-scald",
+        "1 ea",
+        "$95",
+        "$220"
+       ],
+       [
+        "Trim kit and head",
+        "1 ea",
+        "$55",
+        "$150"
+       ],
+       [
+        "Wall tile, 70 sq ft plus waste",
+        "77 sf",
+        "$123",
+        "$347"
+       ],
+       [
+        "Thinset, grout, silicone",
+        "1 ls",
+        "$75",
+        "$110"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber: valve",
+        "3 hr",
+        "$300",
+        "$375"
+       ],
+       [
+        "Tile labor, surround",
+        "70 sf",
+        "$420",
+        "$630"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 5: Door or curtain, caulk and closeout (Handyman, 0.5 days)",
-     "p": "Curtain rod for rental, framed or frameless door for retail. Let silicone cure before water.\nParts: Curtain rod (rental) or door (retail) (1 ea).\nLabor: Handyman (1 hr).\nDone when: Run the shower 10 minutes, check below and behind."
+     "p": "Curtain rod for rental, framed or frameless door for retail. Let silicone cure before water.\nDone when: Run the shower 10 minutes, check below and behind."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Curtain rod (rental) or door (retail) (frameless $900 to $2,200 installed)",
+        "1 ea",
+        "$15",
+        "$900"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Handyman",
+        "1 hr",
+        "$85",
+        "$110"
+       ]
+      ]
+     }
     },
     {
      "trap": "Water on uncured silicone leaves a failed seal in a month."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Plastic and bags: 1 ls\nDumpster share: 1 ls\nPan liner and drain assembly, or prefab base: 1 ea\nMortar mix for slope: 3 bag\nCement backer board: 6 sheet\nTape, screws, seam mortar: 1 ls\nLiquid membrane and reinforcement: 1 ls\nShower valve, anti-scald: 1 ea\nTrim kit and head: 1 ea\nWall tile, 70 sq ft plus waste: 77 sf\nThinset, grout, silicone: 1 ls\nCurtain rod (rental) or door (retail): 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Plastic and bags: 1 ls",
+       "Dumpster share: 1 ls",
+       "Pan liner and drain assembly, or prefab base: 1 ea",
+       "Mortar mix for slope: 3 bag",
+       "Cement backer board: 6 sheet",
+       "Tape, screws, seam mortar: 1 ls",
+       "Liquid membrane and reinforcement: 1 ls",
+       "Shower valve, anti-scald: 1 ea",
+       "Trim kit and head: 1 ea",
+       "Wall tile, 70 sq ft plus waste: 77 sf",
+       "Thinset, grout, silicone: 1 ls",
+       "Curtain rod (rental) or door (retail): 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $2,998, retail grade $5,582. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -961,26 +3451,213 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Verify it is only cosmetic (You, 0.25 days)",
-     "p": "Meter the wall and press the floor. If anything is soft or reads wet, stop and use the Shower Rebuild or Full Remodel cards.\nParts: if needed: Moisture meter (already owned).\nDone when: Meter under 17 percent; Floor firm at toilet."
+     "p": "Meter the wall and press the floor. If anything is soft or reads wet, stop and use the Shower Rebuild or Full Remodel cards.\nDone when: Meter under 17 percent; Floor firm at toilet."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Moisture meter (already owned) (if needed)",
+        "–",
+        "–",
+        "–"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 2: Reglaze tub and regrout (Reglazer / tile setter, 1 day)",
-     "p": "Reglaze the tub, then regrout and recaulk. Reglaze is $350 to $650 and is fine on cast iron unless the supply is galvanized.\nParts: Grout and sealer (1 ls); Silicone (3 tube).\nLabor: Tub reglaze (1 ea); Shower regrout (1 ls).\nDone when: 24 hour cure before use."
+     "p": "Reglaze the tub, then regrout and recaulk. Reglaze is $350 to $650 and is fine on cast iron unless the supply is galvanized.\nDone when: 24 hour cure before use."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Grout and sealer",
+        "1 ls",
+        "$25",
+        "$45"
+       ],
+       [
+        "Silicone",
+        "3 tube",
+        "$24",
+        "$36"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tub reglaze ($350 to $650)",
+        "1 ea",
+        "$450",
+        "$550"
+       ],
+       [
+        "Shower regrout ($350 to $700)",
+        "1 ls",
+        "$350",
+        "$700"
+       ]
+      ]
+     }
     },
     {
      "trap": "Galvanized supply means the tub is fine but the house needs a repipe."
     },
     {
      "h": "Step 3: Vanity, toilet, faucet, trim kit (Plumber / handyman, 1 day)",
-     "p": "Replace the vanity, both angle stops, the toilet on a new wax ring, and swap the trim kit with the valve staying.\nParts: Vanity with top (1 ea); Bath faucet (1 ea); Toilet (1 ea); Wax ring, stops, supply lines, trap (1 ls); Trim kit (1 ea).\nLabor: Plumber, one visit (3 hr).\nDone when: No leaks after 24 hours."
+     "p": "Replace the vanity, both angle stops, the toilet on a new wax ring, and swap the trim kit with the valve staying.\nDone when: No leaks after 24 hours."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Vanity with top",
+        "1 ea",
+        "$280",
+        "$520"
+       ],
+       [
+        "Bath faucet",
+        "1 ea",
+        "$75",
+        "$190"
+       ],
+       [
+        "Toilet",
+        "1 ea",
+        "$140",
+        "$260"
+       ],
+       [
+        "Wax ring, stops, supply lines, trap",
+        "1 ls",
+        "$65",
+        "$90"
+       ],
+       [
+        "Trim kit",
+        "1 ea",
+        "$55",
+        "$150"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber, one visit (bundle so you pay the trip once)",
+        "3 hr",
+        "$300",
+        "$375"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Light, mirror, paint (Handyman, 0.5 days)",
-     "p": "New fixture and mirror, one coat of mildew-resistant paint, one finish on hardware.\nParts: Light (1 ea); Mirror (1 ea); Paint (1 ls).\nLabor: Handyman half day (1 ls).\nDone when: Fan clean and venting outside."
+     "p": "New fixture and mirror, one coat of mildew-resistant paint, one finish on hardware.\nDone when: Fan clean and venting outside."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Grout and sealer: 1 ls\nSilicone: 3 tube\nVanity with top: 1 ea\nBath faucet: 1 ea\nToilet: 1 ea\nWax ring, stops, supply lines, trap: 1 ls\nTrim kit: 1 ea\nLight: 1 ea\nMirror: 1 ea\nPaint: 1 ls"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Light",
+        "1 ea",
+        "$28",
+        "$90"
+       ],
+       [
+        "Mirror",
+        "1 ea",
+        "$35",
+        "$150"
+       ],
+       [
+        "Paint",
+        "1 ls",
+        "$35",
+        "$55"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Handyman half day",
+        "1 ls",
+        "$250",
+        "$350"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Grout and sealer: 1 ls",
+       "Silicone: 3 tube",
+       "Vanity with top: 1 ea",
+       "Bath faucet: 1 ea",
+       "Toilet: 1 ea",
+       "Wax ring, stops, supply lines, trap: 1 ls",
+       "Trim kit: 1 ea",
+       "Light: 1 ea",
+       "Mirror: 1 ea",
+       "Paint: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $2,112, retail grade $3,561. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1012,50 +3689,410 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Demolition and haul (Laborers, 1.5 days)",
-     "p": "Tear out cabinets, counters, backsplash and old appliances. Kitchen quotes very often exclude tear-out. Check.\nParts: Plastic, bags and floor protection (1 ls); Dumpster share (1 ls).\nLabor: Laborers, demo and haul (1.5 day).\nDone when: Walls and floor exposed; Any soffit surprises priced."
+     "p": "Tear out cabinets, counters, backsplash and old appliances. Kitchen quotes very often exclude tear-out. Check.\nDone when: Walls and floor exposed; Any soffit surprises priced."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plastic, bags and floor protection",
+        "1 ls",
+        "$50",
+        "$60"
+       ],
+       [
+        "Dumpster share",
+        "1 ls",
+        "$150",
+        "$225"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Laborers, demo and haul",
+        "1.5 day",
+        "$450",
+        "$600"
+       ]
+      ]
+     }
     },
     {
      "trap": "Removing a soffit box over cabinets often uncovers the A/C trunk or a plumbing vent: $800 to $2,500 to reroute. Moving the sink more than a few feet in a slab house means cutting concrete: $1,500 to $4,000."
     },
     {
      "h": "Step 3: Rough plumbing and electrical (Plumber and electrician, 1 day)",
-     "p": "Reset supply stops and drain, add dishwasher supply and drain if missing, run a four-wire 50 amp range circuit if there is none, and four ground-fault counter circuits.\nParts: Supply stops, lines and dishwasher kit (1 ls); Ground-fault outlets at counters (4 ea); if needed: Range outlet and wire if missing (conditional); Wire, boxes and breakers (1 ls).\nLabor: Plumber (3 hr); Electrician (4 hr).\nPermit: Required for electrical, moving plumbing and mechanical. Cosmetic cabinet and flooring work is exempt in Lakeland.\nDone when: Inspection passed on rough work before cabinets."
+     "p": "Reset supply stops and drain, add dishwasher supply and drain if missing, run a four-wire 50 amp range circuit if there is none, and four ground-fault counter circuits.\nPermit: Required for electrical, moving plumbing and mechanical. Cosmetic cabinet and flooring work is exempt in Lakeland.\nDone when: Inspection passed on rough work before cabinets."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Supply stops, lines and dishwasher kit",
+        "1 ls",
+        "$70",
+        "$110"
+       ],
+       [
+        "Ground-fault outlets at counters",
+        "4 ea",
+        "$72",
+        "$88"
+       ],
+       [
+        "Range outlet and wire if missing (conditional) (if needed: circuit alone runs $350 to $800)",
+        "–",
+        "$120/ea",
+        "$160/ea"
+       ],
+       [
+        "Wire, boxes and breakers",
+        "1 ls",
+        "$60",
+        "$90"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Plumber",
+        "3 hr",
+        "$300",
+        "$375"
+       ],
+       [
+        "Electrician",
+        "4 hr",
+        "$440",
+        "$540"
+       ]
+      ]
+     }
     },
     {
      "trap": "Fuse panel or two-wire cloth wiring at the counter means a $1,500 to $4,000 kitchen electrical upgrade."
     },
     {
      "h": "Step 4: Cabinets: set, level, secure (Carpenter / installer, 2 days)",
-     "p": "Hang uppers first or lower first, but level and shim every box and screw into studs or block with the right anchors. Ready-to-assemble plywood boxes beat refacing on price in Polk.\nParts: Cabinets, boxes and doors (20 linear feet) (20 lf); Fasteners, shims, trim and toe kick (1 ls); Pulls and knobs (26 ea).\nLabor: Cabinet install (20 lf).\nDone when: All boxes level and plumb; Templates scheduled the same day."
+     "p": "Hang uppers first or lower first, but level and shim every box and screw into studs or block with the right anchors. Ready-to-assemble plywood boxes beat refacing on price in Polk.\nDone when: All boxes level and plumb; Templates scheduled the same day."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cabinets, boxes and doors (20 linear feet) (stock $100 to $200 a foot, semi-custom $200 to $500)",
+        "20 lf",
+        "$2,600",
+        "$6,800"
+       ],
+       [
+        "Fasteners, shims, trim and toe kick",
+        "1 ls",
+        "$60",
+        "$120"
+       ],
+       [
+        "Pulls and knobs (matching finish, same as levers)",
+        "26 ea",
+        "$78",
+        "$234"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cabinet install ($60 to $100 a linear foot)",
+        "20 lf",
+        "$1,200",
+        "$1,800"
+       ]
+      ]
+     }
     },
     {
      "trap": "The countertop fabricator cannot template until cabinets are set and level. Then it is 7 to 14 days to fabricate. Schedule it or pay holding costs."
     },
     {
      "h": "Step 5: Countertops and sink (Fabricator / plumber, 3 days)",
-     "p": "Template, fabricate, set in silicone and epoxy the seams. Sink cutout, edge profile and seams are extras never in the headline price. Reconnect the plumbing after the top is set.\nParts: Countertop, about 45 sq ft (granite remnants rental / quartz retail) (45 sf); Sink, drop-in stainless (rental) or undermount (retail) (1 ea); Kitchen faucet (1 ea); Disposal (1 ea).\nLabor: Tear-out and plumbing reconnect (1 ls); Plumber: sink, faucet, disposal (2.5 hr).\nDone when: Seams tight and flush; Sink sealed, drain tested."
+     "p": "Template, fabricate, set in silicone and epoxy the seams. Sink cutout, edge profile and seams are extras never in the headline price. Reconnect the plumbing after the top is set.\nDone when: Seams tight and flush; Sink sealed, drain tested."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Countertop, about 45 sq ft (granite remnants rental / quartz retail) (granite $50 to $70, entry quartz $60 to $85)",
+        "45 sf",
+        "$2,025",
+        "$3,825"
+       ],
+       [
+        "Sink, drop-in stainless (rental) or undermount (retail)",
+        "1 ea",
+        "$120",
+        "$320"
+       ],
+       [
+        "Kitchen faucet",
+        "1 ea",
+        "$110",
+        "$260"
+       ],
+       [
+        "Disposal",
+        "1 ea",
+        "$90",
+        "$160"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tear-out and plumbing reconnect ($300 to $850)",
+        "1 ls",
+        "$350",
+        "$600"
+       ],
+       [
+        "Plumber: sink, faucet, disposal",
+        "2.5 hr",
+        "$250",
+        "$313"
+       ]
+      ]
+     }
     },
     {
      "trap": "Remnant pricing disappears when a run is longer than about 9 feet without a seam. Removing old tops damages backsplash drywall: $200 to $500."
     },
     {
      "h": "Step 6: Backsplash (Tile setter, 1 day)",
-     "p": "Tile 30 sq ft behind the range and sink with clean cuts at outlets. Keep tile at the plane of the counter, silicone the joint at the counter.\nParts: Backsplash tile, 30 sq ft (33 sf); Thinset, grout, silicone (1 ls).\nLabor: Tile labor (30 sf).\nDone when: Silicone at counter line."
+     "p": "Tile 30 sq ft behind the range and sink with clean cuts at outlets. Keep tile at the plane of the counter, silicone the joint at the counter.\nDone when: Silicone at counter line."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Backsplash tile, 30 sq ft",
+        "33 sf",
+        "$83",
+        "$231"
+       ],
+       [
+        "Thinset, grout, silicone",
+        "1 ls",
+        "$40",
+        "$70"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tile labor",
+        "30 sf",
+        "$240",
+        "$420"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 7: Appliances and hookups (Installer, 1 day)",
-     "p": "Stainless set: range, refrigerator, dishwasher and over-the-range microwave. Check every hookup first: 240 volt outlet, dishwasher drain and circuit, microwave outlet, ice-maker line.\nParts: Electric range (1 ea); Refrigerator, top freezer (1 ea); Dishwasher (1 ea); Over-the-range microwave (1 ea); Dishwasher and ice-maker hookups (1 ls).\nDone when: Every appliance runs; Dishwasher does not leak at the stop."
+     "p": "Stainless set: range, refrigerator, dishwasher and over-the-range microwave. Check every hookup first: 240 volt outlet, dishwasher drain and circuit, microwave outlet, ice-maker line.\nDone when: Every appliance runs; Dishwasher does not leak at the stop."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Electric range ($650 to $1,000)",
+        "1 ea",
+        "$800",
+        "$1,100"
+       ],
+       [
+        "Refrigerator, top freezer ($700 to $1,100)",
+        "1 ea",
+        "$850",
+        "$1,200"
+       ],
+       [
+        "Dishwasher ($550 to $900)",
+        "1 ea",
+        "$700",
+        "$900"
+       ],
+       [
+        "Over-the-range microwave ($350 to $650)",
+        "1 ea",
+        "$475",
+        "$650"
+       ],
+       [
+        "Dishwasher and ice-maker hookups",
+        "1 ls",
+        "$120",
+        "$200"
+       ]
+      ]
+     }
     },
     {
      "trap": "A matching four-piece package has sold for under $1,000 on a holiday sale. Shop the sale. Mismatched finishes read as a landlord special."
     },
     {
      "h": "Step 8: Lighting, paint and closeout (Electrician / painter, 1 day)",
-     "p": "Replace the center fixture, add under-cabinet lighting for retail, paint the kitchen, test every outlet.\nParts: Light fixtures (1 ls); Paint, kitchen walls and ceiling (1 ls).\nLabor: Painter, kitchen (1 ls).\nDone when: All counters tested ground-fault; Permit final signed."
+     "p": "Replace the center fixture, add under-cabinet lighting for retail, paint the kitchen, test every outlet.\nDone when: All counters tested ground-fault; Permit final signed."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Plastic, bags and floor protection: 1 ls\nDumpster share: 1 ls\nSupply stops, lines and dishwasher kit: 1 ls\nGround-fault outlets at counters: 4 ea\nWire, boxes and breakers: 1 ls\nCabinets, boxes and doors (20 linear feet): 20 lf\nFasteners, shims, trim and toe kick: 1 ls\nPulls and knobs: 26 ea\nCountertop, about 45 sq ft (granite remnants rental / quartz retail): 45 sf\nSink, drop-in stainless (rental) or undermount (retail): 1 ea\nKitchen faucet: 1 ea\nDisposal: 1 ea\nBacksplash tile, 30 sq ft: 33 sf\nThinset, grout, silicone: 1 ls\nElectric range: 1 ea\nRefrigerator, top freezer: 1 ea\nDishwasher: 1 ea\nOver-the-range microwave: 1 ea\nDishwasher and ice-maker hookups: 1 ls\nLight fixtures: 1 ls\nPaint, kitchen walls and ceiling: 1 ls"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Light fixtures (retail adds under-cabinet LED)",
+        "1 ls",
+        "$120",
+        "$400"
+       ],
+       [
+        "Paint, kitchen walls and ceiling",
+        "1 ls",
+        "$80",
+        "$120"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter, kitchen",
+        "1 ls",
+        "$140",
+        "$200"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Plastic, bags and floor protection: 1 ls",
+       "Dumpster share: 1 ls",
+       "Supply stops, lines and dishwasher kit: 1 ls",
+       "Ground-fault outlets at counters: 4 ea",
+       "Wire, boxes and breakers: 1 ls",
+       "Cabinets, boxes and doors (20 linear feet): 20 lf",
+       "Fasteners, shims, trim and toe kick: 1 ls",
+       "Pulls and knobs: 26 ea",
+       "Countertop, about 45 sq ft (granite remnants rental / quartz retail): 45 sf",
+       "Sink, drop-in stainless (rental) or undermount (retail): 1 ea",
+       "Kitchen faucet: 1 ea",
+       "Disposal: 1 ea",
+       "Backsplash tile, 30 sq ft: 33 sf",
+       "Thinset, grout, silicone: 1 ls",
+       "Electric range: 1 ea",
+       "Refrigerator, top freezer: 1 ea",
+       "Dishwasher: 1 ea",
+       "Over-the-range microwave: 1 ea",
+       "Dishwasher and ice-maker hookups: 1 ls",
+       "Light fixtures: 1 ls",
+       "Paint, kitchen walls and ceiling: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $12,123, retail grade $22,011. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1076,36 +4113,227 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Degrease, scuff and prime (Painter, 1 day)",
-     "p": "Doors off, flat on sawhorses. Degrease, scuff-sand, bonding primer. Painting over grease or gloss with no prep is why paint peels.\nParts: Degreaser, sandpaper, bonding primer (1 ls); Painter's tape and drop cloths (1 ls).\nLabor: Painter: prep and prime, 20 lf (20 lf).\nDone when: Surface dull and clean."
+     "p": "Doors off, flat on sawhorses. Degrease, scuff-sand, bonding primer. Painting over grease or gloss with no prep is why paint peels.\nDone when: Surface dull and clean."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Degreaser, sandpaper, bonding primer",
+        "1 ls",
+        "$90",
+        "$120"
+       ],
+       [
+        "Painter's tape and drop cloths",
+        "1 ls",
+        "$40",
+        "$50"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter: prep and prime, 20 lf",
+        "20 lf",
+        "$500",
+        "$700"
+       ]
+      ]
+     }
     },
     {
      "trap": "Gummy paint under your thumbnail: someone painted latex over grease. Full strip, $800 to $1,500 more. Thermofoil doors near the range will not take paint. The doors have to go. Heavy-grain oak needs grain filler or extra coats: $600 to $1,200 more."
     },
     {
      "h": "Step 2: Two coats hard enamel (Painter, 1.5 days)",
-     "p": "Two coats of cabinet enamel, sprayed flat. Never brush in place. Let each coat cure before rehanging.\nParts: Cabinet enamel, 2 gal (1 ls).\nLabor: Painter: spray two coats (20 lf).\nDone when: No brush marks, cure time respected."
+     "p": "Two coats of cabinet enamel, sprayed flat. Never brush in place. Let each coat cure before rehanging.\nDone when: No brush marks, cure time respected."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Cabinet enamel, 2 gal",
+        "1 ls",
+        "$110",
+        "$150"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painter: spray two coats ($1,800 to $3,200 total for the kitchen)",
+        "20 lf",
+        "$1,100",
+        "$1,500"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Hardware and hinges (Handyman, 0.5 days)",
-     "p": "New pulls and soft-close hinges if the old ones are worn. One finish matching your door levers.\nParts: Pulls and knobs (26 ea); Hinges (30 ea).\nLabor: Handyman (2 hr).\nDone when: Doors align and close flush."
+     "p": "New pulls and soft-close hinges if the old ones are worn. One finish matching your door levers.\nDone when: Doors align and close flush."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Pulls and knobs",
+        "26 ea",
+        "$78",
+        "$234"
+       ],
+       [
+        "Hinges",
+        "30 ea",
+        "$90",
+        "$180"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Handyman",
+        "2 hr",
+        "$170",
+        "$220"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Countertops (Fabricator, 3 days)",
-     "p": "Template, fabricate, set. Granite remnants for rental, entry quartz for retail. Tear-out and plumbing reconnect is extra.\nParts: Countertop, about 45 sq ft (45 sf); Sink, faucet and disposal (1 ls).\nLabor: Tear-out and plumbing reconnect (1 ls).\nDone when: Plumbing reconnected and leak-tested."
+     "p": "Template, fabricate, set. Granite remnants for rental, entry quartz for retail. Tear-out and plumbing reconnect is extra.\nDone when: Plumbing reconnected and leak-tested."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Countertop, about 45 sq ft",
+        "45 sf",
+        "$2,025",
+        "$3,150"
+       ],
+       [
+        "Sink, faucet and disposal",
+        "1 ls",
+        "$320",
+        "$740"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tear-out and plumbing reconnect",
+        "1 ls",
+        "$450",
+        "$800"
+       ]
+      ]
+     }
     },
     {
      "trap": "Removing old tops damages backsplash drywall: $200 to $500."
     },
     {
      "h": "Step 5: Appliances (Installer, 1 day)",
-     "p": "Four-piece stainless package. Check hookups before delivery.\nParts: Four-piece stainless package (1 ls).\nDone when: All four run and are level."
+     "p": "Four-piece stainless package. Check hookups before delivery.\nDone when: All four run and are level."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Four-piece stainless package ($2,200 to $3,800)",
+        "1 ls",
+        "$2,800",
+        "$4,200"
+       ]
+      ]
+     }
     },
     {
      "trap": "Hookups are where the surprises are: no 240 outlet, no dishwasher drain, no microwave outlet."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Degreaser, sandpaper, bonding primer: 1 ls\nPainter's tape and drop cloths: 1 ls\nCabinet enamel, 2 gal: 1 ls\nPulls and knobs: 26 ea\nHinges: 30 ea\nCountertop, about 45 sq ft: 45 sf\nSink, faucet and disposal: 1 ls\nFour-piece stainless package: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Degreaser, sandpaper, bonding primer: 1 ls",
+       "Painter's tape and drop cloths: 1 ls",
+       "Cabinet enamel, 2 gal: 1 ls",
+       "Pulls and knobs: 26 ea",
+       "Hinges: 30 ea",
+       "Countertop, about 45 sq ft: 45 sf",
+       "Sink, faucet and disposal: 1 ls",
+       "Four-piece stainless package: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $7,773, retail grade $12,044. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1137,28 +4365,137 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Pull carpet, pad and tack strip (Laborers, 0.5 days)",
-     "p": "Cut carpet into strips and haul with the demo. Pull the tack strip and patch the holes.\nParts: Disposal share (1 ls).\nLabor: Carpet pull, 600 sq ft (600 sf).\nDone when: Slab clean and swept."
+     "p": "Cut carpet into strips and haul with the demo. Pull the tack strip and patch the holes.\nDone when: Slab clean and swept."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Disposal share",
+        "1 ls",
+        "$40",
+        "$60"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Carpet pull, 600 sq ft ($0.50 to $1 per sq ft)",
+        "600 sf",
+        "$300",
+        "$450"
+       ]
+      ]
+     }
     },
     {
      "trap": "Staple field under every pad. Pet urine in the slab will ghost through any floor: seal it or it comes back."
     },
     {
      "h": "Step 3: Level and prep (Floor installer, 0.5 days)",
-     "p": "Grind high spots, patch low spots, self-leveler where the slab is out more than 3/16 in 10 feet. Skip this and the plank will click open.\nParts: if needed: Patch and self-leveler (conditional).\nDone when: Flat within 3/16 in over 10 ft."
+     "p": "Grind high spots, patch low spots, self-leveler where the slab is out more than 3/16 in 10 feet. Skip this and the plank will click open.\nDone when: Flat within 3/16 in over 10 ft."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Patch and self-leveler (conditional) (if needed: $1.50 to $3 a sq ft installed)",
+        "–",
+        "$1/sf",
+        "$2/sf"
+       ]
+      ]
+     }
     },
     {
      "trap": "Cracks in a straight line across the slab: use a crack-isolation approach, do not just bridge it with plank."
     },
     {
      "h": "Step 4: Install plank (Floor installer, 1.5 days)",
-     "p": "Click-lock rigid-core with attached pad. Stagger seams, quarter-inch expansion gap at every wall, undercut door casings.\nParts: 5 to 6 mm rigid-core LVP, 12 to 20 mil wear layer (660 sq ft with waste) (660 sf); Transitions and reducers (5 ea); Quarter round, painted (100 lf).\nLabor: Install plank, 600 sq ft (600 sf).\nDone when: Expansion gap at every wall; Transitions at every doorway."
+     "p": "Click-lock rigid-core with attached pad. Stagger seams, quarter-inch expansion gap at every wall, undercut door casings.\nDone when: Expansion gap at every wall; Transitions at every doorway."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "5 to 6 mm rigid-core LVP, 12 to 20 mil wear layer (660 sq ft with waste) (retail grade 20 mil+ with attached pad)",
+        "660 sf",
+        "$1,914",
+        "$3,300"
+       ],
+       [
+        "Transitions and reducers",
+        "5 ea",
+        "$70",
+        "$140"
+       ],
+       [
+        "Quarter round, painted",
+        "100 lf",
+        "$100",
+        "$160"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install plank, 600 sq ft",
+        "600 sf",
+        "$660",
+        "$1,020"
+       ]
+      ]
+     }
     },
     {
      "trap": "Thin floating plank under 12 mil wears through at the first tenant turn. Quarter round and base are separate line items. A floor bid without them is not a full bid."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Disposal share: 1 ls\n5 to 6 mm rigid-core LVP, 12 to 20 mil wear layer (660 sq ft with waste): 660 sf\nTransitions and reducers: 5 ea\nQuarter round, painted: 100 lf"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Disposal share: 1 ls",
+       "5 to 6 mm rigid-core LVP, 12 to 20 mil wear layer (660 sq ft with waste): 660 sf",
+       "Transitions and reducers: 5 ea",
+       "Quarter round, painted: 100 lf"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,084, retail grade $5,130. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1186,25 +4523,113 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Keep and clean (best rental dollar) (Floor crew, 1 day)",
-     "p": "Good tile gets cleaned and regrouted and stays. Cracked or missing pieces get replaced individually if the pattern can be matched.\nParts: Grout, sealer and replacement tile (1 ls).\nLabor: Deep clean and regrout (1 ls).\nDone when: Grout line consistent."
+     "p": "Good tile gets cleaned and regrouted and stays. Cracked or missing pieces get replaced individually if the pattern can be matched.\nDone when: Grout line consistent."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Grout, sealer and replacement tile",
+        "1 ls",
+        "$90",
+        "$220"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Deep clean and regrout",
+        "1 ls",
+        "$350",
+        "$900"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Terrazzo: fill, grind and polish (Terrazzo crew, 3 days)",
-     "p": "Pull the carpet, fill the tack-strip holes, grind and polish with a sealer. About $7 a sq ft is the reference point. Polished terrazzo on a long hold never gets replaced at a tenant turn.\nParts: if needed: Terrazzo polish (conditional, 1,000 sq ft); if needed: Tack-strip hole fill (conditional).\nDone when: No tack-strip scars show."
+     "p": "Pull the carpet, fill the tack-strip holes, grind and polish with a sealer. About $7 a sq ft is the reference point. Polished terrazzo on a long hold never gets replaced at a tenant turn.\nDone when: No tack-strip scars show."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Terrazzo polish (conditional, 1,000 sq ft) (if needed: $3 to $9 a sq ft; $7 reference)",
+        "–",
+        "$3/sf",
+        "$9/sf"
+       ],
+       [
+        "Tack-strip hole fill (conditional) (if needed: about $1,500 for a house)",
+        "–",
+        "$1,500/ls",
+        "$1,500/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Replacing terrazzo is $25 to $50 a sq ft. Polish is the only rental-grade answer."
     },
     {
      "h": "Step 4: Replace the tile (last resort) (Tile crew, 4 days)",
-     "p": "Remove at $2 to $7 a sq ft, level, install at $7 to $18 a sq ft. Use a crack-isolation membrane over any slab crack. This is the line that wrecks budgets.\nParts: if needed: Tile removal (conditional); if needed: New tile, installed (conditional).\nDone when: Flat, no lippage, grout cured."
+     "p": "Remove at $2 to $7 a sq ft, level, install at $7 to $18 a sq ft. Use a crack-isolation membrane over any slab crack. This is the line that wrecks budgets.\nDone when: Flat, no lippage, grout cured."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Tile removal (conditional) (if needed: $2 to $7 a sq ft)",
+        "–",
+        "$2/sf",
+        "$7/sf"
+       ],
+       [
+        "New tile, installed (conditional) (if needed: $7 to $18 a sq ft)",
+        "–",
+        "$7/sf",
+        "$18/sf"
+       ]
+      ]
+     }
     },
     {
      "trap": "Tile removal over a bonded slab can dust the whole house. Plan for containment."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Grout, sealer and replacement tile: 1 ls"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Grout, sealer and replacement tile: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $440, retail grade $1,120. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1232,25 +4657,134 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Patch, tape and mud (Drywall finisher, 1.5 days)",
-     "p": "Cut out damage to studs, hang new board, three coats of mud with tape. Feather wide so the patch disappears.\nParts: Drywall sheets (surface sq ft / 32, plus 10 to 15 percent waste) (6 sheet); Mud, tape, screws, corner bead (1 ls).\nLabor: Patch labor, 6 patches (6 ea).\nDone when: Primer-ready, no ridges."
+     "p": "Cut out damage to studs, hang new board, three coats of mud with tape. Feather wide so the patch disappears.\nDone when: Primer-ready, no ridges."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Drywall sheets (surface sq ft / 32, plus 10 to 15 percent waste)",
+        "6 sheet",
+        "$84",
+        "$108"
+       ],
+       [
+        "Mud, tape, screws, corner bead",
+        "1 ls",
+        "$60",
+        "$100"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Patch labor, 6 patches ($75 to $350 each)",
+        "6 ea",
+        "$450",
+        "$1,200"
+       ]
+      ]
+     }
     },
     {
      "trap": "Sanding dust in an occupied house: protect HVAC returns."
     },
     {
      "h": "Step 3: Texture to match (Drywall finisher, 1 day)",
-     "p": "Match the existing texture, then retexture the whole wall if two or more patches are on it. Full-house retexture runs $1.80 to $3.80 a sq ft.\nParts: Texture material and primer (1 ls).\nLabor: Texture match, 6 patches (6 ea).\nDone when: Texture reads the same in raking light."
+     "p": "Match the existing texture, then retexture the whole wall if two or more patches are on it. Full-house retexture runs $1.80 to $3.80 a sq ft.\nDone when: Texture reads the same in raking light."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Texture material and primer",
+        "1 ls",
+        "$45",
+        "$80"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Texture match, 6 patches ($100 to $300 each)",
+        "6 ea",
+        "$600",
+        "$1,800"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Popcorn (only if testing allows) (Drywall crew, 2 days)",
-     "p": "Scrape and skim at about $1.70 a sq ft after a negative test. If positive, abatement is $3 to $7 a sq ft by a licensed contractor: do not scrape it yourself.\nParts: Asbestos test and lab (pre-1980) (1 ea); if needed: Popcorn scrape and skim (conditional).\nDone when: Test result in the file."
+     "p": "Scrape and skim at about $1.70 a sq ft after a negative test. If positive, abatement is $3 to $7 a sq ft by a licensed contractor: do not scrape it yourself.\nDone when: Test result in the file."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Asbestos test and lab (pre-1980) ($400 to $800)",
+        "1 ea",
+        "$400",
+        "$600"
+       ],
+       [
+        "Popcorn scrape and skim (conditional) (if needed: about $1.70 a sq ft)",
+        "–",
+        "$2/sf",
+        "$4/sf"
+       ]
+      ]
+     }
     },
     {
      "trap": "Leave intact negative popcorn on a rental. Paint it."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Drywall sheets (surface sq ft / 32, plus 10 to 15 percent waste): 6 sheet\nMud, tape, screws, corner bead: 1 ls\nTexture material and primer: 1 ls\nAsbestos test and lab (pre-1980): 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Drywall sheets (surface sq ft / 32, plus 10 to 15 percent waste): 6 sheet",
+       "Mud, tape, screws, corner bead: 1 ls",
+       "Texture material and primer: 1 ls",
+       "Asbestos test and lab (pre-1980): 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,639, retail grade $3,888. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1278,25 +4812,165 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Prep and prime (Painter, 1 day)",
-     "p": "Fill, sand, spot-prime and caulk. Shellac-based primer on water stains, smoke and any stain that bled through before.\nParts: Primer, 6 gal (6 gal); if needed: Shellac stain blocker (conditional); Caulk, filler, tape, drop cloths (1 ls).\nLabor: Prep labor (1300 sf).\nDone when: Stains blocked; Sanded smooth."
+     "p": "Fill, sand, spot-prime and caulk. Shellac-based primer on water stains, smoke and any stain that bled through before.\nDone when: Stains blocked; Sanded smooth."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Primer, 6 gal",
+        "6 gal",
+        "$192",
+        "$252"
+       ],
+       [
+        "Shellac stain blocker (conditional) (if needed: $0.35 to $0.60 per sq ft)",
+        "–",
+        "$0/sf",
+        "$1/sf"
+       ],
+       [
+        "Caulk, filler, tape, drop cloths",
+        "1 ls",
+        "$140",
+        "$220"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Prep labor",
+        "1300 sf",
+        "$286",
+        "$585"
+       ]
+      ]
+     }
     },
     {
      "trap": "Skipping the stain-blocker is why the water stain shows through the new paint in a month."
     },
     {
      "h": "Step 3: Walls and ceilings (Painters, 2 days)",
-     "p": "Two coats. Ceilings flat white, walls eggshell (never flat), trim and doors semi-gloss. Spray and back-roll in an empty house for speed.\nParts: Wall paint, eggshell, about 22 gal (22 gal); Ceiling paint, flat (6 gal); Trim and door paint, semi-gloss (5 gal).\nLabor: Painters, 1,300 sq ft of floor (1300 sf).\nDone when: Two coats, uniform; No lap marks, no holidays at edges."
+     "p": "Two coats. Ceilings flat white, walls eggshell (never flat), trim and doors semi-gloss. Spray and back-roll in an empty house for speed.\nDone when: Two coats, uniform; No lap marks, no holidays at edges."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Wall paint, eggshell, about 22 gal",
+        "22 gal",
+        "$528",
+        "$836"
+       ],
+       [
+        "Ceiling paint, flat",
+        "6 gal",
+        "$132",
+        "$204"
+       ],
+       [
+        "Trim and door paint, semi-gloss",
+        "5 gal",
+        "$150",
+        "$220"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Painters, 1,300 sq ft of floor ($1.75 to $2.75 total per sq ft of floor on a rental)",
+        "1300 sf",
+        "$1,430",
+        "$2,470"
+       ]
+      ]
+     }
     },
     {
      "trap": "Flat paint scuffs and cannot be wiped. Use eggshell in a rental. Neutral color, same color throughout, one can to touch up."
     },
     {
      "h": "Step 4: Doors and trim finish (Painter, 1 day)",
-     "p": "Paint both faces of every door and the casings. Doors run $50 to $100 each if painted separately.\nParts: if needed: Door face paint, included above.\nLabor: Door faces, 6 (6 ea).\nDone when: Hinges and strikes not painted over."
+     "p": "Paint both faces of every door and the casings. Doors run $50 to $100 each if painted separately.\nDone when: Hinges and strikes not painted over."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Primer, 6 gal: 6 gal\nCaulk, filler, tape, drop cloths: 1 ls\nWall paint, eggshell, about 22 gal: 22 gal\nCeiling paint, flat: 6 gal\nTrim and door paint, semi-gloss: 5 gal"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Door face paint, included above (if needed)",
+        "–",
+        "–",
+        "–"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Door faces, 6 ($50 to $100 each)",
+        "6 ea",
+        "$300",
+        "$600"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Primer, 6 gal: 6 gal",
+       "Caulk, filler, tape, drop cloths: 1 ls",
+       "Wall paint, eggshell, about 22 gal: 22 gal",
+       "Ceiling paint, flat: 6 gal",
+       "Trim and door paint, semi-gloss: 5 gal"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,158, retail grade $5,387. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1324,22 +4998,176 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Slabs and prehungs (Carpenter, 1 day)",
-     "p": "Hang slabs in good frames and replace racked frames with prehungs. Shim, plumb, nail and caulk.\nParts: Slab doors (4) (4 ea); Prehung doors (3) (3 ea); Hinges, strike plates, shims (1 ls).\nLabor: Carpenter: slabs (4 ea); Carpenter: prehungs (3 ea).\nDone when: Every door latches and swings free."
+     "p": "Hang slabs in good frames and replace racked frames with prehungs. Shim, plumb, nail and caulk.\nDone when: Every door latches and swings free."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Slab doors (4) (about $185 installed each)",
+        "4 ea",
+        "$300",
+        "$460"
+       ],
+       [
+        "Prehung doors (3) (about $435 installed each)",
+        "3 ea",
+        "$570",
+        "$900"
+       ],
+       [
+        "Hinges, strike plates, shims",
+        "1 ls",
+        "$45",
+        "$80"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Carpenter: slabs",
+        "4 ea",
+        "$260",
+        "$340"
+       ],
+       [
+        "Carpenter: prehungs",
+        "3 ea",
+        "$360",
+        "$510"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Levers, rekey and doorstops (Handyman, 0.5 days)",
-     "p": "Matching levers (about $60 installed each), new doorstops, and rekey the whole house to one key ($150 to $350, about $225).\nParts: Levers, 10 (one finish) (10 ea); Doorstops (10 ea).\nLabor: Install levers (10 ea); Rekey whole house (1 ls).\nDone when: One key opens every lock."
+     "p": "Matching levers (about $60 installed each), new doorstops, and rekey the whole house to one key ($150 to $350, about $225).\nDone when: One key opens every lock."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Levers, 10 (one finish)",
+        "10 ea",
+        "$180",
+        "$340"
+       ],
+       [
+        "Doorstops",
+        "10 ea",
+        "$20",
+        "$40"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install levers",
+        "10 ea",
+        "$250",
+        "$380"
+       ],
+       [
+        "Rekey whole house ($150 to $350)",
+        "1 ls",
+        "$225",
+        "$225"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Baseboard and casing (Carpenter, 2 days)",
-     "p": "Baseboard runs about 1 LF per 3 sq ft of floor, about $5 a foot installed. Casing $100 to $300 per opening. Caulk and paint in the paint phase.\nParts: Baseboard, 3 1/4 in MDF, 430 LF (430 lf); Casing, 12 openings (12 ea).\nLabor: Install base and casing (430 lf).\nDone when: Tight miters, caulk-ready."
+     "p": "Baseboard runs about 1 LF per 3 sq ft of floor, about $5 a foot installed. Casing $100 to $300 per opening. Caulk and paint in the paint phase.\nDone when: Tight miters, caulk-ready."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Baseboard, 3 1/4 in MDF, 430 LF",
+        "430 lf",
+        "$387",
+        "$774"
+       ],
+       [
+        "Casing, 12 openings",
+        "12 ea",
+        "$216",
+        "$540"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install base and casing (about $5 per LF all-in)",
+        "430 lf",
+        "$860",
+        "$1,505"
+       ]
+      ]
+     }
     },
     {
      "trap": "Reusing old base is false economy: nail holes and paint buildup show."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Slab doors (4): 4 ea\nPrehung doors (3): 3 ea\nHinges, strike plates, shims: 1 ls\nLevers, 10 (one finish): 10 ea\nDoorstops: 10 ea\nBaseboard, 3 1/4 in MDF, 430 LF: 430 lf\nCasing, 12 openings: 12 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Slab doors (4): 4 ea",
+       "Prehung doors (3): 3 ea",
+       "Hinges, strike plates, shims: 1 ls",
+       "Levers, 10 (one finish): 10 ea",
+       "Doorstops: 10 ea",
+       "Baseboard, 3 1/4 in MDF, 430 LF: 430 lf",
+       "Casing, 12 openings: 12 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,673, retail grade $6,094. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1367,22 +5195,98 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Rodent exclusion and sealing (Pest company, 1 day)",
-     "p": "Seal every entry with steel mesh, foam and metal flashing. Trap out what is inside before sealing. About $1,200.\nParts: if needed: Rodent exclusion (conditional).\nDone when: No daylight at the soffit; No fresh droppings after two weeks."
+     "p": "Seal every entry with steel mesh, foam and metal flashing. Trap out what is inside before sealing. About $1,200.\nDone when: No daylight at the soffit; No fresh droppings after two weeks."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Rodent exclusion (conditional) (if needed: about $1,200)",
+        "–",
+        "$1,200/ls",
+        "$1,200/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Sealing rodents in is a smell you cannot fix."
     },
     {
      "h": "Step 3: Blown-in insulation to R-38 (Insulation crew, 1 day)",
-     "p": "Blow cellulose or fiberglass to R-38 over 1,250 sq ft, with baffles at the soffits and depth markers every 300 sq ft.\nParts: Blown-in insulation, 1,250 sq ft to R-38 (1250 sf).\nLabor: Install (1250 sf).\nDone when: Depth markers show R-38."
+     "p": "Blow cellulose or fiberglass to R-38 over 1,250 sq ft, with baffles at the soffits and depth markers every 300 sq ft.\nDone when: Depth markers show R-38."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Blown-in insulation, 1,250 sq ft to R-38",
+        "1250 sf",
+        "$750",
+        "$1,063"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Install (about $1.25 a sq ft total)",
+        "1250 sf",
+        "$750",
+        "$1,125"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 4: Ridge vent (if the roof is open) (Roofer, 0.25 days)",
-     "p": "Ridge vent matched to soffit vents for balanced airflow. $7 to $15 per LF.\nParts: if needed: Ridge vent, 40 LF (done with the roof).\nDone when: Soffit and ridge vents balanced."
+     "p": "Ridge vent matched to soffit vents for balanced airflow. $7 to $15 per LF.\nDone when: Soffit and ridge vents balanced."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Blown-in insulation, 1,250 sq ft to R-38: 1250 sf"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Ridge vent, 40 LF (done with the roof) (if needed: covered on the roof card)",
+        "–",
+        "$7/lf",
+        "$15/lf"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Blown-in insulation, 1,250 sq ft to R-38: 1250 sf"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $1,500, retail grade $2,188. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1403,28 +5307,98 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Get the WDO report (Pest inspector, 0.25 days)",
-     "p": "A 4-point style WDO report is about $100 and tells you what type of termite or beetle is active. Look for mud tubes, frass on sills, swarmer wings, and blistered paint.\nParts: WDO inspection (1 ea).\nDone when: Report in file; Type of termite identified."
+     "p": "A 4-point style WDO report is about $100 and tells you what type of termite or beetle is active. Look for mud tubes, frass on sills, swarmer wings, and blistered paint.\nDone when: Report in file; Type of termite identified."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "WDO inspection ($75 to $150)",
+        "1 ea",
+        "$110",
+        "$110"
+       ]
+      ]
+     }
     },
     {
      "trap": "Frass on window sills means drywood termites. Mud tubes mean subterranean. Treat first, repair second. Otherwise they eat the repair."
     },
     {
      "h": "Step 2: Treat (Pest company, 1 day)",
-     "p": "Subterranean: liquid trench-and-treat or bait. Drywood: tent fumigation of the house (about $2,500 on a simple single-story). Spot treatment is only for a very small, accessible colony.\nParts: if needed: Liquid soil treatment (conditional); if needed: Tent fumigation (conditional); if needed: Bait system (conditional).\nDone when: Treatment certificate; Warranty recorded."
+     "p": "Subterranean: liquid trench-and-treat or bait. Drywood: tent fumigation of the house (about $2,500 on a simple single-story). Spot treatment is only for a very small, accessible colony.\nDone when: Treatment certificate; Warranty recorded."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Liquid soil treatment (conditional) (if needed: about $1,300)",
+        "–",
+        "$900/ls",
+        "$2,000/ls"
+       ],
+       [
+        "Tent fumigation (conditional) (if needed: about $2,500)",
+        "–",
+        "$2,000/ls",
+        "$5,000/ls"
+       ],
+       [
+        "Bait system (conditional) (if needed)",
+        "–",
+        "$2,000/ls",
+        "$4,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Get a transferable termite warranty in your name and in the buyer's name. Tenting means the house is empty and sealed for three days: plan the schedule."
     },
     {
      "h": "Step 3: Repair the damage (Carpenter, 3 days)",
-     "p": "Replace eaten framing, trusses and sheathing, and replace trim and sills. $1,500 to $15,000+ depending on how long they were in there.\nParts: if needed: Structural repair allowance (conditional).\nDone when: Every probe point solid."
+     "p": "Replace eaten framing, trusses and sheathing, and replace trim and sills. $1,500 to $15,000+ depending on how long they were in there.\nDone when: Every probe point solid."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Structural repair allowance (conditional) (if needed: scope after opening up)",
+        "–",
+        "$1,500/ls",
+        "$15,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Probing a sill with a screwdriver is free. Do it at every door and window. Termite damage in a roof truss means an engineer and a roofer both."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "WDO inspection: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "WDO inspection: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $110, retail grade $110. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1452,22 +5426,111 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Assessment and protocol (Mold assessor, 0.5 days)",
-     "p": "A licensed assessor samples and writes a protocol. About $450, range $230 to $785. This protects you in a resale or a tenant claim.\nParts: Mold assessment (1 ea).\nPermit: Florida requires separation of assessor and remediator on the same project.\nDone when: Written protocol and sampling results."
+     "p": "A licensed assessor samples and writes a protocol. About $450, range $230 to $785. This protects you in a resale or a tenant claim.\nPermit: Florida requires separation of assessor and remediator on the same project.\nDone when: Written protocol and sampling results."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Mold assessment ($230 to $785)",
+        "1 ea",
+        "$450",
+        "$450"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Remediation (Remediation company, 2 days)",
-     "p": "Containment, negative air, remove porous material, HEPA vacuum, antimicrobial treatment, dry out, post-remediation testing.\nParts: if needed: Small area, under 10 sq ft (conditional); if needed: Medium area (conditional); if needed: Whole house (conditional).\nDone when: Clearance test passed."
+     "p": "Containment, negative air, remove porous material, HEPA vacuum, antimicrobial treatment, dry out, post-remediation testing.\nDone when: Clearance test passed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Small area, under 10 sq ft (conditional) (if needed: about $1,000)",
+        "–",
+        "$900/ls",
+        "$1,500/ls"
+       ],
+       [
+        "Medium area (conditional) (if needed: about $3,500)",
+        "–",
+        "$3,000/ls",
+        "$4,500/ls"
+       ],
+       [
+        "Whole house (conditional) (if needed: $11 to $26 per sq ft)",
+        "–",
+        "$9,000/ls",
+        "$32,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Black mold fear is real in a sale. Get post-remediation clearance in writing."
     },
     {
      "h": "Step 4: Rebuild (Drywall / paint crew, 2 days)",
-     "p": "Replace removed drywall, insulation and trim. Prime with a mold-resistant primer.\nParts: Drywall, primer, paint (1 ls).\nLabor: Rebuild labor (1 ls).\nDone when: No odor, no staining."
+     "p": "Replace removed drywall, insulation and trim. Prime with a mold-resistant primer.\nDone when: No odor, no staining."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Mold assessment: 1 ea\nDrywall, primer, paint: 1 ls"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Drywall, primer, paint (scope after remediation)",
+        "1 ls",
+        "$120",
+        "$260"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Rebuild labor",
+        "1 ls",
+        "$350",
+        "$900"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Mold assessment: 1 ea",
+       "Drywall, primer, paint: 1 ls"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $920, retail grade $1,610. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1495,18 +5558,64 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Engineer (Structural engineer, 0.5 days)",
-     "p": "A structural engineer's look runs about $725 to $1,000. For a possible sinkhole, a geotechnical study is a separate step.\nParts: Engineer inspection (1 ea).\nDone when: Written report with a repair recommendation."
+     "p": "A structural engineer's look runs about $725 to $1,000. For a possible sinkhole, a geotechnical study is a separate step.\nDone when: Written report with a repair recommendation."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Engineer inspection (about $725 to $1,000)",
+        "1 ea",
+        "$800",
+        "$900"
+       ]
+      ]
+     }
     },
     {
      "h": "Step 3: Repair path (Foundation contractor, 5 days)",
-     "p": "Cosmetic: fill and paint. Movement: monitor, then underpin with piers ($1,200 to $2,500 each). Sinkhole: grouting and compaction, $30,000 to $60,000.\nParts: if needed: Underpinning with piers (conditional); if needed: Sinkhole remediation (conditional).\nDone when: Final engineer sign-off."
+     "p": "Cosmetic: fill and paint. Movement: monitor, then underpin with piers ($1,200 to $2,500 each). Sinkhole: grouting and compaction, $30,000 to $60,000.\nDone when: Final engineer sign-off."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Underpinning with piers (conditional) (if needed: each)",
+        "–",
+        "$1,200/ea",
+        "$2,500/ea"
+       ],
+       [
+        "Sinkhole remediation (conditional) (if needed)",
+        "–",
+        "$30,000/ls",
+        "$60,000/ls"
+       ]
+      ]
+     }
     },
     {
      "trap": "Insurance sinkhole claims have separate rules. Read the policy before drilling."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Engineer inspection: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Engineer inspection: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $800, retail grade $900. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1534,21 +5643,86 @@ BIBLE.register({
     },
     {
      "h": "Step 2: Fix drainage and structure (Carpenter / foundation crew, 3 days)",
-     "p": "Sister bad joists ($150 to $325 each), replace piers ($1,000 to $2,000 each), replace rotten subfloor ($2.20 to $4.75 a sq ft).\nParts: if needed: Joist sistering (conditional); if needed: Pier replacement (conditional); if needed: Subfloor (conditional).\nDone when: Every floor joist solid."
+     "p": "Sister bad joists ($150 to $325 each), replace piers ($1,000 to $2,000 each), replace rotten subfloor ($2.20 to $4.75 a sq ft).\nDone when: Every floor joist solid."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Joist sistering (conditional) (if needed)",
+        "–",
+        "$150/ea",
+        "$325/ea"
+       ],
+       [
+        "Pier replacement (conditional) (if needed)",
+        "–",
+        "$1,000/ea",
+        "$2,000/ea"
+       ],
+       [
+        "Subfloor (conditional) (if needed)",
+        "–",
+        "$2/sf",
+        "$5/sf"
+       ]
+      ]
+     }
     },
     {
      "trap": "Do the structure first and the vapor barrier second. Never cover rot."
     },
     {
      "h": "Step 3: Encapsulate (Crawl space crew, 2 days)",
-     "p": "Seal vents, lay a reinforced vapor barrier up the walls, add a dehumidifier and a sump if needed.\nParts: Encapsulation, about 1,300 sq ft (1 ls); Dehumidifier (1 ea); if needed: Sump pump (conditional).\nDone when: Humidity under 60 percent."
+     "p": "Seal vents, lay a reinforced vapor barrier up the walls, add a dehumidifier and a sump if needed.\nDone when: Humidity under 60 percent."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Encapsulation, about 1,300 sq ft (about $5,100, range $3,300 to $7,400)",
+        "1 ls",
+        "$3,300",
+        "$5,100"
+       ],
+       [
+        "Dehumidifier (about $1,100)",
+        "1 ea",
+        "$0",
+        "$1,100"
+       ],
+       [
+        "Sump pump (conditional) (if needed)",
+        "–",
+        "$500/ea",
+        "$2,000/ea"
+       ]
+      ]
+     }
     },
     {
      "trap": "A $40,000 crawl-space quote is the classic over-scope. Get three bids and compare them line by line."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "Encapsulation, about 1,300 sq ft: 1 ls\nDehumidifier: 1 ea"
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "Encapsulation, about 1,300 sq ft: 1 ls",
+       "Dehumidifier: 1 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,300, retail grade $6,200. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -1569,25 +5743,127 @@ BIBLE.register({
     },
     {
      "h": "Step 1: Dumpster and demo (You / laborers, 1 day)",
-     "p": "One 20-yard for a cosmetic job, two for kitchen and bath tear-out. Demo labor $2 to $8 a sq ft, about $4.\nParts: 20-yard dumpster (1 ea).\nLabor: Demo labor allowance, kitchen and bath (1 ls).\nDone when: No debris left outside."
+     "p": "One 20-yard for a cosmetic job, two for kitchen and bath tear-out. Demo labor $2 to $8 a sq ft, about $4.\nDone when: No debris left outside."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "20-yard dumpster (about $450; two on heavy jobs)",
+        "1 ea",
+        "$450",
+        "$450"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Demo labor allowance, kitchen and bath",
+        "1 ls",
+        "$900",
+        "$1,500"
+       ]
+      ]
+     }
     },
     {
      "trap": "Roofing and tile are heavy. Watch the weight limit."
     },
     {
      "h": "Step 2: Permits (Contractor / you, 0.5 days)",
-     "p": "Always required: electrical, plumbing, mechanical, roof, windows, garage door, pool, driveway, fence. Exempt in Lakeland under $7,500 (since July 1, 2026): paint, flooring, cabinets, fixtures.\nParts: Permits, all trades (carry) (1 ls).\nPermit: Lakeland exemption threshold: $7,500 as of July 1, 2026.\nDone when: Every required permit pulled and closed."
+     "p": "Always required: electrical, plumbing, mechanical, roof, windows, garage door, pool, driveway, fence. Exempt in Lakeland under $7,500 (since July 1, 2026): paint, flooring, cabinets, fixtures.\nPermit: Lakeland exemption threshold: $7,500 as of July 1, 2026.\nDone when: Every required permit pulled and closed."
+    },
+    {
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Permits, all trades (carry) ($500 to $900 in Lakeland)",
+        "1 ls",
+        "$500",
+        "$900"
+       ]
+      ]
+     }
     },
     {
      "trap": "Unpermitted work blocks a refinance and voids insurance claims."
     },
     {
      "h": "Step 3: Post-construction clean, rekey and blinds (Cleaner / handyman, 1 day)",
-     "p": "Post-clean about $0.30 a sq ft, rekey about $225, blinds about $60 per window.\nParts: Blinds, 12 windows (12 ea).\nLabor: Post-construction clean, 1,300 sq ft (1300 sf); Rekey (1 ea).\nDone when: Move-in ready; Photos for the listing or lease."
+     "p": "Post-clean about $0.30 a sq ft, rekey about $225, blinds about $60 per window.\nDone when: Move-in ready; Photos for the listing or lease."
     },
     {
-     "h": "Shopping list (all steps)",
-     "p": "20-yard dumpster: 1 ea\nPermits, all trades (carry): 1 ls\nBlinds, 12 windows: 12 ea"
+     "table": {
+      "head": [
+       "Parts",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Blinds, 12 windows",
+        "12 ea",
+        "$720",
+        "$1,140"
+       ]
+      ]
+     }
+    },
+    {
+     "table": {
+      "head": [
+       "Labor",
+       "Qty",
+       "Rental $",
+       "Retail $"
+      ],
+      "rows": [
+       [
+        "Post-construction clean, 1,300 sq ft",
+        "1300 sf",
+        "$390",
+        "$520"
+       ],
+       [
+        "Rekey",
+        "1 ea",
+        "$225",
+        "$225"
+       ]
+      ]
+     }
+    },
+    {
+     "copy": {
+      "label": "Shopping list (all steps)",
+      "lines": [
+       "20-yard dumpster: 1 ea",
+       "Permits, all trades (carry): 1 ls",
+       "Blinds, 12 windows: 12 ea"
+      ]
+     }
     },
     {
      "example": "Total by grade, base scope, materials plus labor. \"If needed\" lines are not included and come on top: rental grade $3,185, retail grade $4,735. Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order."
@@ -4747,6 +9023,36 @@ BIBLE.register({
    "trap": "$2,300 to $3,600 is the rental-grade range, not the retail-grade one."
   }
  ],
+ "presets": {
+  "label": "Build Cards midpoints",
+  "note": "Polk County, FL reference, Sept 2026. Planning estimates. Get current local quotes before you order.",
+  "rental": {
+   "roof": 12000,
+   "hvac": 9600,
+   "elec": 4900,
+   "plumb": 1700,
+   "kit": 10800,
+   "bath": 5700,
+   "floor": 3200,
+   "paint": 3000,
+   "win": 1400,
+   "ext": 4000,
+   "misc": 2500
+  },
+  "retail": {
+   "roof": 15000,
+   "hvac": 11800,
+   "elec": 6200,
+   "plumb": 2100,
+   "kit": 28500,
+   "bath": 12500,
+   "floor": 5700,
+   "paint": 4900,
+   "win": 18800,
+   "ext": 7300,
+   "misc": 3500
+  }
+ },
  "drills": [
   "Pick one project chapter and write your own scope for it in the order of work, with a quantity and unit on every line.",
   "Take a real bid and line it up against a chapter's parts and labor, step by step. Circle every line the bid leaves out.",
