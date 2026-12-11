@@ -68,3 +68,14 @@ Exactly 4 options. Vary which index is correct. Explanations teach, one or two s
 8. **Valid JavaScript.** Use double quotes for strings; escape inner double quotes as \" or use single quotes inside. No trailing commas problems, no comments with `*/` inside strings. Before finishing, run: `node --check /home/claude/brrrr-mastery/content/<id>.js` and fix any error. Also run `node -e "global.BIBLE={register:m=>{console.log(m.id,m.lessons.length,'lessons',m.cards.length,'cards',m.quiz.length,'quiz')}};require('/home/claude/brrrr-mastery/content/<id>.js')"` and confirm the counts print.
 9. Ids must be unique and follow the pattern. Do not reuse ids across modules.
 10. Target size per module: 6–10 lessons, 45–70 cards, 15–25 quiz, 5–8 drills. Depth over filler: every card should be worth memorizing.
+
+---
+
+## Agent Edition additions (agent.html)
+The Agent Bible reuses `BIBLE.register` with these extras. The investor modules are unchanged.
+- Module: `sub` (one line shown on the home tile), `order` (tile order), optional `note` (callout above the lesson list).
+- Lesson: `status` is required: `verified` (checked against a web source in Dec 2026), `research` (earlier research), `confirm` (general knowledge, check first) or `mixed` (each line carries its own badge).
+- Extra block types: `{ list: [..] }`, `{ ol: [..] }`, `{ table: { head: [..], rows: [[..]] } }` (3+ columns render as cards on phones), `{ check: [..] }` (checklist that unlocks a Ready button).
+- Inline `**bold**` and `{{name}}`, `{{brokerage}}`, `{{phone}}`, `{{footer}}`, `{{website}}` are supported. Placeholders fill from the private profile, or show `[Your Name]` style text.
+- Quiz question: optional `roles: ["correct","half_right","wrong_a","wrong_b"]` aligned with `opts`, plus optional `src` (file and section) and `trap` (one sentence on why the half_right option is a trap). Untagged wrong picks count as knowledge gaps.
+- Public repo rules: no names, phone, license number, brokerage, commission terms, client data or personal goals. Never paste form wording.

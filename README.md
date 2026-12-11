@@ -14,3 +14,9 @@ On iPhone: open in Safari → Share → **Add to Home Screen**. Works offline.
 Each module is one file in `content/` (format in `content/FORMAT.md`). Bump the cache version in `sw.js` after changes so phones pick up the update.
 
 Education only. Not legal, tax, or investment advice.
+
+## Agent Bible: Florida (branch `agent-edition`)
+A second app in this repo for a new Florida sales associate. Open `agent.html`. It uses `calc.js` (tested), `content/ab-*.js`, and the storage prefix `ab_` (the investor app keeps `wb_`).
+- Tests: `node calc.test.js` (52 checks) and `node --check` on every JS file.
+- Personal values (name, brokerage, phone, license, targets) come from a private `profile.json` you import on your phone in More → Settings. See `profile.example.json`. `profile*.json` is git-ignored. Never commit it.
+- No form PDFs or form wording belong in this repo.

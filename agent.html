@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agent Bible">
+<meta name="theme-color" content="#121212">
+<meta name="description" content="Agent Bible: Florida. Offline study and quick-reference app for a new Florida sales associate.">
+<link rel="apple-touch-icon" href="icon-agent-180.png">
+<link rel="icon" type="image/png" href="icon-agent-192.png">
+<link rel="manifest" href="agent-manifest.json">
+<title>Agent Bible: Florida</title>
+<link rel="stylesheet" href="agent.css">
+</head>
+<body>
+<div class="topbar" id="topbar">
+  <button class="back" id="backBtn" aria-label="Back">‹</button>
+  <div class="logo">A</div>
+  <div class="tb-title"><div class="t1" id="tbT1">AGENT BIBLE</div><div class="t2" id="tbT2">Florida</div></div>
+</div>
+<div id="dlBanner"></div>
+<div class="banner" id="updBanner"><span>New version ready</span><button class="btn sm" style="background:#000;color:#fff;border-color:#000" id="updBtn">Update</button></div>
+<main id="view"></main>
+<nav class="tabs" id="tabs">
+  <button data-t="home"><span class="ic">🏠</span>Home</button>
+  <button data-t="today"><span class="ic">✅</span>Today</button>
+  <button data-t="calc"><span class="ic">🧮</span>Calculators</button>
+  <button data-t="study"><span class="ic">🃏</span>Study</button>
+  <button data-t="more"><span class="ic">⋯</span>More</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>const BIBLE={mods:[],register(m){this.mods.push(m)}};</script>
+<script src="calc.js"></script>
+<script src="content/ab-roadmap.js"></script><script src="content/ab-buyers.js"></script>
+<script src="content/ab-sellers.js"></script><script src="content/ab-renting.js"></script>
+<script src="content/ab-leasing.js"></script><script src="content/ab-commercial.js"></script>
+<script src="content/ab-forms.js"></script><script src="content/ab-process.js"></script>
+<script src="content/ab-marketing.js"></script><script src="content/ab-social.js"></script>
+<script src="content/ab-scripts.js"></script><script src="content/ab-license.js"></script>
+<script src="content/ab-pitfalls.js"></script><script src="content/ab-numbers.js"></script>
+<script src="agent-core.js"></script>
+<script src="agent-calcs.js"></script>
+<script src="agent-track.js"></script>
+<script src="agent-boot.js"></script>
+</body>
+</html>

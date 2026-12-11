@@ -1,0 +1,14 @@
+{
+  "_note": "EXAMPLE ONLY with fake values. Copy to profile.json, fill in your own, import it on your phone in More > Settings. Never commit your real profile.",
+  "name": "Jane Agent",
+  "brokerage": "Example Realty",
+  "phone": "(555) 010-0000",
+  "website": "example.com",
+  "footer": "Jane Agent | Realtor | Example Realty | (555) 010-0000",
+  "license": { "expires": "2028-09-30", "renewalFiled": false },
+  "commission": { "splitPct": 80, "royaltyPct": 6, "royaltyBasis": "gci" },
+  "sprint": { "start": "2027-01-04", "targets": { "dialsPerWorkDayLow": 100, "liveConversationsPerWeek": 25, "lettersPerWeek": 10 }, "reviews": ["2027-04-05"] },
+  "targets": { "work": { "dials": 100 }, "shift": { "dials": 25 } },
+  "myMarketingRules": ["Example rule"],
+  "openItems": ["Example open item"]
+}
