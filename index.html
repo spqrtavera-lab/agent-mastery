@@ -156,6 +156,21 @@ ul.bl,ol.bl{margin:0 0 10px 20px;color:var(--gray-l);line-height:1.6}
 details.shop{background:var(--card,#141414);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 details.shop summary{cursor:pointer;font-weight:700;color:var(--green)}
 details.shop ul{margin-top:10px}
+.tile2{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.tile2:active{border-color:var(--green)}
+.tile2 .art{position:relative;aspect-ratio:32/15}.tile2 .art svg,.art.banner svg{display:block;width:100%;height:100%}
+.tile2 .art .dn{position:absolute;top:6px;right:6px;background:var(--green);color:#000;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tile2 .tb{padding:10px 12px 12px}.tile2 .tt{font-weight:700;font-size:15px;line-height:1.25}.tile2 .ts{font-size:12px;color:var(--gray-m);margin-top:3px;line-height:1.35}.tile2 .bar{margin:8px 0 0}
+.art.banner{border-radius:14px;overflow:hidden;aspect-ratio:32/11;margin-bottom:12px}
+.dseg{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.dseg::-webkit-scrollbar{display:none}
+.dseg button{flex:none;background:var(--card);border:1px solid var(--border);color:var(--gray-l);border-radius:20px;padding:8px 14px;font:600 13px inherit;font-family:inherit}
+.dseg button.on{background:var(--green);color:#000;border-color:var(--green)}
+.dtask{padding:12px 14px}.dth{display:flex;gap:12px;align-items:center;cursor:pointer}
+.dchk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:800;color:#000}
+.dtask.done .dchk{background:var(--green);border-color:var(--green)}.dtask.done .dth>div{opacity:.6}
+.dtb{margin-top:10px}.dtb .hl{display:flex;gap:10px;background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;margin:8px 0;line-height:1.5}
+.dtb .scr{background:#151515;border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
+details.me summary{cursor:pointer;font-weight:700;color:var(--green)}
 </style>
 </head>
 <body>
@@ -192,6 +207,7 @@ const PARTS={1:"How Wealth Works",2:"The BRRRR Engine",3:"Leverage From Nothing"
 <script src="content/m15.js"></script><script src="content/m16.js"></script>
 <script src="content/fl.js"></script><script src="content/oh.js"></script>
 <script src="content/extras.js"></script>
+<script src="content/daily.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

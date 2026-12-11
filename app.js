@@ -40,16 +40,16 @@ function modProg(m){const L=MOD[m].lessons,ids=modCardIds(m);return{read:L.filte
 window.addEventListener("hashchange",render);
 function go(h){if(location.hash==="#"+h)render();else location.hash=h;}
 function setTitle(a,b){$("#tbT1").textContent=a;$("#tbT2").textContent=b;}
-$("#backBtn").onclick=()=>{const[r,a]=(location.hash.slice(1)||"today").split("/");if(r==="l")go("m/"+LESSON[a].mod);else if(r==="m")go("learn");else if(r==="cs")go(MOD[a]?"m/"+a:"cards");else if(r==="quiz")go("m/"+a);else if(r==="tool")go("tools");else go("more");};
+$("#backBtn").onclick=()=>{const[r,a]=(location.hash.slice(1)||"today").split("/");if(r==="l")go("m/"+LESSON[a].mod);else if(r==="m"||r==="daily")go("learn");else if(r==="cs")go(MOD[a]?"m/"+a:"cards");else if(r==="quiz")go("m/"+a);else if(r==="tool")go("tools");else go("more");};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{sess=null;qz=null;go(b.dataset.t);});
 function render(){
   stopSpeak();closeJump();
-  const [r,a]=(location.hash.slice(1)||"today").split("/");
-  const tab={today:"today",learn:"learn",m:"learn",l:"learn",quiz:"learn",cards:"cards",cs:"cards",tools:"tools",tool:"tools"}[r]||"more";
+  const [r,a]=(location.hash.slice(1)||"learn").split("/");
+  const tab={today:"today",learn:"learn",daily:"learn",m:"learn",l:"learn",quiz:"learn",cards:"cards",cs:"cards",tools:"tools",tool:"tools"}[r]||"more";
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
   $("#topbar").classList.toggle("has-back",!["today","learn","cards","tools","more"].includes(r)||(r==="more"&&!!a));
   const v=$("#view");v.innerHTML="";
-  const fn={today:vToday,learn:vLearn,m:vModule,l:vLesson,cards:vCards,cs:vSession,quiz:vQuiz,tools:vTools,tool:vTool,more:vMore}[r]||vToday;
+  const fn={today:vToday,learn:vLearn,daily:vDaily,m:vModule,l:vLesson,cards:vCards,cs:vSession,quiz:vQuiz,tools:vTools,tool:vTool,more:vMore}[r]||vLearn;
   try{fn(v,a);}catch(e){console.error(e);v.innerHTML=`<div class="card">Something went wrong. <button class="btn" onclick="go('today')">Go home</button></div>`;}
   window.scrollTo(0,0);
 }
@@ -133,13 +133,63 @@ function streak(){let s=0;for(let i=0;i<730;i++){const d=dstr(Date.now()-i*DAY);
 function week(){let h='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center">';for(let i=6;i>=0;i--){const t=Date.now()-i*DAY,d=dstr(t),r=S.reps[d]||{},n=(r.c||0)+(r.t||0)+(r.o||0)+(r.a||0);h+=`<div><div class="tiny muted">${new Date(t).toLocaleDateString(undefined,{weekday:"short"})}</div><div style="font-weight:800;color:${n?'var(--green)':'var(--gray-d)'}">${n}</div><div class="tiny">${Object.values(S.read).includes(d)?'📖':'&nbsp;'}${(S.daily[d]||{}).cards?'🃏':''}</div></div>`;}return h+'</div><div class="tiny muted" style="margin-top:6px">Number = reps · 📖 read · 🃏 cards</div>';}
 
 /* ---------- LEARN ---------- */
+/* ---------- tile art (generated, offline) ---------- */
+const PAL=[["#0b3d1a","#22c55e"],["#0c2f55","#3b9bff"],["#3a1650","#b86bff"],["#4d2a07","#ffa73b"],["#4f0d22","#ff5c7c"],["#07403f","#2fe0cf"],["#3b3a08","#f0dc3a"],["#2a1a52","#7c8bff"]];
+function art(key,emoji){
+  let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;
+  const p=PAL[h%PAL.length],mo=(h>>3)%4,id="g"+(h%99991);let sh="";
+  if(mo===0){let x=0,i=0;while(x<330){const w=18+((h>>>(i%9))&15)*2,ht=30+(((h>>>(i%7))+i*13)%55);sh+=`<rect x="${x}" y="${150-ht}" width="${w-3}" height="${ht}" fill="#000" opacity=".22"/>`;x+=w;i++;}}
+  else if(mo===1){for(let i=-4;i<14;i++)sh+=`<line x1="${i*28}" y1="150" x2="${i*28+90}" y2="0" stroke="#fff" opacity=".07" stroke-width="10"/>`;}
+  else if(mo===2){for(let i=1;i<6;i++)sh+=`<circle cx="250" cy="52" r="${i*22}" fill="none" stroke="#fff" opacity="${.16-i*.02}" stroke-width="2"/>`;}
+  else{for(let y=12;y<150;y+=18)for(let x=12;x<330;x+=18)sh+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".14"/>`;}
+  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><radialGradient id="${id}r"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="150" fill="url(#${id})"/><circle cx="240" cy="62" r="92" fill="url(#${id}r)"/>${sh}<text x="236" y="98" font-size="70" text-anchor="middle" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))">${emoji}</text></svg>`;
+}
+const DAILY=()=>BIBLE.ex.daily||{tasks:[],panels:{}};
+const ME_LABEL={name:"Your name",company:"Your company",phone:"Your phone",website:"Your website",city:"Your city",county:"Your county",state:"Your state"};
+let ME={};try{ME=JSON.parse(localStorage.getItem("wb_me")||"{}");}catch(e){}
+const saveME=()=>{try{localStorage.setItem("wb_me",JSON.stringify(ME));}catch(e){}};
+const meFill=t=>String(t).replace(/\{(\w+)\}/g,(m,k)=>{if(k==="cityTag")return (ME.city||"YourCity").replace(/[^A-Za-z0-9]/g,"");return ME[k]||"["+ME_LABEL[k]+"]";});
+const dkey=()=>new Date().toISOString().slice(0,10);
+let DL={};try{DL=JSON.parse(localStorage.getItem("wb_daily")||"{}");}catch(e){}
+const saveDL=()=>{try{localStorage.setItem("wb_daily",JSON.stringify(DL));}catch(e){}};
+const dailyDone=()=>Object.values(DL[dkey()]||{}).filter(Boolean).length;
+let dTab="daily",dOpen="";
+function vDaily(v){
+  setTitle("Daily Lead-Gen","Direct-to-seller marketing");
+  const D=DAILY(),tabs=[["daily","✅ Daily"],["facebook","📘 Facebook"],["nextdoor","🏡 Nextdoor"],["craigslist","📋 Craigslist"],["weekly","📅 Weekly"]];
+  const done=DL[dkey()]||{},n=D.tasks.filter(t=>done[t.id]).length;
+  let h=`<div class="art banner">${art("daily","📣")}</div><div class="dseg">${tabs.map(([k,l])=>`<button class="${dTab===k?'on':''}" data-dt="${k}">${l}</button>`).join("")}</div>`;
+  if(dTab==="daily"){
+    h+=`<div class="card"><div class="rr"><span class="l">Today</span><span class="v green">${n} / ${D.tasks.length}</span></div><div class="bar"><i style="width:${n/D.tasks.length*100}%"></i></div><div class="small muted">About 45 to 60 minutes. Do them in this order. Resets every day.</div></div>`;
+    h+=`<details class="card me"><summary>⚙️ My details (fills the scripts)</summary><div class="small muted" style="margin:8px 0">Stored only on this phone. Scripts show [Your ...] until you fill these in.</div>${Object.keys(ME_LABEL).map(k=>`<div class="f"><label>${ME_LABEL[k]}</label><input type="text" data-me="${k}" value="${esc(ME[k]||"")}"></div>`).join("")}</details>`;
+    D.tasks.forEach(t=>{const o=dOpen===t.id;
+      h+=`<div class="card dtask ${done[t.id]?'done':''}"><div class="dth" data-tt="${t.id}"><span class="dchk" data-ck="${t.id}">${done[t.id]?'✓':''}</span><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(meFill(t.name))}</div><div class="small muted">${esc(t.meta)}</div></div><span class="pill pill-g">${t.mins} min</span></div>`;
+      if(o){h+=`<div class="dtb">${t.p.map(x=>`<p>${esc(meFill(x))}</p>`).join("")}${t.hl.map(x=>`<div class="hl"><span>${x[0]}</span><div>${esc(meFill(x[1]))}</div></div>`).join("")}${t.scripts.map((sc,i)=>{COPYTXT.push(meFill(sc.text));return `<div class="scr"><b class="tiny">${esc(sc.label.toUpperCase())}</b><div style="white-space:pre-wrap;margin:6px 0">${esc(meFill(sc.text))}</div><button class="btn sm primary" data-copy="${COPYTXT.length-1}">Copy</button></div>`;}).join("")}${t.tip?`<div class="block"><div class="carry"><b>${t.tip[0]} Tip</b>${esc(meFill(t.tip[1]))}</div></div>`:""}</div>`;}
+      h+=`</div>`;});
+    h+=`<button class="btn" id="dReset">↺ Reset today's checklist</button><div class="tiny muted" style="margin-top:10px">Keep every ad honest: say you are an investor buying for yourself, and follow your state's rules on advertising and solicitation.</div>`;
+  }else{
+    const P=D.panels[dTab];
+    h+=`<div class="label">${P.icon} ${esc(P.title)} · ${esc(P.sub)}</div>`+P.cards.map(c=>`<div class="card"><h3 style="margin-bottom:6px">${esc(meFill(c.h))}</h3><ul class="bl">${c.items.map(x=>`<li>${esc(meFill(x))}</li>`).join("")}</ul></div>`).join("");
+  }
+  v.innerHTML=h;
+  v.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{dTab=b.dataset.dt;vDaily(v);});
+  v.querySelectorAll("[data-tt]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-ck]"))return;dOpen=dOpen===b.dataset.tt?"":b.dataset.tt;COPYTXT=[];vDaily(v);});
+  v.querySelectorAll("[data-ck]").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=DL[dkey()]||(DL[dkey()]={});d[b.dataset.ck]=!d[b.dataset.ck];saveDL();COPYTXT=[];vDaily(v);});
+  v.querySelectorAll("[data-me]").forEach(i=>i.addEventListener("change",()=>{ME[i.dataset.me]=i.value.trim();saveME();}));
+  const md=v.querySelector("details.me");if(md)md.addEventListener("toggle",()=>{if(!md.open){COPYTXT=[];vDaily(v);}});
+  v.querySelectorAll("[data-copy]").forEach(bt=>bt.onclick=()=>copyText(COPYTXT[+bt.dataset.copy]));
+  const r=$("#dReset");if(r)r.onclick=()=>{DL[dkey()]={};saveDL();vDaily(v);};
+}
 function vLearn(v){
   setTitle("THE WEALTH BIBLE",`Learn · ${MODS.length} modules`);
   const tr=Object.keys(S.read).filter(k=>LESSON[k]).length;
   let h=`<div class="card"><div class="rr"><span class="l">Your progress</span><span class="v green">${tr} / ${ALL_LESSONS.length} chapters</span></div><div class="bar"><i style="width:${tr/ALL_LESSONS.length*100}%"></i></div><div class="small muted">Each module runs Read → Cards → Quiz. The order below is the recommended path, but nothing is locked. Jump anywhere with ☰ Jump. Quizzes are optional.</div></div>`,part=0;
-  MODS.forEach(m=>{if(m.part!==part){part=m.part;h+=`<div class="label">Part ${part} · ${esc(PARTS[part])}</div>`;}
+  h+=`<div class="label">Do today</div><div class="grid2"><div class="tile2" onclick="go('daily')"><div class="art">${art("daily","📣")}</div><div class="tb"><div class="tt">Daily Lead-Gen</div><div class="ts">${dailyDone()}/${DAILY().tasks.length} done today · Facebook, Nextdoor, Craigslist</div></div></div></div>`;
+  let open=false;
+  MODS.forEach(m=>{if(m.part!==part){if(open)h+=`</div>`;part=m.part;h+=`<div class="label">Part ${part} · ${esc(PARTS[part])}</div><div class="grid2">`;open=true;}
     const p=modProg(m.id);
-    h+=`<div class="card tap" style="padding:14px" onclick="go('m/${m.id}')"><div style="display:flex;gap:12px;align-items:center"><div style="font-size:28px">${m.icon}</div><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(m.title)}</div><div class="small muted">${p.total} chapters · ${p.cards} cards${p.due?` · <span class="green">${p.due} due</span>`:''}${p.quiz!=null?` · quiz ${p.quiz}%`:''}</div></div><div class="check ${p.done?'on':''}">${p.done?'✓':''}</div></div><div class="bar" style="margin-bottom:0"><i style="width:${p.read/p.total*100}%"></i></div></div>`;});
+    h+=`<div class="tile2" onclick="go('m/${m.id}')"><div class="art">${art(m.id,m.icon)}${p.done?'<span class="dn">✓</span>':''}</div><div class="tb"><div class="tt">${esc(m.title)}</div><div class="ts">${p.total} chapters · ${p.cards} cards${p.due?` · <span class="green">${p.due} due</span>`:''}${p.quiz!=null?` · quiz ${p.quiz}%`:''}</div><div class="bar"><i style="width:${p.read/p.total*100}%"></i></div></div></div>`;});
+  if(open)h+=`</div>`;
   v.innerHTML=h;
 }
 function vModule(v,id){
@@ -249,7 +299,7 @@ function vQuiz(v,mid){
 
 /* ---------- TOOLS ---------- */
 const TOOLS=[["deal","🏠","BRRRR Deal Analyzer","MAO · 75% test · DSCR · cash flow"],["doors","🎯","Income Replacement","How many doors to replace a paycheck"],["mort","📉","Mortgage Calculator","Amortizing vs interest-only"],["nw","📈","Net Worth Tracker","Private · stays on this phone"],["dep","🧾","Depreciation Estimator","Paper losses & tax value"],["heloc","🏦","HELOC Planner","Equity as seed capital"],["mkt","📣","Marketing Budget","Spend → leads → deals"],["rehab","🔨","Rehab Quick Pricer","Line items + contingency"]];
-function vTools(v){setTitle("THE WEALTH BIBLE","Calculators");v.innerHTML=`<div class="grid2">${TOOLS.map(([id,ic,t,s])=>`<div class="tile" onclick="go('tool/${id}')"><div class="ic">${ic}</div><div class="t">${t}</div><div class="s">${s}</div></div>`).join("")}</div><div class="small muted" style="margin-top:14px">Education only. Confirm real numbers with your lender, CPA and attorney.</div>`;}
+function vTools(v){setTitle("THE WEALTH BIBLE","Calculators");v.innerHTML=`<div class="grid2">${TOOLS.map(([id,ic,t,s])=>`<div class="tile2" onclick="go('tool/${id}')"><div class="art">${art("t-"+id,ic)}</div><div class="tb"><div class="tt">${t}</div><div class="ts">${s}</div></div></div>`).join("")}</div><div class="small muted" style="margin-top:14px">Education only. Confirm real numbers with your lender, CPA and attorney.</div>`;}
 let TV={};try{TV=JSON.parse(localStorage.getItem("wb_tools")||"{}");}catch(e){}
 const saveTV=()=>{try{localStorage.setItem("wb_tools",JSON.stringify(TV));}catch(e){}};
 const num=(id,label,def)=>{if(TV[id]==null)TV[id]=def;return`<div class="f"><label>${label}</label><input type="number" inputmode="decimal" data-tv="${id}" value="${TV[id]}"></div>`;};
