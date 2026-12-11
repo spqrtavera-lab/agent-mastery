@@ -1,6 +1,6 @@
 /* The Wealth Bible — app engine. Content lives in content/*.js */
 "use strict";
-const ORDER=["m01","m02","m03","m04","m05","m06","m07","m08","m09","m10","m11","m12","m13","m14","m15","m16","fl","oh"];
+const ORDER=["m01","m02","m03","m04","m05","m17","m06","m07","m08","m09","m10","m11","m12","m13","m14","m15","m16","fl","oh"];
 BIBLE.mods.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const MODS=BIBLE.mods, MOD=Object.fromEntries(MODS.map(m=>[m.id,m]));
 const ALL_LESSONS=MODS.flatMap(m=>m.lessons.map(l=>({...l,mod:m.id})));
