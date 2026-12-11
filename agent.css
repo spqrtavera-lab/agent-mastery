@@ -185,3 +185,10 @@ textarea.in{min-height:90px}
 .dl{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px}
 .dl.soon{color:var(--red);font-weight:700}.dl.done{color:var(--gray-d);text-decoration:line-through}
 .hide{display:none}
+
+.tile2{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.tile2:active{border-color:var(--green)}
+.tile2 .art{position:relative;aspect-ratio:32/15}.tile2 .art svg,.art.banner svg{display:block;width:100%;height:100%}
+.tile2 .art .dn{position:absolute;top:6px;right:6px;background:var(--green);color:#000;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.tile2 .tb{padding:10px 12px 12px}.tile2 .tt{font-weight:700;font-size:15px;line-height:1.25}.tile2 .ts{font-size:12px;color:var(--gray-m);margin-top:3px;line-height:1.35}.tile2 .bar{margin:8px 0 0}
+.art.banner{border-radius:14px;overflow:hidden;aspect-ratio:32/11;margin-bottom:12px}

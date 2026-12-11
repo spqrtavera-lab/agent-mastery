@@ -120,7 +120,7 @@ AB.CALCS=CALCS;
 
 AB.views.calc=function(v){
   AB.setTitle("AGENT BIBLE","Calculators");
-  v.innerHTML=`<div class="grid2">${CALCS.map(c=>`<div class="tile" onclick="go('c/${c.id}')"><div class="ic">${c.ic}</div><div class="t">${esc(c.title)}</div><div class="s">${esc(c.sub)}</div></div>`).join("")}</div><div class="small muted" style="margin-top:14px">Estimates only. Closing math is not for Miami-Dade.</div>`;
+  v.innerHTML=`<div class="grid2">${CALCS.map(c=>`<div class="tile2" onclick="go('c/${c.id}')"><div class="art">${AB.art("c-"+c.id,c.ic)}</div><div class="tb"><div class="tt">${esc(c.title)}</div><div class="ts">${esc(c.sub)}</div></div></div>`).join("")}</div><div class="small muted" style="margin-top:14px">Estimates only. Closing math is not for Miami-Dade.</div>`;
 };
 AB.views.c=function(v,id){
   const c=CALCS.find(x=>x.id===id);if(!c)return go("calc");AB.setTitle(c.title,"Calculator");

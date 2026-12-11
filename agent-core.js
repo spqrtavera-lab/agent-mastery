@@ -100,6 +100,17 @@ function speak(text){
 }
 
 /* ---------- HOME ---------- */
+const PAL=[["#0b3d1a","#22c55e"],["#0c2f55","#3b9bff"],["#3a1650","#b86bff"],["#4d2a07","#ffa73b"],["#4f0d22","#ff5c7c"],["#07403f","#2fe0cf"],["#3b3a08","#f0dc3a"],["#2a1a52","#7c8bff"]];
+function art(key,emoji){
+  let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;
+  const p=PAL[h%PAL.length],mo=(h>>3)%4,id="g"+(h%99991);let sh="";
+  if(mo===0){let x=0,i=0;while(x<330){const w=18+((h>>>(i%9))&15)*2,ht=30+(((h>>>(i%7))+i*13)%55);sh+=`<rect x="${x}" y="${150-ht}" width="${w-3}" height="${ht}" fill="#000" opacity=".22"/>`;x+=w;i++;}}
+  else if(mo===1){for(let i=-4;i<14;i++)sh+=`<line x1="${i*28}" y1="150" x2="${i*28+90}" y2="0" stroke="#fff" opacity=".07" stroke-width="10"/>`;}
+  else if(mo===2){for(let i=1;i<6;i++)sh+=`<circle cx="250" cy="52" r="${i*22}" fill="none" stroke="#fff" opacity="${.16-i*.02}" stroke-width="2"/>`;}
+  else{for(let y=12;y<150;y+=18)for(let x=12;x<330;x+=18)sh+=`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" opacity=".14"/>`;}
+  return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient><radialGradient id="${id}r"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="150" fill="url(#${id})"/><circle cx="240" cy="62" r="92" fill="url(#${id}r)"/>${sh}<text x="236" y="98" font-size="70" text-anchor="middle" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))">${emoji}</text></svg>`;
+}
+AB.art=art;
 AB.views.home=function(v){
   stopSpeak();setTitle("AGENT BIBLE","Florida");
   const rem=AB.reminders?AB.reminders():[];
@@ -107,7 +118,7 @@ AB.views.home=function(v){
   <input class="search" id="q" placeholder="Search everything…" autocomplete="off">
   <div id="sres"></div>
   ${rem.length?`<div class="remind"><b class="green" style="font-size:12px;letter-spacing:.1em">MY REMINDERS</b>${rem.map(r=>`<div>${r}</div>`).join("")}</div>`:""}
-  <div class="grid2" id="tiles">${MODS.map(m=>{const rd=m.lessons.filter(l=>S.read[l.id]).length;return `<div class="tile" onclick="go('m/${m.id}')"><div class="ic">${m.icon}</div><div class="t">${esc(m.title)}${m.id==="ab-renting"?" <span class='tiny muted'>(tenant clients)</span>":m.id==="ab-leasing"?" <span class='tiny muted'>(landlord clients)</span>":""}</div><div class="s">${rd}/${m.lessons.length} read · ${esc(m.sub)}</div></div>`;}).join("")}</div>`;
+  <div class="grid2" id="tiles">${MODS.map(m=>{const rd=m.lessons.filter(l=>S.read[l.id]).length;return `<div class="tile2" onclick="go('m/${m.id}')"><div class="art">${art(m.id,m.icon)}</div><div class="tb"><div class="tt">${esc(m.title)}${m.id==="ab-renting"?" <span class='tiny muted'>(tenant clients)</span>":m.id==="ab-leasing"?" <span class='tiny muted'>(landlord clients)</span>":""}</div><div class="ts">${rd}/${m.lessons.length} read · ${esc(m.sub)}</div></div></div>`;}).join("")}</div>`;
   const q=$("#q");q.oninput=()=>search(q.value);
 };
 function search(q){
