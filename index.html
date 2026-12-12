@@ -172,6 +172,8 @@ details.shop ul{margin-top:10px}
 .dtb .scr{background:#151515;border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0}
 details.me summary{cursor:pointer;font-weight:700;color:var(--green)}
 .opt.gone{opacity:.35;text-decoration:line-through}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid #6ee7a0;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -179,7 +181,7 @@ details.me summary{cursor:pointer;font-weight:700;color:var(--green)}
   <button class="back" id="backBtn" aria-label="Back">‹</button>
   <div class="logo">W</div>
   <div class="tb-title"><div class="t1" id="tbT1">THE WEALTH BIBLE</div><div class="t2" id="tbT2">Real Estate Investor Edition</div></div>
-  <button class="jump" id="jumpBtn">☰ Jump</button>
+  <button class="jump" id="jumpBtn" aria-label="Jump to a chapter">☰ Jump</button>
 </div>
 <div class="banner" id="updBanner"><span>New version ready</span><button class="btn sm" style="background:#000;color:#fff;border-color:#000" id="updBtn">Update</button></div>
 <main id="view"></main>
@@ -209,6 +211,8 @@ const PARTS={1:"How Wealth Works",2:"The BRRRR Engine",3:"Leverage From Nothing"
 <script src="content/fl.js"></script><script src="content/oh.js"></script>
 <script src="content/extras.js"></script>
 <script src="content/daily.js"></script>
+<script src="safety.js"></script>
+<script src="study.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

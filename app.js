@@ -45,12 +45,14 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{sess=null;qz
 function render(){
   stopSpeak();closeJump();
   const [r,a]=(location.hash.slice(1)||"learn").split("/");
-  const tab={today:"today",learn:"learn",daily:"learn",m:"learn",l:"learn",quiz:"learn",cards:"cards",cs:"cards",tools:"tools",tool:"tools"}[r]||"more";
+  const tab={today:"today",study:"today",learn:"learn",daily:"learn",m:"learn",l:"learn",quiz:"learn",cards:"cards",cs:"cards",tools:"tools",tool:"tools"}[r]||"more";
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
   $("#topbar").classList.toggle("has-back",!["today","learn","cards","tools","more"].includes(r)||(r==="more"&&!!a));
   const v=$("#view");v.innerHTML="";
-  const fn={today:vToday,learn:vLearn,daily:vDaily,m:vModule,l:vLesson,cards:vCards,cs:vSession,quiz:vQuiz,tools:vTools,tool:vTool,more:vMore}[r]||vLearn;
+  const fn={today:vToday,learn:vLearn,daily:vDaily,m:vModule,l:vLesson,cards:vCards,cs:vSession,quiz:vQuiz,study:vStudy,tools:vTools,tool:vTool,more:vMore}[r]||vLearn;
   try{fn(v,a);}catch(e){console.error(e);v.innerHTML=`<div class="card">Something went wrong. <button class="btn" onclick="go('today')">Go home</button></div>`;}
+  if(typeof ssDecorate==="function")ssDecorate(v,r);bindLeech(v);
+  document.querySelectorAll(".tabs button").forEach(x=>{if(x.classList.contains("on"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
   window.scrollTo(0,0);
 }
 
@@ -112,6 +114,7 @@ function vToday(v){
     <div style="font-weight:700;margin-bottom:6px">${goals.every(Boolean)?'<span class="green">✓ Today is done.</span> Protect the streak tomorrow.':'Today\'s three wins'}</div>
     ${[["Read 1 chapter",goals[0]],["Review 10 cards ("+Math.min(cardsToday,10)+"/10)",goals[1]],["Log 1 real rep (call, text, offer, analysis)",goals[2]]].map(([t,ok])=>`<div style="display:flex;gap:10px;align-items:center;padding:5px 0"><div class="check ${ok?'on':''}" style="width:22px;height:22px;font-size:12px">${ok?'✓':''}</div><span class="${ok?'muted':''}">${t}</span></div>`).join("")}
   </div>
+  ${ssCard()}
   ${weakCardHtml()}
   <div class="label">Continue learning</div>
   ${next?`<div class="card tap" onclick="go('l/${next.id}')"><span class="pill pill-g">${m.icon} ${esc(m.title)}</span><h3 style="margin-top:8px">${esc(next.title)}</h3><div class="small muted" style="margin-top:4px">${next.minutes||5} min · tap to read or listen</div></div>`:`<div class="card">You've read every chapter. Keep cards and reps going.</div>`}
@@ -263,18 +266,18 @@ function vSession(v,mode){
     else if(MOD[mode]){const all=modCardIds(mode),d=all.filter(due),n=all.filter(x=>!S.srs[x]);ids=d.concat(n);if(!ids.length)ids=all;}
     else return go("cards");
     sess={mode,ids:mode==="new"?ids:shuffle(ids).slice(0,limit),i:0,good:0,again:0};}
-  const title=MOD[mode]?MOD[mode].title:{due:"Due cards",weak:"Weak spots",new:"New cards"}[mode];
+  const title=MOD[mode]?MOD[mode].title:{due:"Due cards",weak:"Weak spots",new:"New cards",ss:"Study session"}[mode];
   setTitle(title,sess.ids.length?`Card ${Math.min(sess.i+1,sess.ids.length)} of ${sess.ids.length}`:"Flashcards");
   if(!sess.ids.length||sess.i>=sess.ids.length){
     const tot=sess.good+sess.again;
     v.innerHTML=`<div class="card score-big"><div class="pct">${tot?Math.round(sess.good/tot*100)+'%':'✓'}</div><div class="muted" style="margin-top:8px">${tot?`${sess.good} good · ${sess.again} again`:'Nothing due here right now. Learn new cards or come back later.'}</div></div>
-    <div class="rowx"><button class="btn primary" onclick="sess=null;go('${MOD[mode]?'m/'+mode:'cards'}')">Done</button><button class="btn" onclick="sess=null;go('cs/new')">Learn new</button></div>`;return;}
+    ${mode==="ss"&&ss?`<div class="rowx"><button class="btn primary" onclick="ssAdvance()">Next step ›</button></div>`:`<div class="rowx"><button class="btn primary" onclick="sess=null;go('${MOD[mode]?'m/'+mode:'cards'}')">Done</button><button class="btn" onclick="sess=null;go('cs/new')">Learn new</button></div>`}`;return;}
   const c=CARD[sess.ids[sess.i]],m=MOD[c.mod],s=srsOf(c.id);
   v.innerHTML=`<div class="small muted" style="display:flex;justify-content:space-between;gap:8px"><span>${m.icon} ${esc(m.title)}</span><span class="pill pill-x">${esc(c.type)}</span></div>
   <div class="bar"><i style="width:${sess.i/sess.ids.length*100}%"></i></div>
   <div class="fc-wrap"><div class="fc" id="fc"><div class="f"><div class="lbl">Question</div><div class="q">${esc(c.q)}</div><div class="hint">Tap the card to flip</div></div><div class="b"><div class="lbl">Answer</div><div class="a">${esc(c.a)}</div></div></div></div>
   <div class="grade"><button class="g0" data-g="0">Again<small>10 min</small></button><button class="g1" data-g="1">Hard<small>${nextIvl(s,1)}d</small></button><button class="g2" data-g="2">Good<small>${nextIvl(s,2)}d</small></button><button class="g3" data-g="3">Easy<small>${nextIvl(s,3)}d</small></button></div>
-  <div class="listen" style="margin-top:12px"><button class="btn sm" id="lsBtn">▶︎ Listen</button><button class="btn sm" onclick="go('l/${m.lessons[0].id}')">📖 Read the chapter</button><button class="btn sm ghost" onclick="sess.i++;render()">Skip</button></div>`;
+  ${s.l>=4?leechHtml(c.id):""}<div class="listen" style="margin-top:12px"><button class="btn sm" id="lsBtn">▶︎ Listen</button><button class="btn sm" onclick="go('l/${m.lessons[0].id}')">📖 Read the chapter</button><button class="btn sm ghost" onclick="sess.i++;render()">Skip</button></div>`;
   $("#fc").onclick=()=>$("#fc").classList.toggle("flip");
   $("#lsBtn").onclick=()=>speak(spokenize(c.q+". Answer. "+c.a));
   v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;grade(c.id,g);if(g===0){sess.again++;sess.ids.push(c.id);}else sess.good++;const d=today();S.daily[d]=S.daily[d]||{};S.daily[d].cards=(S.daily[d].cards||0)+1;save();sess.i++;render();});
@@ -292,12 +295,12 @@ function weakTopics(){const st=S.qstat||{};return Object.keys(st).map(t=>({t,...
 function weakCardHtml(){const w=weakTopics().slice(0,6),md=missedDue().length;if(!w.length&&!md)return"";
   return `<div class="card"><div class="rr"><span class="l">Weakest quiz topics</span>${md?`<button class="btn sm" onclick="qz=null;go('quiz/missed')">Redo missed (${md})</button>`:""}</div>${w.map(x=>`<div class="rr"><span class="l">${esc(x.t)}</span><span class="v ${x.pct<.6?'red':x.pct<.8?'orange':'green'}">${Math.round(x.pct*100)}%</span></div><div class="tiny muted" style="margin:-6px 0 8px">${x.kn} knowledge gap${x.kn===1?"":"s"} · ${x.pr} precision gap${x.pr===1?"":"s"}</div>`).join("")}${w.length?`<button class="btn sm" onclick="qz=null;go('quiz/weak')">Drill my 3 weakest</button>`:""}</div>`;}
 function recordQ(m,id,kind){ // kind: ok | kn | pr
-  S.qstat=S.qstat||{};S.missed=S.missed||{};const t=topicOf(m),st=S.qstat[t]=S.qstat[t]||{n:0,ok:0,kn:0,pr:0};st.n++;st[kind]++;
+  S.qstat=S.qstat||{};S.missed=S.missed||{};const t=topicOf(m),st=S.qstat[t]=S.qstat[t]||{n:0,ok:0,kn:0,pr:0};st.n++;st[kind]++;S.qlog=S.qlog||{};const ql=S.qlog[today()]=S.qlog[today()]||{n:0,ok:0};ql.n++;if(kind==="ok")ql.ok++;
   if(kind==="ok"){const e=S.missed[id];if(e){e.step++;if(e.step>=QSTEPS.length)delete S.missed[id];else e.due=Date.now()+QSTEPS[e.step]*DAY;}}
   else S.missed[id]={step:0,due:Date.now()+QSTEPS[0]*DAY};
   save();}
 function vQuiz(v,mid){
-  const isSpecial=mid==="missed"||mid==="weak",m=MOD[mid];if(!m&&!isSpecial)return go("learn");
+  const isSpecial=mid==="missed"||mid==="weak"||mid==="ss",m=MOD[mid];if(!m&&!isSpecial)return go("learn");
   S.settings.qmode=S.settings.qmode||"eliminate";
   if(!qz){ // setup screen
     const pool=isSpecial?(mid==="missed"?missedDue():(()=>{const w=weakTopics().slice(0,3).map(x=>x.t);return allQs().filter(x=>w.includes(topicOf(x.m)));})()):m.quiz.map(q=>({q,m,id:qid(m,q)}));
@@ -309,18 +312,20 @@ function vQuiz(v,mid){
   }
   setTitle(isSpecial?"Quiz":m.title,`Quiz · ${Math.min(qz.i+1,qz.qs.length)} of ${qz.qs.length}`);
   if(qz.i>=qz.qs.length){const p=Math.round(qz.score/qz.qs.length*100);if(!isSpecial){S.quiz[mid]=Math.max(S.quiz[mid]||0,p);save();}
-    v.innerHTML=`<div class="card score-big"><div class="pct">${p}%</div><div class="muted" style="margin-top:8px">${qz.score} of ${qz.qs.length} · ${qz.kn} knowledge gap${qz.kn===1?"":"s"} · ${qz.pr} precision gap${qz.pr===1?"":"s"}</div></div>${weakCardHtml()}<div class="rowx"><button class="btn primary" onclick="qz=null;go('${isSpecial?'learn':'m/'+mid}')">${isSpecial?"Done":"Back to module"}</button><button class="btn" onclick="qz=null;render()">Again</button></div>`;return;}
+    v.innerHTML=`<div class="card score-big"><div class="pct">${p}%</div><div class="muted" style="margin-top:8px">${qz.score} of ${qz.qs.length} · ${qz.kn} knowledge gap${qz.kn===1?"":"s"} · ${qz.pr} precision gap${qz.pr===1?"":"s"}</div></div>${weakCardHtml()}${mid==="ss"&&ss?`<div class="rowx"><button class="btn primary" onclick="ssAdvance()">Next step ›</button></div>`:`<div class="rowx"><button class="btn primary" onclick="qz=null;go('${isSpecial?'learn':'m/'+mid}')">${isSpecial?"Done":"Back to module"}</button><button class="btn" onclick="qz=null;render()">Again</button></div>`}`;return;}
   const x=qz.qs[qz.i],q=x.q;
-  if(!qz.cur||qz.cur.id!==x.id){qz.cur={id:x.id,order:shuffle(q.opts.map((_,i)=>i))};qz.stage=S.settings.qmode==="eliminate"?"elim":"pick";qz.elim=[];qz.picked=null;qz.revealed=false;}
+  if(!qz.cur||qz.cur.id!==x.id){qz.cur={id:x.id,order:shuffle(q.opts.map((_,i)=>i))};qz.stage=S.settings.qmode==="eliminate"?"elim":"pick";qz.elim=[];qz.picked=null;qz.revealed=false;qz.conf=null;}
   const ord=qz.cur.order,role=i=>q.roles?q.roles[i]:(i===q.correct?"correct":"wrong");
   const shown=qz.stage==="pick"&&S.settings.qmode==="eliminate"&&!qz.revealed?ord.filter(i=>!qz.elim.includes(i)):ord;
   const P=qz.picked,done=P!=null||qz.revealed;
   v.innerHTML=`<div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="tiny muted">${esc(topicOf(x.m))}${S.settings.qmode==="eliminate"&&!done?` · ${qz.stage==="elim"?"tap two wrong options":"choose between the last two"}`:""}</div><div class="qq">${esc(q.q)}</div>
+  ${done?"":`<div class="seg" style="margin:0 0 10px" role="group" aria-label="How sure are you?">${[["guess","Guess"],["think","Think so"],["sure","Sure"]].map(([k,l])=>`<button class="${(qz.conf||"think")===k?'on':''}" data-cf="${k}">${l}</button>`).join("")}</div>`}
   ${shown.map(i=>{const cls=done?(i===q.correct?'right':i===P?'wrong':''):(qz.stage==="elim"&&qz.elim.includes(i)?'gone':'');return `<button class="opt ${cls}" data-o="${i}" ${done?'disabled':''}>${esc(q.opts[i])}</button>`;}).join("")}
   ${qz.stage==="elim"&&!done?`<button class="btn primary" id="qLock" ${qz.elim.length===2?'':'disabled'}>Lock in my two eliminations</button>`:""}
   ${done?`<div class="explain">${P===q.correct?'✓ ':'✗ '}${esc(q.explain)}${q.src?`<div class="tiny muted" style="margin-top:6px">Source: ${esc(q.src)}</div>`:""}${q.trap?`<div class="tiny" style="margin-top:6px"><b>Trap:</b> ${esc(q.trap)}</div>`:""}${qz.revealed?`<div class="tiny muted" style="margin-top:6px">You eliminated the correct answer, so this counts as a miss.</div>`:""}</div><button class="btn primary" id="qNext">${qz.i+1<qz.qs.length?'Next question ›':'See my score'}</button>`:""}
   <button class="btn ghost" style="margin-top:8px" onclick="qz=null;go('${isSpecial?'learn':'m/'+mid}')">Exit quiz</button>`;
-  const finish=(kind)=>{if(kind==="ok")qz.score++;else if(kind==="pr")qz.pr++;else qz.kn++;recordQ(x.m,x.id,kind);};
+  const finish=(kind)=>{if(kind==="ok")qz.score++;else if(kind==="pr")qz.pr++;else qz.kn++;recordQ(x.m,x.id,kind);if(qz.conf==="sure"&&kind!=="ok"){const t=S.qstat[topicOf(x.m)];t.oc=(t.oc||0)+1;save();}};
+  v.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{qz.conf=b.dataset.cf;render();});
   v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
     if(qz.stage==="elim"){const k=qz.elim.indexOf(i);if(k>=0)qz.elim.splice(k,1);else if(qz.elim.length<2)qz.elim.push(i);render();return;}
     qz.picked=i;finish(i===q.correct?"ok":role(i)==="half_right"?"pr":"kn");render();});
@@ -383,8 +388,9 @@ function calc(){
 
 /* ---------- MORE ---------- */
 function vMore(v,sec){
-  const items=[["scripts","📞","Call scripts","Openers, objections, probate, private money"],["search","🔎","Search","Every chapter and flashcard"],["res","🗂","Resources","Where to find data and records"],["@fl","🌴","Florida guide","Taxes, tenants, liens, insurance"],["@oh","🌰","Ohio guide","Wholesaler disclosure law, taxes, tenants"],["backup","💾","Backup & restore","Save or restore your progress on this phone"],["sheet","📋","Daily sheet","Checklist and notes"],["set","⚙️","Settings","Text size, voice, state, backup"],["about","ℹ️","About & install","What this is, how to add to Home Screen"]];
+  const items=[["progress","📊","Progress & weekly summary","Streak, memory, weak spots, leeches"],["scripts","📞","Call scripts","Openers, objections, probate, private money"],["search","🔎","Search","Every chapter and flashcard"],["res","🗂","Resources","Where to find data and records"],["@fl","🌴","Florida guide","Taxes, tenants, liens, insurance"],["@oh","🌰","Ohio guide","Wholesaler disclosure law, taxes, tenants"],["backup","💾","Backup & restore","Save or restore your progress on this phone"],["sheet","📋","Daily sheet","Checklist and notes"],["set","⚙️","Settings","Text size, voice, state, backup"],["about","ℹ️","About & install","What this is, how to add to Home Screen"]];
   if(!sec){setTitle("THE WEALTH BIBLE","More");v.innerHTML=`<div class="card" style="padding:0 8px">${items.map(([k,i,t,s])=>`<div class="list-item" onclick="go('${k[0]==='@'?'m/'+k.slice(1):'more/'+k}')"><span class="ic">${i}</span><div class="body"><div class="ttl">${t}</div><div class="sub">${s}</div></div><span class="chev">›</span></div>`).join("")}</div>`;return;}
+  if(sec==="progress")return vProgress(v);
   if(sec==="scripts"){setTitle("Call scripts","More");v.innerHTML=`<div class="small muted" style="margin-bottom:10px">Swap in your name and company. Read the calling-law chapter in Marketing From Scratch before you dial.</div>`+BIBLE.ex.scripts.map(s=>`<div class="card"><h3 style="margin-bottom:8px">${esc(s.title)}</h3><div class="scr">${s.body.replace(/<span class="speaker (you|them)">/g,'<span class="$1">').replace(/<br\s*\/?>/g,"\n")}</div></div>`).join("");return;}
   if(sec==="res"){setTitle("Resources","More");const cats=[...new Set(BIBLE.ex.resources.map(r=>r.cat))];v.innerHTML=cats.map(c=>`<div class="label">${esc(c)}</div>`+BIBLE.ex.resources.filter(r=>r.cat===c).map(r=>`<div class="card" style="padding:12px 14px"><div style="font-weight:700">${esc(r.title)}</div><div class="small blue">${esc(r.url)}</div><div class="small muted" style="margin-top:4px">${esc(r.desc)}</div></div>`).join("")).join("");return;}
   if(sec==="search"){setTitle("Search","More");v.innerHTML=`<input class="search" id="sq" type="search" placeholder="DSCR, seasoning, probate, doc stamps…"><div id="sres" class="small muted">Searches ${ALL_LESSONS.length} chapters and ${ALL_CARDS.length} cards.</div>`;$("#sq").oninput=e=>search(e.target.value);setTimeout(()=>$("#sq").focus(),60);return;}
