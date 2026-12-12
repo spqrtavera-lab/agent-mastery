@@ -46,13 +46,14 @@ const setTitle=(a,b)=>{$("#tbT1").textContent=a;$("#tbT2").textContent=b;};
 AB.setTitle=setTitle;
 const go=h=>{if(location.hash==="#"+h)render();else location.hash=h;};
 AB.go=go;window.go=go;
-const TABOF={home:"home",m:"home",l:"home",search:"home",today:"today",score:"today",files:"today",file:"today",mail:"today",social:"today",calc:"calc",c:"calc",study:"study",cs:"study",quiz:"study",more:"more"};
+const TABOF={home:"home",m:"home",l:"home",search:"home",today:"today",score:"today",files:"today",file:"today",mail:"today",social:"today",calc:"calc",c:"calc",study:"study",plan:"study",progress:"more",cs:"study",quiz:"study",more:"more"};
 function render(){
   const [r,a,b]=(location.hash.slice(1)||"home").split("/");
   const v=$("#view"),fn=AB.views[r]||AB.views.home;
   document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===(TABOF[r]||"more")));
   $("#topbar").classList.toggle("has-back",!!a);
-  fn(v,a,b);AB.banner();
+  fn(v,a,b);AB.banner();if(AB.ssDecorate)AB.ssDecorate(v,r);if(AB.bindLeech)AB.bindLeech(v);
+  document.querySelectorAll(".tabs button").forEach(x=>{if(x.classList.contains("on"))x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
 }
 AB.render=render;window.render=render;
 window.addEventListener("hashchange",()=>{window.scrollTo(0,0);render();});
@@ -165,14 +166,14 @@ AB.views.l=function(v,id){
 const srsOf=id=>S.srs[id]||{e:2.5,i:0,d:0,r:0};
 const due=id=>S.srs[id]&&S.srs[id].d<=Date.now();
 function nextIvl(s,g){let i=s.i,e=s.e;if(g===1)i=Math.max(1,Math.round(i*1.2)||1);else if(g===2)i=i===0?1:Math.max(i+1,Math.round(i*e));else i=i===0?3:Math.max(i+2,Math.round(i*e*1.3));return i;}
-function grade(id,g){const s=srsOf(id);if(g===0){s.i=0;s.e=Math.max(1.3,s.e-.2);s.d=Date.now()+10*60000;}else{s.i=nextIvl(s,g);if(g===1)s.e=Math.max(1.3,s.e-.15);if(g===3)s.e+=.1;s.r++;s.d=Date.now()+s.i*DAY;}S.srs[id]=s;save();}
+function grade(id,g){const s=srsOf(id);if(g===0){s.l=(s.l||0)+1;s.i=0;s.e=Math.max(1.3,s.e-.2);s.d=Date.now()+10*60000;}else{s.i=nextIvl(s,g);if(g===1)s.e=Math.max(1.3,s.e-.15);if(g===3)s.e+=.1;s.r++;s.d=Date.now()+s.i*DAY;}S.srs[id]=s;save();}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const dueCount=()=>CARDS.filter(c=>due(c.id)).length;
 const missedDue=()=>Object.keys(S.missed).filter(id=>S.missed[id].d<=Date.now());
 AB.views.study=function(v){
   stopSpeak();setTitle("AGENT BIBLE","Study");
   const ws=weakTopics();
-  v.innerHTML=`<div class="rowx" style="margin-bottom:10px"><div class="stat"><div class="n">${dueCount()}</div><div class="l">Cards due</div></div><div class="stat"><div class="n">${missedDue().length}</div><div class="l">Missed to redo</div></div><div class="stat"><div class="n">${CARDS.filter(c=>!S.srs[c.id]).length}</div><div class="l">New</div></div></div>
+  v.innerHTML=`${AB.ssCard()}<div class="rowx" style="margin-bottom:10px"><div class="stat"><div class="n">${dueCount()}</div><div class="l">Cards due</div></div><div class="stat"><div class="n">${missedDue().length}</div><div class="l">Missed to redo</div></div><div class="stat"><div class="n">${CARDS.filter(c=>!S.srs[c.id]).length}</div><div class="l">New</div></div></div>
   <div class="rowx"><button class="btn primary" onclick="sess=null;go('cs/due')">Due cards</button><button class="btn" onclick="sess=null;go('cs/new')">New cards</button></div>
   <div class="rowx" style="margin-top:8px"><button class="btn" onclick="qz=null;go('quiz/missed')">Redo missed (1·3·7 days)</button><button class="btn" onclick="qz=null;go('quiz/weak')">Weakest topics</button></div>
   <div class="label">Topics, weakest first</div><div class="card" style="padding:0 8px">${ws.map(({m,st})=>`<div class="list-item"><span class="ic">${m.icon}</span><div class="body" onclick="go('quiz/${m.id}')"><div class="ttl">${esc(m.title)}</div><div class="sub">${st.n?`${Math.round(st.ok/st.n*100)}% correct · ${st.kn} knowledge gaps · ${st.pr} precision gaps`:"Not quizzed yet"} · ${m.cards.length} cards</div></div><button class="btn sm" onclick="sess=null;go('cs/${m.id}')">Cards</button></div>`).join("")}</div>`;
@@ -188,17 +189,17 @@ AB.views.cs=function(v,mode){
     else if(MOD[mode]){const all=MOD[mode].cards.map(c=>c.id);ids=all.filter(due).concat(all.filter(x=>!S.srs[x]));if(!ids.length)ids=all;}
     else return go("study");
     sess={mode,ids:shuffle(ids).slice(0,40),i:0,good:0,again:0};}
-  setTitle(MOD[mode]?MOD[mode].title:{due:"Due cards",new:"New cards"}[mode],sess.ids.length?`Card ${Math.min(sess.i+1,sess.ids.length)} of ${sess.ids.length}`:"Flashcards");
+  setTitle(MOD[mode]?MOD[mode].title:{due:"Due cards",new:"New cards",ss:"Study session"}[mode],sess.ids.length?`Card ${Math.min(sess.i+1,sess.ids.length)} of ${sess.ids.length}`:"Flashcards");
   if(!sess.ids.length||sess.i>=sess.ids.length){const t=sess.good+sess.again;
-    v.innerHTML=`<div class="card score-big"><div class="pct">${t?Math.round(sess.good/t*100)+"%":"✓"}</div><div class="muted" style="margin-top:8px">${t?`${sess.good} good · ${sess.again} again`:"Nothing due here right now."}</div></div><button class="btn primary" onclick="sess=null;go('study')">Done</button>`;return;}
+    v.innerHTML=`<div class="card score-big"><div class="pct">${t?Math.round(sess.good/t*100)+"%":"✓"}</div><div class="muted" style="margin-top:8px">${t?`${sess.good} good · ${sess.again} again`:"Nothing due here right now."}</div></div>${mode==="ss"&&ss?`<button class="btn primary" onclick="ssAdvance()">Next step ›</button>`:`<button class="btn primary" onclick="sess=null;go('study')">Done</button>`}`;return;}
   const c=CARD[sess.ids[sess.i]],m=MOD[c.mod],s=srsOf(c.id);
   v.innerHTML=`<div class="small muted" style="display:flex;justify-content:space-between"><span>${m.icon} ${esc(m.title)}</span><span class="pill pill-x">${esc(c.type)}</span></div><div class="bar"><i style="width:${sess.i/sess.ids.length*100}%"></i></div>
   <div class="fc-wrap"><div class="fc" id="fc"><div class="f"><div class="lbl">Question</div><div class="q">${fmt(c.q)}</div><div class="hint">Tap to flip</div></div><div class="b"><div class="lbl">Answer</div><div class="a">${fmt(c.a)}</div></div></div></div>
   <div class="grade"><button class="g0" data-g="0">Again<small>10 min</small></button><button class="g1" data-g="1">Hard<small>${nextIvl(s,1)}d</small></button><button class="g2" data-g="2">Good<small>${nextIvl(s,2)}d</small></button><button class="g3" data-g="3">Easy<small>${nextIvl(s,3)}d</small></button></div>
-  <div class="listen" style="margin-top:12px"><button class="btn sm" id="lsBtn">▶︎ Listen</button><button class="btn sm" onclick="go('m/${m.id}')">📖 Open topic</button><button class="btn sm ghost" onclick="sess.i++;render()">Skip</button></div>`;
+  ${(s.l||0)>=4?leechHtml(c.id):""}<div class="listen" style="margin-top:12px"><button class="btn sm" id="lsBtn">▶︎ Listen</button><button class="btn sm" onclick="go('m/${m.id}')">📖 Open topic</button><button class="btn sm ghost" onclick="sess.i++;render()">Skip</button></div>`;
   $("#fc").onclick=()=>$("#fc").classList.toggle("flip");
   $("#lsBtn").onclick=()=>speak(spokenize(c.q+". Answer. "+c.a));
-  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;grade(c.id,g);if(g===0){sess.again++;sess.ids.push(c.id);}else sess.good++;sess.i++;render();});
+  v.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=+b.dataset.g;grade(c.id,g);S.daily=S.daily||{};const dd=S.daily[today()]=S.daily[today()]||{};dd.cards=(dd.cards||0)+1;save();if(g===0){sess.again++;sess.ids.push(c.id);}else sess.good++;sess.i++;render();});
 };
 
 /* ---------- STUDY: multiple choice with roles, eliminate mode, gap tracking ---------- */
@@ -219,20 +220,22 @@ AB.views.quiz=function(v,mid){
     else if(MOD[mid])qs=MOD[mid].quiz.map(q=>({...q,mod:mid}));else return go("study");
     qz={mid,qs:shuffle(qs).slice(0,20),i:0,score:0,cur:null,review:mid==="missed"};
     qz.cur=qz.qs.length?buildQ(qz.qs[0]):null;}
-  const title=MOD[mid]?MOD[mid].title:{missed:"Missed questions",weak:"Weakest topics"}[mid];
+  const title=MOD[mid]?MOD[mid].title:{missed:"Missed questions",weak:"Weakest topics",ss:"Study session"}[mid];
   setTitle(title,qz.qs.length?`Question ${Math.min(qz.i+1,qz.qs.length)} of ${qz.qs.length}`:"Quiz");
   if(!qz.qs.length||qz.i>=qz.qs.length){
-    v.innerHTML=`<div class="card score-big"><div class="pct">${qz.qs.length?Math.round(qz.score/qz.qs.length*100)+"%":"✓"}</div><div class="muted" style="margin-top:8px">${qz.qs.length?`${qz.score} of ${qz.qs.length} correct`:"Nothing here right now. Missed questions return after 1, 3 and 7 days."}</div></div><button class="btn primary" onclick="qz=null;go('study')">Done</button>`;return;}
+    v.innerHTML=`<div class="card score-big"><div class="pct">${qz.qs.length?Math.round(qz.score/qz.qs.length*100)+"%":"✓"}</div><div class="muted" style="margin-top:8px">${qz.qs.length?`${qz.score} of ${qz.qs.length} correct`:"Nothing here right now. Missed questions return after 1, 3 and 7 days."}</div></div>${mid==="ss"&&ss?`<button class="btn primary" onclick="ssAdvance()">Next step ›</button>`:`<button class="btn primary" onclick="qz=null;go('study')">Done</button>`}`;return;}
   const c=qz.cur,q=c.q,em=S.qmode==="eliminate"&&c.final===null&&!c.locked;
   const stage=c.picked!=null?"done":(S.qmode==="eliminate"&&!c.elimDone?"elim":"pick");
   const live=c.opts.map((o,i)=>({o,i})).filter(x=>stage!=="pick"||!c.elimDone||!c.gone[x.i]);
   v.innerHTML=`<div class="seg" style="margin-bottom:10px"><button data-md="eliminate" class="${S.qmode==="eliminate"?"on":""}">Eliminate</button><button data-md="normal" class="${S.qmode==="normal"?"on":""}">Normal</button></div>
   <div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="qq">${fmt(q.q)}</div>
+  ${stage==="done"?"":`<div class="seg" style="margin:0 0 10px" role="group" aria-label="How sure are you?">${[["guess","Guess"],["think","Think so"],["sure","Sure"]].map(([k,l])=>`<button class="${(c.conf||"think")===k?"on":""}" data-cf="${k}">${l}</button>`).join("")}</div>`}
   ${stage==="elim"?`<div class="small muted" style="margin-bottom:8px">Tap the two options you think are clearly wrong (${Object.keys(c.gone).length}/2).</div>`:""}
   ${live.map(({o,i})=>`<button class="opt ${stage==="done"?(o.ok?"right":i===c.picked?"wrong":""):""}" data-o="${i}" style="${stage==="elim"&&c.gone[i]?"opacity:.35;text-decoration:line-through":""}" ${stage==="done"?"disabled":""}>${fmt(o.t)}</button>`).join("")}
   ${stage==="elim"?`<button class="btn primary" id="elimGo" ${Object.keys(c.gone).length===2?"":"disabled"}>Lock in. Now pick between the last two</button>`:""}
   ${stage==="done"?explainHtml(c)+`<button class="btn primary" id="qNext">${qz.i+1<qz.qs.length?"Next ›":"See score"}</button>`:""}
   <button class="btn ghost" style="margin-top:8px" onclick="qz=null;go('study')">Exit</button>`;
+  v.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{c.conf=b.dataset.cf;render();});
   v.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{S.qmode=b.dataset.md;save();qz.cur=buildQ(q);render();});
   v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const i=+b.dataset.o;
     if(stage==="elim"){if(c.gone[i])delete c.gone[i];else if(Object.keys(c.gone).length<2)c.gone[i]=1;render();return;}
@@ -254,8 +257,84 @@ function answer(c,i){
   const m=S.missed[q.id];
   if(!okk){S.missed[q.id]={s:0,d:Date.now()+STEPS[0]*DAY};}
   else if(m){m.s++;if(m.s>=STEPS.length)delete S.missed[q.id];else m.d=Date.now()+STEPS[m.s]*DAY;}
-  S.quiz[q.mod]=Math.round(t.ok/t.n*100);save();
+  S.quiz[q.mod]=Math.round(t.ok/t.n*100);
+  if(c.conf==="sure"&&!okk)t.oc=(t.oc||0)+1;
+  S.qlog=S.qlog||{};const ql=S.qlog[today()]=S.qlog[today()]||{n:0,ok:0};ql.n++;if(okk)ql.ok++;save();
 }
+/* ---------- STUDY SESSION, progress, leeches (shared design with the other study apps) ---------- */
+let ss=null;
+window.ss=null;Object.defineProperty(window,"ss",{get:()=>ss,set:v=>{ss=v;}});
+const SS_COST={card:20,q:40};
+const row=(l,v,c)=>`<div class="rr"><span class="l">${l}</span><span class="v ${c||""}">${v}</span></div>`;
+const topicName=q=>MOD[q.mod].title;
+function interleave(list){const out=[],rest=list.slice();let last=null;while(rest.length){let k=rest.findIndex(x=>x.mod!==last);if(k<0)k=0;const x=rest.splice(k,1)[0];out.push(x);last=x.mod;}return out;}
+function mixedQs(n){
+  const weak=weakTopics().filter(x=>x.st.n).slice(0,3).map(x=>x.m.id),readMods=MODS.filter(m=>m.lessons.some(l=>S.read[l.id])).map(m=>m.id);
+  let pool=[].concat(shuffle(missedDue().map(id=>QBY[id]).filter(Boolean)),shuffle(ALLQ.filter(q=>weak.includes(q.mod))),shuffle(ALLQ.filter(q=>readMods.includes(q.mod))),shuffle(ALLQ));
+  const seen={};pool=pool.filter(x=>seen[x.id]?false:(seen[x.id]=1));
+  return interleave(pool.slice(0,n));
+}
+function planSession(min){
+  const sec=min*60,capC=Math.round(sec*0.4/SS_COST.card);let ids=shuffle(CARDS.filter(c=>due(c.id)).map(c=>c.id)).slice(0,capC);
+  if(ids.length<capC)ids=ids.concat(CARDS.filter(c=>!S.srs[c.id]).map(c=>c.id).slice(0,Math.min(8,capC-ids.length)));
+  const qs=mixedQs(Math.max(4,Math.round(sec*0.3/SS_COST.q))),next=LESSONS.find(l=>!S.read[l.id]),stages=[];
+  if(ids.length)stages.push({k:"cards",ids,label:"Flashcards: due first",min:Math.round(ids.length*SS_COST.card/60)});
+  if(qs.length)stages.push({k:"quiz",qs,label:"Mixed quiz: weak topics first",min:Math.round(qs.length*SS_COST.q/60)});
+  if(min>=25&&next){stages.push({k:"read",lid:next.id,label:"New: "+next.title,min:Math.max(5,next.minutes||6)});stages.push({k:"recall",label:"Close it and write what you remember",min:3});}
+  return{min,stages,si:-1,start:Date.now(),cards:0,good:0,qn:0,qok:0};
+}
+AB.ssCard=()=>{const n=dueCount();return `<div class="card"><div style="font-weight:700">Study session</div><div class="small muted" style="margin:4px 0 10px">Pick your time. The app builds the queue: ${n} card${n===1?"":"s"} due, a mixed quiz on your weak topics, then one new chapter.</div><div class="rowx">${[15,25,45,60].map(m=>`<button class="btn ${m===25?"primary":""}" onclick="ss=null;go('plan/${m}')">${m} min</button>`).join("")}</div></div>`;};
+function ssAdvance(){
+  const st=ss.stages[ss.si];
+  if(st&&st.k==="cards"&&sess){ss.cards+=sess.good+sess.again;ss.good+=sess.good;sess=null;}
+  if(st&&st.k==="quiz"&&qz){ss.qn+=qz.qs.length;ss.qok+=qz.score;qz=null;}
+  ss.si++;const n=ss.stages[ss.si];
+  if(!n)return go("plan/done");
+  if(n.k==="cards"){sess={mode:"ss",ids:n.ids,i:0,good:0,again:0};return go("cs/ss");}
+  if(n.k==="quiz"){qz={mid:"ss",qs:n.qs,i:0,score:0,cur:buildQ(n.qs[0]),review:false};return go("quiz/ss");}
+  if(n.k==="read")return go("l/"+n.lid);
+  return go("plan/recall");
+}
+window.ssAdvance=ssAdvance;
+function ssDecorate(v,r){
+  if(!ss||r!=="l")return;const st=ss.stages[ss.si];if(!st||st.k!=="read")return;
+  const b=document.createElement("button");b.className="btn primary";b.style.cssText="margin:14px 0 24px;width:100%";b.textContent="Done reading → close it and recall ›";b.onclick=()=>{S.read[st.lid]=S.read[st.lid]||today();save();ssAdvance();};v.appendChild(b);
+}
+AB.views.plan=function(v,arg){
+  setTitle("Study session",ss?ss.min+" min plan":"Pick your time");
+  if(arg==="done"){
+    if(!ss)return go("study");
+    const mins=Math.max(1,Math.round((Date.now()-ss.start)/60000));
+    if(!ss.saved){ss.saved=true;S.sessions=S.sessions||[];S.sessions.push({d:today(),min:mins,cards:ss.cards,qn:ss.qn,qok:ss.qok});save();}
+    const w=weakTopics().find(x=>x.st.n>=3);
+    v.innerHTML=`<div class="card score-big"><div class="pct">✓</div><div class="muted" style="margin-top:8px">${mins} min · ${ss.cards} cards (${ss.good} good) · quiz ${ss.qok}/${ss.qn}</div></div><div class="card"><b>Tomorrow</b><div class="small muted" style="margin-top:4px">${w?`Weakest topic: ${esc(w.m.title)} (${Math.round(w.st.ok/w.st.n*100)}%). It leads your next quiz.`:"Keep the streak. Due cards come first."}</div></div><button class="btn primary" onclick="ss=null;go('study')">Done</button>`;return;}
+  if(arg==="recall"){
+    const k="recall|"+today();S.notes=S.notes||{};
+    v.innerHTML=`<div class="card"><h3>Close the chapter. From memory:</h3><div class="small muted" style="margin:6px 0 10px">Write the three most important things you just read, in your own words. Checking yourself beats re-reading.</div><textarea class="notes" id="rc" placeholder="1. …&#10;2. …&#10;3. …">${esc(S.notes[k]||"")}</textarea></div><button class="btn primary" id="rcGo">Finish session ›</button>`;
+    $("#rc").oninput=e=>{S.notes[k]=e.target.value;save();};$("#rcGo").onclick=()=>ssAdvance();return;}
+  if(!ss||(arg&&+arg&&ss.min!==+arg&&ss.si<0))ss=planSession(+arg||25);
+  v.innerHTML=`<div class="card"><h3>${ss.min}-minute session</h3><div class="small muted" style="margin:6px 0 10px">Order matters: retrieval first, mixed topics, then something new.</div>${ss.stages.map((s,i)=>`<div class="rr"><span class="l">${i+1}. ${esc(s.label)}</span><span class="v">~${s.min} min</span></div>`).join("")||'<div class="small muted">Nothing due yet. Read a chapter first.</div>'}</div>${ss.stages.length?'<button class="btn primary" id="ssGo">Start ›</button>':'<button class="btn primary" onclick="ss=null;go(\'home\')">Go to topics</button>'}`;
+  const g=$("#ssGo");if(g)g.onclick=()=>ssAdvance();
+};
+const leechHtml=id=>{S.notes=S.notes||{};return `<div class="card" style="border-color:var(--orange)"><b>⚠ Leech card</b><div class="small muted" style="margin:4px 0 8px">You have missed this 4+ times. Repeating it will not fix it. Rewrite it in your own words or make a mnemonic.</div><textarea class="notes" data-leech="${esc(id)}" placeholder="My version / mnemonic…">${esc(S.notes["leech|"+id]||"")}</textarea></div>`;};
+const bindLeech=v=>v.querySelectorAll("[data-leech]").forEach(t=>t.oninput=e=>{S.notes["leech|"+t.dataset.leech]=e.target.value;save();});
+AB.views.progress=function(v){
+  setTitle("Progress","More");S.daily=S.daily||{};S.qlog=S.qlog||{};
+  const actv=d=>(S.daily[d]||{}).cards>0||(S.qlog[d]||{}).n>0||Object.values(S.read).includes(d);
+  const days=[];for(let i=13;i>=0;i--){const d=dstr(Date.now()-i*DAY);days.push([d,(S.daily[d]||{}).cards||0,actv(d)]);}
+  const wk=(a,b)=>{let c=0,q=0,qo=0,r=0,m=0;for(let i=a;i<b;i++){const d=dstr(Date.now()-i*DAY);c+=(S.daily[d]||{}).cards||0;const ql=S.qlog[d]||{n:0,ok:0};q+=ql.n;qo+=ql.ok;r+=Object.values(S.read).filter(x=>x===d).length;m+=(S.sessions||[]).filter(s=>s.d===d).reduce((t,s)=>t+s.min,0);}return{c,q,qo,r,m};};
+  const t=wk(0,7),p=wk(7,14),seen=CARDS.filter(c=>S.srs[c.id]),mature=seen.filter(c=>S.srs[c.id].i>=21).length,leeches=seen.filter(c=>(S.srs[c.id].l||0)>=4);
+  const oc=Object.keys(S.qstat).map(k=>[MOD[k]?MOD[k].title:k,S.qstat[k].oc||0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  const dl=(a,b)=>a===b?"":" ("+(a>b?"+":"")+(a-b)+" vs last wk)";
+  v.innerHTML=`<div class="card"><div class="label" style="margin-top:0">Last 14 days</div><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:3px">${days.map(([d,n,a])=>`<div title="${d}: ${n} cards" style="height:26px;border-radius:5px;background:${a?(n>=10?"#2ecc71":"rgba(46,204,113,.45)"):"rgba(255,255,255,.07)"}"></div>`).join("")}</div></div>
+  <div class="card"><div class="label" style="margin-top:0">This week</div>${row("Study minutes (sessions)",t.m+" min"+dl(t.m,p.m))}${row("Cards reviewed",t.c+dl(t.c,p.c))}${row("Quiz questions",t.q+" · "+(t.q?Math.round(t.qo/t.q*100):0)+"% right")}${row("Chapters read",t.r+"")}</div>
+  <div class="card"><div class="label" style="margin-top:0">Memory</div>${row("Cards started",seen.length+" of "+CARDS.length)}${row("Mature (21+ day interval)",mature+"","green")}${row("Leeches (missed 4+ times)",leeches.length+"",leeches.length?"orange":"")}</div>
+  <div class="card"><div class="label" style="margin-top:0">Topics</div>${MODS.map(m=>{const rd=m.lessons.filter(l=>S.read[l.id]).length,sn=m.cards.filter(c=>S.srs[c.id]).length,pc=Math.round(sn/Math.max(1,m.cards.length)*100),st=S.qstat[m.id];return `<div style="margin:8px 0"><div class="small" style="display:flex;justify-content:space-between"><span>${m.icon} ${esc(m.title)}</span><span class="muted">${rd}/${m.lessons.length} read · ${pc}% cards${st&&st.n?" · quiz "+Math.round(st.ok/st.n*100)+"%":""}</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${pc}%"></i></div></div>`;}).join("")}</div>
+  ${oc.length?`<div class="card"><div class="label" style="margin-top:0">Sure, but wrong</div><div class="small muted" style="margin-bottom:6px">Confident misses are the costly ones. Re-read these topics.</div>${oc.slice(0,5).map(([k,n])=>row(esc(k),n+"","red")).join("")}</div>`:""}
+  ${leeches.length?`<div class="card"><div class="label" style="margin-top:0">Leech cards</div>${leeches.slice(0,8).map(c=>`<div class="small" style="padding:6px 0;border-top:1px solid var(--line)">${esc(c.q)}</div>`).join("")}</div>`:""}`;
+};
+AB.ssDecorate=ssDecorate;AB.bindLeech=bindLeech;
+
 window.sess=null;window.qz=null;
 Object.defineProperty(window,"sess",{get:()=>sess,set:v=>{sess=v;}});
 Object.defineProperty(window,"qz",{get:()=>qz,set:v=>{qz=v;}});
